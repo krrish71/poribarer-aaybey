@@ -1,134 +1,194 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123c35">
-  <title>Poribarer aaybey</title>
-
-  <style>
-    :root {
-      --primary: #123c35;
-      --accent: #d6ad60;
-      --background: #f4f7f5;
-      --card: #ffffff;
-      --text: #19332d;
-      --radius: 18px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--background);
-      color: var(--text);
-    }
-
-    header {
-      background: var(--primary);
-      color: white;
-      padding: 25px 18px;
-      border-radius: 0 0 24px 24px;
-    }
-
-    .container {
-      max-width: 650px;
-      margin: auto;
-      padding: 18px;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 22px;
-      margin: 16px 0;
-      border-radius: var(--radius);
-      box-shadow: 0 4px 18px #0000000c;
-    }
-
-    h1, h2, p {
-      margin-top: 0;
-    }
-
-    button {
-      background: var(--primary);
-      color: white;
-      border: 0;
-      padding: 13px 18px;
-      border-radius: 12px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px;
-      margin: 8px 0 15px;
-      border: 1px solid #d5ded9;
-      border-radius: 10px;
-      font-size: 16px;
-    }
-
-    .muted {
-      color: #73817c;
-      font-size: 14px;
-    }
-
-    .hidden {
-      display: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Poribarer aaybey</title>
+<style>
+:root{
+ --bg:#0b1220;--panel:#111c2e;--card:#17243a;
+ --text:#f5f7fb;--muted:#9aa9bd;--line:#26364d;
+ --green:#35d39a;--blue:#648cff;
+}
+body.light{
+ --bg:#f3f6fb;--panel:#fff;--card:#f7f9fd;
+ --text:#182338;--muted:#6b7890;--line:#e3e9f2;
+ --green:#079b6b;--blue:#426be9;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+ min-height:100vh;transition:.25s;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.top{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 6%;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:19px}
+.logo{
+ width:42px;height:42px;border-radius:14px;
+ display:grid;place-items:center;color:#061a16;
+ background:linear-gradient(135deg,#35d39a,#8af0c5);
+ font-size:23px;font-weight:900;
+}
+.top button{
+ border:1px solid var(--line);background:var(--panel);
+ color:var(--text);border-radius:12px;padding:10px 14px;
+}
+main{
+ width:min(1100px,92%);margin:48px auto;
+ display:grid;grid-template-columns:1.1fr .9fr;
+ gap:45px;align-items:center;
+}
+.welcome h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:15px 0}
+.gradient{color:var(--green)}
+.welcome p{color:var(--muted);line-height:1.8;font-size:16px}
+.tag{
+ display:inline-block;padding:8px 13px;border-radius:30px;
+ background:rgba(53,211,154,.12);color:var(--green);
+ font-size:13px;font-weight:700;
+}
+.preview{
+ background:var(--panel);border:1px solid var(--line);
+ padding:22px;border-radius:22px;margin-top:28px;
+}
+.preview-head{display:flex;justify-content:space-between;gap:10px}
+.preview small,.muted{color:var(--muted)}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.stat{
+ background:var(--card);border:1px solid var(--line);
+ padding:16px;border-radius:15px;
+}
+.stat strong{display:block;font-size:21px;margin-top:8px}
+.green{color:var(--green)}
+.blue{color:var(--blue)}
+.ai{
+ margin-top:14px;padding:15px;border-radius:15px;
+ background:rgba(53,211,154,.09);border:1px solid rgba(53,211,154,.22);
+ line-height:1.7;font-size:14px;
+}
+.login{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:24px;padding:30px;
+ box-shadow:0 18px 55px rgba(0,0,0,.12);
+}
+.login h2{margin:0 0 8px;font-size:25px}
+.login>p{color:var(--muted);font-size:14px;margin-bottom:25px}
+label{display:block;font-size:14px;margin:17px 0 8px}
+input{
+ width:100%;padding:14px;border:1px solid var(--line);
+ border-radius:12px;background:var(--card);color:var(--text);
+ outline:none;
+}
+input:focus{border-color:var(--green)}
+.password{position:relative}
+.password button{
+ position:absolute;right:9px;top:8px;border:0;
+ background:transparent;color:var(--muted);padding:7px;
+}
+.primary{
+ width:100%;border:0;border-radius:12px;padding:15px;
+ margin-top:23px;background:linear-gradient(100deg,#27c990,#55dfa9);
+ color:#062319;font-weight:800;
+}
+.google{
+ width:100%;padding:13px;margin-top:12px;border-radius:12px;
+ border:1px solid var(--line);background:var(--card);
+ color:var(--text);font-weight:650;
+}
+.or{text-align:center;color:var(--muted);font-size:12px;margin:17px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){
+ main{grid-template-columns:1fr;gap:25px;margin:28px auto}
+ .welcome h1{font-size:32px}
+ .login{padding:23px}
+ .top{padding:15px 4%}
+}
+</style>
 </head>
-
 <body>
+<header class="top">
+ <div class="brand">
+  <div class="logo">৳</div>
+  <span>Poribarer <span class="gradient">aaybey</span></span>
+ </div>
+ <button onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+</header>
 
-  <header>
-    <div class="container">
-      <h1>Poribarer aaybey</h1>
-      <p>পরিবারের আয়-ব্যয়ের স্মার্ট হিসাব</p>
-    </div>
-  </header>
+<main>
+ <section class="welcome">
+  <span class="tag">✦ SMART FAMILY FINANCE</span>
+  <h1>পরিবারের অর্থব্যবস্থা,<br><span class="gradient">এবার আরও স্মার্ট।</span></h1>
+  <p>পরিবারের আয়, ব্যয়, সঞ্চয় ও বাজেট—সবকিছু এক জায়গায়। সহজ হিসাব, সুন্দর পরিকল্পনা এবং AI-ভিত্তিক আর্থিক সহায়তা।</p>
 
-  <main class="container">
+  <div class="preview">
+   <div class="preview-head">
+    <div><small>আপনার স্মার্ট ফাইন্যান্স ড্যাশবোর্ড</small><br><b>মাসিক সারসংক্ষেপ</b></div>
+    <span class="tag">LIVE UI</span>
+   </div>
+   <div class="preview-grid">
+    <div class="stat"><small>মোট আয়</small><strong class="green">৳ ৫০,০০০</strong></div>
+    <div class="stat"><small>মোট ব্যয়</small><strong>৳ ২৮,৫০০</strong></div>
+    <div class="stat"><small>সঞ্চয়</small><strong class="blue">৳ ২১,৫০০</strong></div>
+    <div class="stat"><small>বাজেট</small><strong>৭২%</strong></div>
+   </div>
+   <div class="ai">
+    ✨ <b>AI Finance Assistant</b><br>
+    আপনার ব্যয়ের ধরন বিশ্লেষণ করে সঞ্চয়ের সুযোগ ও বাজেটের পরামর্শ পেতে পারবেন।
+   </div>
+  </div>
+ </section>
 
-    <section class="card" id="welcome">
-      <h2>স্বাগতম!</h2>
-      <p>পরিবারের সকল আর্থিক হিসাব এক জায়গায় রাখুন।</p>
-      <button onclick="showLogin()">শুরু করুন</button>
-    </section>
+ <section class="login">
+  <h2>স্বাগতম 👋</h2>
+  <p>আপনার অ্যাকাউন্টে প্রবেশ করুন</p>
 
-    <section class="card hidden" id="login">
-      <h2>অ্যাকাউন্টে প্রবেশ</h2>
-      <label>ইমেইল</label>
-      <input type="email" id="email" placeholder="আপনার ইমেইল">
+  <form id="loginForm">
+   <label for="email">Email Address</label>
+   <input id="email" type="email" placeholder="আপনার ইমেইল লিখুন" required>
 
-      <label>পাসওয়ার্ড</label>
-      <input type="password" id="password" placeholder="পাসওয়ার্ড">
+   <label for="password">Password</label>
+   <div class="password">
+    <input id="password" type="password" placeholder="পাসওয়ার্ড লিখুন" required>
+    <button type="button" onclick="showPassword()">Show</button>
+   </div>
 
-      <button onclick="loginUser()">লগইন</button>
-      <p class="muted" id="status"></p>
-    </section>
+   <button class="primary" type="submit">Sign In →</button>
+  </form>
 
-    <section class="card hidden" id="dashboard">
-      <h2>পরিবারের ড্যাশবোর্ড</h2>
-      <p>আপনার পরিবারের আর্থিক ব্যবস্থাপনা এখানে থাকবে।</p>
-    </section>
+  <div class="or">অথবা</div>
+  <button class="google" onclick="googleLogin()">🌐 Continue with Google</button>
 
-  </main>
+  <p class="note">
+   🔒 আপনার পরিবারের আর্থিক তথ্য নিরাপদ রাখতে ব্যক্তিগত অ্যাকাউন্ট ব্যবহার করুন। একই অ্যাকাউন্ট একাধিক ডিভাইসে ব্যবহার করা যাবে।
+  </p>
+ </section>
+</main>
+<footer>Poribarer aaybey © 2026 · Smart Family Finance</footer>
 
-  <script>
-    function showLogin() {
-      document.getElementById("welcome").classList.add("hidden");
-      document.getElementById("login").classList.remove("hidden");
-    }
-
-    function loginUser() {
-      document.getElementById("status").textContent =
-        "লগইন ব্যবস্থা প্রস্তুত করা হচ্ছে...";
-    }
-  </script>
-
+<script>
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ document.getElementById("themeBtn").textContent =
+ document.body.classList.contains("light") ? "🌙 Dark" : "☀️ Light";
+}
+function showPassword(){
+ const p=document.getElementById("password");
+ p.type=p.type==="password"?"text":"password";
+}
+document.getElementById("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("লগইন ব্যবস্থা এখনো সংযুক্ত করা হয়নি। পরবর্তী ধাপে চালু হবে।");
+});
+function googleLogin(){
+ alert("Google Login পরবর্তী ধাপে সংযুক্ত করা হবে।");
+}
+</script>
 </body>
 </html>
