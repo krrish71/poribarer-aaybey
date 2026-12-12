@@ -313,6 +313,13 @@ main.auth{align-items:start!important;margin-top:12px!important}
 .welcome{align-self:start!important;margin-top:0!important;transform:translateY(-8px)}
 .login-highlights{margin-top:12px!important}
 
+
+.auth-divider{display:flex;align-items:center;gap:12px;margin:13px 0;color:var(--muted);font-size:11px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}
+.authbox #authForm{margin:0}
+.authbox #authForm label{display:block;margin:13px 0 6px}
+.authbox #authForm input{width:100%;box-sizing:border-box}
+.authbox #submitBtn,.authbox .google{width:100%;margin-top:14px}
 </style>
 </head>
 <body class="light">
@@ -333,21 +340,16 @@ main.auth{align-items:start!important;margin-top:12px!important}
   </div>
  </section>
  <section class="panel authbox">
-  <div id="authChoice">
-   <h2 style="text-align:center;margin:4px 0 18px">Login or continue with Google</h2>
-   <button class="primary" type="button" onclick="showLoginForm()">Login</button>
-   <button class="google" id="googleBtn" onclick="googleLogin()">🌐 Continue with Google</button>
-  </div>
-  <div id="loginFields" style="display:none">
-   <h2 id="authTitle">Login</h2>
+  <div id="loginFields">
    <form id="authForm">
-    <label>Email Address</label><input id="email" type="email" autocomplete="email" placeholder="আপনার ইমেইল" required>
-    <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" required minlength="6">
-    <button class="primary" id="submitBtn" type="submit">Sign In →</button>
+    <label>Email</label><input id="email" type="email" autocomplete="email" placeholder="Enter your email" required>
+    <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6">
+    <button class="primary" id="submitBtn" type="submit">Sign In</button>
    </form>
-   <div style="text-align:center;margin-top:15px;font-size:14px"><span id="switchText">নতুন অ্যাকাউন্ট প্রয়োজন?</span> <button class="linkbtn" id="switchBtn" onclick="switchMode()">Create Account</button></div>
-   <button class="linkbtn" style="font-size:12px" onclick="resetPassword()">পাসওয়ার্ড ভুলে গেছেন?</button>
-   <button class="linkbtn" style="display:block;margin:8px auto 0" type="button" onclick="backToAuthChoice()">← Back</button>
+   <button class="linkbtn" style="display:block;margin:10px 0 0 auto;font-size:12px" onclick="resetPassword()">Forgot password?</button>
+   <div class="auth-divider">or</div>
+   <button class="google" id="googleBtn" type="button" onclick="googleLogin()">Continue with Google</button>
+   <div style="text-align:center;margin-top:15px;font-size:13px"><span id="switchText">নতুন অ্যাকাউন্ট প্রয়োজন?</span> <button class="linkbtn" id="switchBtn" type="button" onclick="switchMode()">Create Account</button></div>
   </div>
   <div id="authMessage" class="message"></div>
   <p class="note security-note">🔒 আপনার পরিবারের আর্থিক তথ্য ব্যক্তিগত অ্যাকাউন্টে সুরক্ষিত থাকবে। একই অ্যাকাউন্ট একাধিক ডিভাইসে ব্যবহার করা যাবে।</p>
@@ -438,9 +440,9 @@ function translateText(root=document.body){
 function toggleLang(){currentLang=currentLang==="bn"?"en":"bn";document.documentElement.lang=currentLang;$("langBtn").textContent=currentLang==="bn"?"বাংলা / EN":"EN / বাংলা";translateText();}
 const languageObserver=new MutationObserver(records=>{if(currentLang!=="en")return;for(const record of records){if(record.type==="childList")record.addedNodes.forEach(n=>{if(n.nodeType===1)translateText(n);else if(n.nodeType===3){const t=n.nodeValue.trim();if(translations[t])n.nodeValue=n.nodeValue.replace(t,translations[t])}});else if(record.type==="characterData"){const t=record.target.nodeValue.trim();if(translations[t])record.target.nodeValue=record.target.nodeValue.replace(t,translations[t])}}});
 languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-function showLoginForm(){$("authChoice").style.display="none";$("loginFields").style.display="block";$("email").focus()}
-function backToAuthChoice(){$("loginFields").style.display="none";$("authChoice").style.display="block";mode="login";$("authTitle").textContent="Login";$("authSubtitle").textContent="আপনার অ্যাকাউন্টে প্রবেশ করুন";clearMsg("authMessage")}
-function switchMode(){mode=mode==="login"?"signup":"login";$("authTitle").textContent=mode==="login"?"স্বাগতম 👋":"নতুন অ্যাকাউন্ট তৈরি করুন";$("authSubtitle").textContent=mode==="login"?"আপনার অ্যাকাউন্টে প্রবেশ করুন":"ইমেইল ও পাসওয়ার্ড দিয়ে নিবন্ধন করুন";$("submitBtn").textContent=mode==="login"?"Sign In →":"Create Account →";$("switchText").textContent=mode==="login"?"নতুন অ্যাকাউন্ট প্রয়োজন?":"আগে থেকেই অ্যাকাউন্ট আছে?";$("switchBtn").textContent=mode==="login"?"Create Account":"Sign In";$("password").autocomplete=mode==="login"?"current-password":"new-password";clearMsg("authMessage")}
+function showLoginForm(){$("email").focus()}
+function backToAuthChoice(){mode="login";clearMsg("authMessage")}
+function switchMode(){mode=mode==="login"?"signup":"login";$("submitBtn").textContent=mode==="login"?"Sign In":"Create Account";$("switchText").textContent=mode==="login"?"নতুন অ্যাকাউন্ট প্রয়োজন?":"আগে থেকেই অ্যাকাউন্ট আছে?";$("switchBtn").textContent=mode==="login"?"Create Account":"Sign In";$("password").autocomplete=mode==="login"?"current-password":"new-password";clearMsg("authMessage")}
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();clearMsg("authMessage");const email=$("email").value.trim(),password=$("password").value;$("submitBtn").disabled=true;$("submitBtn").textContent="অপেক্ষা করুন...";
 try{if(mode==="signup"){const {data,error}=await db.auth.signUp({email,password});if(error)throw error;if(data.session){msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। প্রবেশ করা হচ্ছে...","ok")}else{msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাইয়ের লিংক পাঠানো হয়েছে। ইমেইল যাচাই করে Sign In করুন।","ok");return}}else{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error}}
 catch(err){msg("authMessage",err.message||"লগইন করা যায়নি। আবার চেষ্টা করুন।","error")}finally{$("submitBtn").disabled=false;$("submitBtn").textContent=mode==="login"?"Sign In →":"Create Account →"}});
