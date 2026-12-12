@@ -24,6 +24,67 @@ label{display:block;font-size:13px;margin:16px 0 7px}input,select{width:100%;pad
 .preview{margin-top:25px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.stat{background:var(--card);padding:14px;border-radius:13px;border:1px solid var(--line)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:20px;margin-top:7px}
 #app{display:none}.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 72px)}.side{background:var(--panel);border-right:1px solid var(--line);padding:22px 14px}.side button{display:block;width:100%;text-align:left;padding:12px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:var(--muted)}.side button.active,.side button:hover{background:var(--card);color:var(--green)}.content{padding:28px;max-width:1200px;width:100%;margin:auto}.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.heading h1{margin:0;font-size:27px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:24px;margin-top:9px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px}.section h3{margin:0 0 14px}.rowitem{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.rowitem:last-child{border:0}.positive{color:var(--green)}.negative{color:var(--red)}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hide{display:none!important}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modalbox{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.modalbox h3{margin-top:0}
 @media(max-width:760px){main.auth{grid-template-columns:1fr;margin:24px auto;gap:20px}.welcome h1{font-size:31px}.layout{grid-template-columns:1fr}.side{display:flex;gap:5px;overflow:auto;padding:9px;border-right:0;border-bottom:1px solid var(--line)}.side button{white-space:nowrap;width:auto;margin:0}.content{padding:18px 13px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.metric{padding:13px}.metric strong{font-size:20px}.two{grid-template-columns:1fr}.top{padding:0 4%}.panel{padding:21px}}
+
+/* Standard compact sizing across the app */
+body{font-size:14px;line-height:1.5}
+.top{height:60px;padding:0 4%;gap:12px}
+.brand{gap:9px;font-size:17px}
+.logo{width:34px;height:34px;border-radius:10px;font-size:20px}
+.ghost{padding:8px 12px;border-radius:9px;font-size:13px;min-height:36px}
+main.auth{width:min(1000px,92%);margin:32px auto;gap:32px}
+.welcome h1{font-size:clamp(26px,4vw,38px);line-height:1.25}
+.panel{border-radius:16px;padding:22px}
+.authbox h2{font-size:21px}
+.authbox>p{font-size:13px}
+label{font-size:13px;margin:13px 0 6px}
+input,select{font-size:14px;padding:10px 12px;min-height:40px;border-radius:9px}
+.primary,.google{font-size:14px;padding:10px 14px;min-height:40px;border-radius:9px;margin-top:14px}
+.google{margin-top:9px}
+.linkbtn{font-size:13px}
+.note{font-size:11px}
+.preview{padding:15px;border-radius:14px}
+.stat{padding:11px;border-radius:10px}
+.stat strong{font-size:18px}
+.layout{grid-template-columns:205px 1fr;min-height:calc(100vh - 60px)}
+.side{padding:16px 11px}
+.side button{font-size:13px;padding:10px 12px;margin:4px 0;border-radius:8px;min-height:38px}
+.content{padding:22px;max-width:1160px}
+.heading h1{font-size:22px}
+.grid{gap:12px;margin:18px 0}
+.metric{padding:14px;border-radius:13px}
+.metric small{font-size:12px}
+.metric strong{font-size:21px;margin-top:6px}
+.section{padding:15px;border-radius:13px;margin-bottom:13px}
+.section h3{font-size:16px;margin-bottom:11px}
+.rowitem{font-size:13px;padding:10px 0}
+.formrow{gap:10px}
+.modalbox{padding:19px;border-radius:15px}
+.modalbox h3{font-size:18px}
+.message{font-size:12px;padding:9px 11px}
+@media(max-width:760px){
+ .top{height:56px;padding:0 3%}
+ .brand{font-size:15px}
+ .logo{width:32px;height:32px;font-size:18px}
+ .ghost{font-size:12px;padding:7px 9px;min-height:34px}
+ main.auth{margin:20px auto;gap:16px}
+ .welcome h1{font-size:27px}
+ .panel{padding:18px}
+ .layout{grid-template-columns:1fr;min-height:calc(100vh - 56px)}
+ .side{gap:4px;padding:7px;min-height:48px}
+ .side button{font-size:12px;padding:8px 10px;min-height:34px}
+ .content{padding:15px 12px}
+ .heading h1{font-size:20px}
+ .grid{gap:8px;margin:14px 0}
+ .metric{padding:11px}
+ .metric strong{font-size:18px}
+ .metric small{font-size:11px}
+ .section{padding:13px}
+ .section h3{font-size:15px}
+ .two{gap:10px}
+ .primary,.google{font-size:13px;min-height:38px;padding:9px 12px}
+ .rowitem{font-size:12px}
+}
+
 </style>
 </head>
 <body>
