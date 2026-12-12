@@ -346,6 +346,18 @@ main.auth{align-items:start!important;margin-top:12px!important}
 .trend-bars .expense-track i{background:var(--red)}
 .trend-values{grid-column:2;display:flex;justify-content:space-between;font-size:10px;gap:8px}
 @media(max-width:760px){.overview-section-grid{grid-template-columns:minmax(0,1fr);gap:10px}.overview-section-grid .section{padding:14px}.trend-row{grid-template-columns:38px minmax(0,1fr)}}
+
+/* Collapsible mobile navigation below the app header */
+.mobile-menu-bar{display:none}
+@media(max-width:760px){
+ .mobile-menu-bar{display:block;padding:8px 13px;background:var(--bg);border-bottom:1px solid var(--line)}
+ .mobile-menu-toggle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-size:14px;font-weight:750}
+ .hamburger-icon{font-size:21px;line-height:1}
+ #mainNavigation{display:none;flex-direction:column;align-items:stretch;gap:4px;overflow:visible;padding:10px 13px;background:var(--panel);border-bottom:1px solid var(--line);border-right:0}
+ #mainNavigation.mobile-menu-open{display:flex}
+ #mainNavigation button{width:100%;min-height:42px;margin:0;padding:10px 13px;text-align:left;justify-content:flex-start;border-radius:9px;font-size:14px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body class="light">
@@ -384,8 +396,11 @@ main.auth{align-items:start!important;margin-top:12px!important}
 </main>
 
 <div id="app">
+ <div class="mobile-menu-bar">
+  <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mainNavigation" onclick="toggleMobileMenu()"><span class="hamburger-icon">☰</span><span>মেনু</span></button>
+ </div>
  <div class="layout">
-  <nav class="side">
+  <nav class="side" id="mainNavigation">
    <button class="active" data-page="overview" onclick="showPage('overview',this)">⌂ Overview</button>
    <button data-page="transactions" onclick="showPage('transactions',this)">⇄ লেনদেন</button>
    <button data-page="budgets" onclick="showPage('budgets',this)">▤ বাজেট</button>
@@ -575,7 +590,19 @@ function downloadFile(name,content,type){const blob=new Blob([content],{type}),u
 function exportCSV(){const rows=[["Date","Type","Category","Description","Amount"],...transactions.map(x=>[x.transaction_date,x.type,x.category,x.description||"",x.amount])];downloadFile("poribarer-aaybey-transactions.csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
 async function backupData(){await refreshModules();const payload={version:1,created_at:new Date().toISOString(),family:currentFamily,transactions,accounts,budgets,debts,savings_goals:savings,salary_templates:salaryTemplates,salary_entries:salaryEntries};downloadFile("poribarer-aaybey-backup.json",JSON.stringify(payload,null,2),"application/json")}
 function pageShell(title,body){$("pageExtra").innerHTML=body}
+function toggleMobileMenu(){
+ const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
+ if(!nav||!toggle)return;
+ const open=nav.classList.toggle("mobile-menu-open");
+ toggle.setAttribute("aria-expanded",String(open));
+ toggle.querySelector(".hamburger-icon").textContent=open?"✕":"☰";
+}
 async function showPage(page,btn){
+ const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
+ if(nav&&toggle&&window.matchMedia("(max-width:760px)").matches){
+  nav.classList.remove("mobile-menu-open");toggle.setAttribute("aria-expanded","false");
+  const icon=toggle.querySelector(".hamburger-icon");if(icon)icon.textContent="☰";
+ }
  document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");
  $("overviewContent").style.display=page==="overview"?"":"none";$("pageExtra").style.display=page==="overview"?"none":"block";
  if(page==="overview"){await loadData();return}
