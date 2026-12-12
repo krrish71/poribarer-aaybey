@@ -347,13 +347,12 @@ main.auth{align-items:start!important;margin-top:12px!important}
 .trend-values{grid-column:2;display:flex;justify-content:space-between;font-size:10px;gap:8px}
 @media(max-width:760px){.overview-section-grid{grid-template-columns:minmax(0,1fr);gap:10px}.overview-section-grid .section{padding:14px}.trend-row{grid-template-columns:38px minmax(0,1fr)}}
 
-/* Collapsible mobile navigation below the app header */
-.mobile-menu-bar{display:none}
+/* Compact hamburger control at the top-left of the dashboard */
+.mobile-menu-toggle{display:none}
 @media(max-width:760px){
- .mobile-menu-bar{display:block;padding:8px 13px;background:var(--bg);border-bottom:1px solid var(--line)}
- .mobile-menu-toggle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-size:14px;font-weight:750}
- .hamburger-icon{font-size:21px;line-height:1}
- #mainNavigation{display:none;flex-direction:column;align-items:stretch;gap:4px;overflow:visible;padding:10px 13px;background:var(--panel);border-bottom:1px solid var(--line);border-right:0}
+ .mobile-menu-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 0 10px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:22px;line-height:1}
+ .hamburger-icon{font-size:22px;line-height:1}
+ #mainNavigation{display:none;flex-direction:column;align-items:stretch;gap:4px;overflow:visible;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 12px}
  #mainNavigation.mobile-menu-open{display:flex}
  #mainNavigation button{width:100%;min-height:42px;margin:0;padding:10px 13px;text-align:left;justify-content:flex-start;border-radius:9px;font-size:14px}
  .layout{grid-template-columns:minmax(0,1fr)}
@@ -396,9 +395,6 @@ main.auth{align-items:start!important;margin-top:12px!important}
 </main>
 
 <div id="app">
- <div class="mobile-menu-bar">
-  <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mainNavigation" onclick="toggleMobileMenu()"><span class="hamburger-icon">☰</span><span>মেনু</span></button>
- </div>
  <div class="layout">
   <nav class="side" id="mainNavigation">
    <button class="active" data-page="overview" onclick="showPage('overview',this)">⌂ Overview</button>
@@ -413,6 +409,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
    <button onclick="logout()">↪ লগআউট</button>
   </nav>
   <section class="content">
+   <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNavigation" onclick="toggleMobileMenu()"><span class="hamburger-icon">☰</span></button>
    <div id="familySetup" class="section hide">
     <div class="heading">
      <h2>আপনার পরিবার তৈরি করুন</h2>
