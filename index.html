@@ -151,6 +151,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .heading>.primary{font-size:12px;padding:8px}
 }
 
+
+/* Justified alignment for readable text throughout the app */
+p,.note,.muted,.message,.preview,.section>p,.authbox>p,
+.welcome>p,.stat small,.metric small,.rowitem>span,
+#insight,#pageExtra p,#recentList,.modalbox label{
+ text-align:justify;
+ text-justify:inter-word;
+}
+.authbox .note:last-child{text-align:center}
+h1,h2,h3,.brand,.tag,.metric strong,.rowitem>b,
+button,label,.side button,input,select{
+ text-align:left;
+}
+button,.side button{text-align:center}
+input,select{text-align:left}
+@media(max-width:760px){
+ p,.note,.muted,.message,.preview,.section>p,.authbox>p,
+ .welcome>p,.rowitem>span,#insight,#pageExtra p,#recentList{
+  text-align:justify;
+  text-justify:inter-word;
+ }
+}
+
 </style>
 </head>
 <body>
