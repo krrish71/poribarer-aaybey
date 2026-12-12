@@ -517,3 +517,9 @@ db.auth.onAuthStateChange((event,session)=>{if(session?.user){setTimeout(()=>sho
 .brand{font-size:15px;gap:7px}
 .logo{width:28px;height:28px;border-radius:8px;font-size:17px}
 .top .ghost{min-height:30px;padding:5px 8px;font-size:11px;border-radius:8px}
+
+
+/* Move login introduction and feature list upward */
+main.auth{align-items:start!important;margin-top:12px!important}
+.welcome{align-self:start!important;margin-top:0!important;transform:translateY(-8px)}
+.login-highlights{margin-top:12px!important}
