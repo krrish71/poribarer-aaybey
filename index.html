@@ -313,25 +313,6 @@ main.auth{align-items:start!important;margin-top:12px!important}
 .welcome{align-self:start!important;margin-top:0!important;transform:translateY(-8px)}
 .login-highlights{margin-top:12px!important}
 
-/* Compact, focused authentication panel */
-.authbox{width:100%;max-width:390px!important;justify-self:end;padding:22px!important;border-radius:18px!important;box-shadow:0 14px 38px #0002}
-.authbox:after{left:22px;right:22px}
-.auth-choice-title{text-align:center;font-size:19px!important;line-height:1.35;margin:2px 0 14px!important;letter-spacing:-.35px}
-.authbox .primary,.authbox .google{min-height:42px;padding:10px 13px;margin-top:10px;font-size:13px;border-radius:10px}
-.authbox .security-note{margin:13px 0 0;padding:8px 10px;text-align:center!important;font-size:11px;line-height:1.4;border:0;background:transparent}
-.authbox .auth-credit{margin:5px 0 0;padding:0;border:0;text-align:center;font-size:10px}
-#loginFields h2{font-size:20px;margin:0 0 10px}
-#loginFields label{margin:11px 0 5px}
-#loginFields input{min-height:41px;padding:9px 11px}
-#loginFields .primary{margin-top:13px}
-#loginFields>div{margin-top:9px!important;font-size:12px!important}
-#loginFields .linkbtn{font-size:11px}
-@media(max-width:760px){
- .authbox{max-width:360px!important;justify-self:center;padding:18px 17px!important}
- .auth-choice-title{font-size:18px!important;margin-bottom:10px!important}
- .authbox .security-note{margin-top:9px}
-}
-
 </style>
 </head>
 <body class="light">
@@ -353,7 +334,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
  </section>
  <section class="panel authbox">
   <div id="authChoice">
-   <h2 class="auth-choice-title">Login or continue with Google</h2>
+   <h2 style="text-align:center;margin:4px 0 18px">Login or continue with Google</h2>
    <button class="primary" type="button" onclick="showLoginForm()">Login</button>
    <button class="google" id="googleBtn" onclick="googleLogin()">🌐 Continue with Google</button>
   </div>
@@ -369,8 +350,8 @@ main.auth{align-items:start!important;margin-top:12px!important}
    <button class="linkbtn" style="display:block;margin:8px auto 0" type="button" onclick="backToAuthChoice()">← Back</button>
   </div>
   <div id="authMessage" class="message"></div>
-  <p class="note security-note">🔒 নিরাপদ পারিবারিক হিসাব</p>
-  <p class="note auth-credit">© 2026 · SL Krishna</p>
+  <p class="note security-note">🔒 আপনার পরিবারের আর্থিক তথ্য ব্যক্তিগত অ্যাকাউন্টে সুরক্ষিত থাকবে। একই অ্যাকাউন্ট একাধিক ডিভাইসে ব্যবহার করা যাবে।</p>
+  <p class="note" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">App Development: 2026<br>Developed by: <strong>SL Krishna</strong></p>
  </section>
 </main>
 
