@@ -237,12 +237,50 @@ input,select{text-align:left}
 .highlight-card small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.5}
 @media(max-width:760px){.login-highlights{margin-top:18px;gap:8px}.highlight-card{padding:11px 12px}.highlight-icon{width:38px;height:38px;flex-basis:38px}}
 
+
+/* Simple icon-first family finance dashboard */
+.dashboard-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 1px 10px;font-weight:800;font-size:15px;color:var(--text)}
+.dashboard-section-title small{font-size:11px;font-weight:500;color:var(--muted)}
+#dashboardContent>.heading{padding:5px 2px 10px}
+#dashboardContent>.heading .primary{border-radius:12px;box-shadow:0 5px 14px #079b6b22}
+#dashboardContent .grid{margin:8px 0 18px;gap:10px}
+#dashboardContent .metric{position:relative;min-height:112px;padding:14px 15px 13px 58px;border-radius:16px;box-shadow:0 5px 18px #23334b08;background:var(--panel)}
+#dashboardContent .metric-icon{position:absolute;left:14px;top:17px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#079b6b16;color:#079b6b}
+#dashboardContent .expense-card .metric-icon{background:#e45b6818;color:#df5866}
+#dashboardContent .balance-card .metric-icon{background:#426be918;color:#426be9}
+#dashboardContent .count-card .metric-icon{background:#9b70df18;color:#8d61d5}
+#dashboardContent .metric small{font-size:12px}
+#dashboardContent .metric strong{font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+.quick-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 20px}
+.quick-tile{min-width:0;min-height:132px;padding:15px 10px 13px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 18px #23334b08;transition:transform .16s,border-color .16s,box-shadow .16s}
+.quick-tile:active{transform:scale(.98)}
+.quick-tile:hover{transform:translateY(-2px);border-color:#9db5ca;box-shadow:0 9px 22px #23334b12}
+.quick-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:27px;font-weight:750;background:#079b6b17;color:#079b6b}
+.tile-expense .quick-icon{background:#e45b6818;color:#df5866}
+.tile-history .quick-icon{background:#426be918;color:#426be9}
+.tile-budget .quick-icon{background:#9b70df18;color:#8d61d5}
+.quick-tile b{font-size:13px;line-height:1.4}
+.quick-tile small{font-size:10px;color:var(--muted);line-height:1.35;text-align:center}
+#dashboardContent .two{gap:12px}
+#dashboardContent .section{border-radius:16px;box-shadow:0 5px 18px #23334b08}
+@media(max-width:760px){
+ #dashboardContent>.heading{align-items:center}
+ #dashboardContent>.heading .primary{font-size:12px;padding:9px 10px}
+ #dashboardContent .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #dashboardContent .metric{min-height:96px;padding:12px 10px 11px 52px}
+ #dashboardContent .metric-icon{left:11px;top:14px;width:32px;height:32px}
+ #dashboardContent .metric strong{font-size:18px}
+ .quick-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .quick-tile{min-height:116px}
+ .dashboard-section-title{margin-top:16px}
+}
+
 </style>
 </head>
-<body>
+<body class="light">
 <header class="top">
  <div class="brand"><div class="logo">৳</div><span>Poribarer <span class="green">aaybey</span></span></div>
- <div style="display:flex;gap:8px"><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">☀️ Light</button></div>
+ <div style="display:flex;gap:8px"><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
 </header>
 
 <main class="auth" id="authView">
@@ -295,11 +333,19 @@ input,select{text-align:left}
    </div>
    <div id="dashboardContent">
     <div class="heading"><div><h1 id="pageTitle">Overview</h1><div class="muted" id="userEmail" style="font-size:13px;margin-top:5px"></div></div><button class="primary" style="width:auto;margin:0" onclick="openTx()">＋ আয় / ব্যয় যোগ করুন</button></div>
+    <div class="dashboard-section-title"><span>এই মাসের সারাংশ</span><small>চলতি মাস</small></div>
     <div class="grid">
-     <div class="metric"><small>মোট আয়</small><strong class="green" id="incomeTotal">৳ ০</strong></div>
-     <div class="metric"><small>মোট ব্যয়</small><strong id="expenseTotal">৳ ০</strong></div>
-     <div class="metric"><small>অবশিষ্ট</small><strong id="balanceTotal" style="color:var(--blue)">৳ ০</strong></div>
-     <div class="metric"><small>লেনদেন</small><strong id="txCount">০</strong></div>
+     <div class="metric income-card"><span class="metric-icon">↗</span><small>মোট আয়</small><strong class="green" id="incomeTotal">৳ ০</strong></div>
+     <div class="metric expense-card"><span class="metric-icon">↘</span><small>মোট ব্যয়</small><strong id="expenseTotal">৳ ০</strong></div>
+     <div class="metric balance-card"><span class="metric-icon">৳</span><small>অবশিষ্ট</small><strong id="balanceTotal" style="color:var(--blue)">৳ ০</strong></div>
+     <div class="metric count-card"><span class="metric-icon">▤</span><small>লেনদেন</small><strong id="txCount">০</strong></div>
+    </div>
+    <div class="dashboard-section-title"><span>দ্রুত কাজ</span><small>এক ট্যাপে শুরু করুন</small></div>
+    <div class="quick-menu">
+     <button class="quick-tile tile-income" onclick="openTx('income')"><span class="quick-icon">＋</span><b>আয় যোগ করুন</b><small>নতুন আয়ের হিসাব</small></button>
+     <button class="quick-tile tile-expense" onclick="openTx('expense')"><span class="quick-icon">−</span><b>ব্যয় যোগ করুন</b><small>খরচের হিসাব রাখুন</small></button>
+     <button class="quick-tile tile-history" onclick="showPage('transactions',document.querySelector('[data-page=transactions]'))"><span class="quick-icon">⇄</span><b>লেনদেন</b><small>সব হিসাব একসাথে</small></button>
+     <button class="quick-tile tile-budget" onclick="showPage('budgets',document.querySelector('[data-page=budgets]'))"><span class="quick-icon">▦</span><b>বাজেট</b><small>বাজেট বিভাগ</small></button>
     </div>
     <div class="two">
      <div class="section"><h3>সাম্প্রতিক লেনদেন</h3><div id="recentList" class="muted">এখনো কোনো লেনদেন নেই।</div></div>
@@ -373,7 +419,7 @@ $("insight").textContent=transactions.length?`এই মাসে আয় ${money
 $("pageTitle").textContent=currentFamily.name+" — Overview"}
 function money(n){return "৳ "+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2})}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openTx(){$("txDate").value=new Date().toISOString().slice(0,10);$("txModal").style.display="flex";clearMsg("txMessage")}
+function openTx(type){$("txDate").value=new Date().toISOString().slice(0,10);if(type)$("txType").value=type;$("txModal").style.display="flex";clearMsg("txMessage")}
 function closeTx(){$("txModal").style.display="none"}
 $("txForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentFamily||!currentMember)return;const payload={family_id:currentFamily.id,member_id:currentMember.id,type:$("txType").value,amount:Number($("txAmount").value),category:$("txCategory").value.trim(),description:$("txDescription").value.trim(),transaction_date:$("txDate").value};
 const {error}=await db.from("transactions").insert(payload);if(error){msg("txMessage","সংরক্ষণ হয়নি: "+error.message,"error");return}closeTx();$("txForm").reset();await loadData()});
