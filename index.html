@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -9,26 +10,86 @@
 <style>
 :root{--bg:#0b1220;--panel:#111c2e;--card:#17243a;--text:#f5f7fb;--muted:#9aa9bd;--line:#26364d;--green:#35d39a;--blue:#7898ff;--red:#ff7b86}
 body.light{--bg:#f3f6fb;--panel:#fff;--card:#f7f9fd;--text:#182338;--muted:#6b7890;--line:#e3e9f2;--green:#079b6b;--blue:#426be9;--red:#d94b5a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .top{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--panel)}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#062319;background:linear-gradient(135deg,#35d39a,#8af0c5);font-size:23px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}
+.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#062319;background:linear-gradient(135deg,#35d39a,#8af0c5);font-size:23px}
 .ghost{background:var(--card);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:11px}
 main.auth{width:min(1080px,92%);margin:42px auto;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.welcome h1{font-size:clamp(30px,5vw,47px);line-height:1.2}.green{color:var(--green)}.muted{color:var(--muted)}.tag{display:inline-block;padding:7px 12px;border-radius:30px;background:#35d39a18;color:var(--green);font-size:12px;font-weight:750}
+.welcome h1{font-size:clamp(30px,5vw,47px);line-height:1.2}
+.green{color:var(--green)}
+.muted{color:var(--muted)}
+.tag{display:inline-block;padding:7px 12px;border-radius:30px;background:#35d39a18;color:var(--green);font-size:12px;font-weight:750}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 16px 45px #0002}
-.authbox h2{margin:0 0 6px}.authbox>p{color:var(--muted);font-size:14px}
-label{display:block;font-size:13px;margin:16px 0 7px}input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);outline:none}input:focus,select:focus{border-color:var(--green)}
-.primary,.google{width:100%;padding:14px;border-radius:11px;font-weight:750;margin-top:17px}.primary{border:0;background:linear-gradient(100deg,#27c990,#55dfa9);color:#062319}.google{border:1px solid var(--line);background:var(--card);color:var(--text);margin-top:10px}
-.linkbtn{border:0;background:none;color:var(--green);padding:8px 0;font-weight:700}.note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:18px}.message{margin-top:13px;padding:11px 13px;border-radius:10px;background:#ffbd5920;color:#ffc66d;font-size:13px;display:none;white-space:pre-wrap}.message.error{background:#ff65721c;color:var(--red)}.message.ok{background:#35d39a18;color:var(--green)}
-.preview{margin-top:25px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.stat{background:var(--card);padding:14px;border-radius:13px;border:1px solid var(--line)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:20px;margin-top:7px}
-#app{display:none}.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 72px)}.side{background:var(--panel);border-right:1px solid var(--line);padding:22px 14px}.side button{display:block;width:100%;text-align:left;padding:12px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:var(--muted)}.side button.active,.side button:hover{background:var(--card);color:var(--green)}.content{padding:28px;max-width:1200px;width:100%;margin:auto}.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.heading h1{margin:0;font-size:27px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:24px;margin-top:9px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px}.section h3{margin:0 0 14px}.rowitem{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.rowitem:last-child{border:0}.positive{color:var(--green)}.negative{color:var(--red)}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hide{display:none!important}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modalbox{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.modalbox h3{margin-top:0}
-@media(max-width:760px){main.auth{grid-template-columns:1fr;margin:24px auto;gap:20px}.welcome h1{font-size:31px}.layout{grid-template-columns:1fr}.side{display:flex;gap:5px;overflow:auto;padding:9px;border-right:0;border-bottom:1px solid var(--line)}.side button{white-space:nowrap;width:auto;margin:0}.content{padding:18px 13px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.metric{padding:13px}.metric strong{font-size:20px}.two{grid-template-columns:1fr}.top{padding:0 4%}.panel{padding:21px}}
+.authbox h2{margin:0 0 6px}
+.authbox>p{color:var(--muted);font-size:14px}
+label{display:block;font-size:13px;margin:16px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--green)}
+.primary,.google{width:100%;padding:14px;border-radius:11px;font-weight:750;margin-top:17px}
+.primary{border:0;background:linear-gradient(100deg,#27c990,#55dfa9);color:#062319}
+.google{border:1px solid var(--line);background:var(--card);color:var(--text);margin-top:10px}
+.linkbtn{border:0;background:none;color:var(--green);padding:8px 0;font-weight:700}
+.note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:18px}
+.message{margin-top:13px;padding:11px 13px;border-radius:10px;background:#ffbd5920;color:#ffc66d;font-size:13px;display:none;white-space:pre-wrap}
+.message.error{background:#ff65721c;color:var(--red)}
+.message.ok{background:#35d39a18;color:var(--green)}
+.preview{margin-top:25px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--card);padding:14px;border-radius:13px;border:1px solid var(--line)}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:20px;margin-top:7px}
+#app{display:none}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 72px)}
+.side{background:var(--panel);border-right:1px solid var(--line);padding:22px 14px}
+.side button{display:block;width:100%;text-align:left;padding:12px 14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:var(--muted)}
+.side button.active,.side button:hover{background:var(--card);color:var(--green)}
+.content{padding:28px;max-width:1200px;width:100%;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.heading h1{margin:0;font-size:27px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
+.metric small{color:var(--muted)}
+.metric strong{display:block;font-size:24px;margin-top:9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px}
+.section h3{margin:0 0 14px}
+.rowitem{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rowitem:last-child{border:0}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hide{display:none!important}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modalbox{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.modalbox h3{margin-top:0}
+@media(max-width:760px){
+main.auth{grid-template-columns:1fr;margin:24px auto;gap:20px}
+.welcome h1{font-size:31px}
+.layout{grid-template-columns:1fr}
+.side{display:flex;gap:5px;overflow:auto;padding:9px;border-right:0;border-bottom:1px solid var(--line)}
+.side button{white-space:nowrap;width:auto;margin:0}
+.content{padding:18px 13px}
+.grid{grid-template-columns:repeat(2,1fr);gap:9px}
+.metric{padding:13px}
+.metric strong{font-size:20px}
+.two{grid-template-columns:1fr}
+.top{padding:0 4%}
+.panel{padding:21px}
+}
 </style>
 </head>
 <body>
+
 <header class="top">
  <div class="brand"><div class="logo">৳</div><span>Poribarer <span class="green">aaybey</span></span></div>
- <div style="display:flex;gap:8px"><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">☀️ Light</button></div>
+ <div style="display:flex;gap:8px">
+  <button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button>
+  <button class="ghost" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+ </div>
 </header>
 
 <main class="auth" id="authView">
@@ -36,19 +97,33 @@ label{display:block;font-size:13px;margin:16px 0 7px}input,select{width:100%;pad
   <span class="tag">✦ SMART FAMILY FINANCE</span>
   <h1>পরিবারের অর্থব্যবস্থা,<br><span class="green">এবার আরও স্মার্ট।</span></h1>
   <p class="muted" style="line-height:1.8">পরিবারের আয়, ব্যয়, সঞ্চয় ও বাজেট—সবকিছু এক জায়গায়। সহজ হিসাব, সুন্দর পরিকল্পনা এবং AI-ভিত্তিক আর্থিক সহায়তা।</p>
-  <div class="preview"><b>আপনার স্মার্ট ফাইন্যান্স ড্যাশবোর্ড</b><div class="muted" style="font-size:13px;margin-top:5px">উদাহরণ নয়—লগইন করার পর আপনার নিজের তথ্য দেখাবে।</div>
-   <div class="stats"><div class="stat"><small>মোট আয়</small><strong class="green">৳ —</strong></div><div class="stat"><small>মোট ব্যয়</small><strong>৳ —</strong></div><div class="stat"><small>অবশিষ্ট</small><strong style="color:var(--blue)">৳ —</strong></div><div class="stat"><small>লেনদেন</small><strong>—</strong></div></div>
+  <div class="preview">
+   <b>আপনার স্মার্ট ফাইন্যান্স ড্যাশবোর্ড</b>
+   <div class="muted" style="font-size:13px;margin-top:5px">লগইন করার পর আপনার নিজের তথ্য দেখাবে।</div>
+   <div class="stats">
+    <div class="stat"><small>মোট আয়</small><strong class="green">৳ —</strong></div>
+    <div class="stat"><small>মোট ব্যয়</small><strong>৳ —</strong></div>
+    <div class="stat"><small>অবশিষ্ট</small><strong style="color:var(--blue)">৳ —</strong></div>
+    <div class="stat"><small>লেনদেন</small><strong>—</strong></div>
+   </div>
   </div>
  </section>
+
  <section class="panel authbox">
-  <h2 id="authTitle">স্বাগতম 👋</h2><p id="authSubtitle">আপনার অ্যাকাউন্টে প্রবেশ করুন</p>
+  <h2 id="authTitle">স্বাগতম 👋</h2>
+  <p id="authSubtitle">আপনার অ্যাকাউন্টে প্রবেশ করুন</p>
   <form id="authForm">
-   <label>Email Address</label><input id="email" type="email" autocomplete="email" placeholder="আপনার ইমেইল" required>
-   <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" required minlength="6">
+   <label>Email Address</label>
+   <input id="email" type="email" autocomplete="email" placeholder="আপনার ইমেইল" required>
+   <label>Password</label>
+   <input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" required minlength="6">
    <button class="primary" id="submitBtn" type="submit">Sign In →</button>
   </form>
   <button class="google" id="googleBtn" onclick="googleLogin()">🌐 Continue with Google</button>
-  <div style="text-align:center;margin-top:15px;font-size:14px"><span id="switchText">নতুন অ্যাকাউন্ট প্রয়োজন?</span> <button class="linkbtn" id="switchBtn" onclick="switchMode()">Create Account</button></div>
+  <div style="text-align:center;margin-top:15px;font-size:14px">
+   <span id="switchText">নতুন অ্যাকাউন্ট প্রয়োজন?</span>
+   <button class="linkbtn" id="switchBtn" onclick="switchMode()">Create Account</button>
+  </div>
   <button class="linkbtn" style="font-size:12px" onclick="resetPassword()">পাসওয়ার্ড ভুলে গেছেন?</button>
   <div id="authMessage" class="message"></div>
   <p class="note">🔒 আপনার পরিবারের আর্থিক তথ্য ব্যক্তিগত অ্যাকাউন্টে সুরক্ষিত থাকবে। একই অ্যাকাউন্ট একাধিক ডিভাইসে ব্যবহার করা যাবে।</p>
@@ -64,93 +139,435 @@ label{display:block;font-size:13px;margin:16px 0 7px}input,select{width:100%;pad
    <button data-page="family" onclick="showPage('family',this)">♧ Family</button>
    <button onclick="logout()">↪ Sign out</button>
   </nav>
+
   <section class="content">
-   <div id="familySetup" class="section hide"><h2>আপনার পরিবার তৈরি করুন</h2><p class="muted">শুরু করতে পরিবারের একটি নাম দিন।</p><label>পরিবারের নাম</label><input id="familyName" placeholder="যেমন: আমাদের পরিবার"><button class="primary" onclick="createFamily()">পরিবার তৈরি করুন</button><div id="familyMessage" class="message"></div></div>
+   <div id="familySetup" class="section hide">
+    <h2>আপনার পরিবার তৈরি করুন</h2>
+    <p class="muted">শুরু করতে পরিবারের একটি নাম দিন।</p>
+    <label>পরিবারের নাম</label>
+    <input id="familyName" placeholder="যেমন: আমাদের পরিবার">
+    <button class="primary" onclick="createFamily()">পরিবার তৈরি করুন</button>
+    <div id="familyMessage" class="message"></div>
+   </div>
+
    <div id="dashboardContent">
-    <div class="heading"><div><h1 id="pageTitle">Overview</h1><div class="muted" id="userEmail" style="font-size:13px;margin-top:5px"></div></div><button class="primary" style="width:auto;margin:0" onclick="openTx()">＋ আয় / ব্যয় যোগ করুন</button></div>
+    <div class="heading">
+     <div>
+      <h1 id="pageTitle">Overview</h1>
+      <div class="muted" id="userEmail" style="font-size:13px;margin-top:5px"></div>
+     </div>
+     <button class="primary" style="width:auto;margin:0" onclick="openTx()">＋ আয় / ব্যয় যোগ করুন</button>
+    </div>
+
     <div class="grid">
      <div class="metric"><small>মোট আয়</small><strong class="green" id="incomeTotal">৳ ০</strong></div>
      <div class="metric"><small>মোট ব্যয়</small><strong id="expenseTotal">৳ ০</strong></div>
      <div class="metric"><small>অবশিষ্ট</small><strong id="balanceTotal" style="color:var(--blue)">৳ ০</strong></div>
      <div class="metric"><small>লেনদেন</small><strong id="txCount">০</strong></div>
     </div>
+
     <div class="two">
      <div class="section"><h3>সাম্প্রতিক লেনদেন</h3><div id="recentList" class="muted">এখনো কোনো লেনদেন নেই।</div></div>
      <div class="section"><h3>স্মার্ট ফাইন্যান্স</h3><p class="muted" id="insight">লেনদেন যোগ করলে আপনার আয়-ব্যয়ের সারসংক্ষেপ এখানে দেখা যাবে।</p></div>
     </div>
-    <div class="section" id="pageExtra"><h3>আপনার হিসাব</h3><p class="muted">লেনদেন যোগ করে পরিবারের আর্থিক হিসাব শুরু করুন।</p></div>
+
+    <div class="section" id="pageExtra">
+     <h3>আপনার হিসাব</h3>
+     <p class="muted">লেনদেন যোগ করে পরিবারের আর্থিক হিসাব শুরু করুন।</p>
+    </div>
    </div>
   </section>
  </div>
 </div>
 
-<div class="modal" id="txModal"><div class="modalbox"><h3>নতুন লেনদেন</h3>
- <form id="txForm"><label>ধরন</label><select id="txType"><option value="expense">ব্যয়</option><option value="income">আয়</option></select>
- <label>পরিমাণ (৳)</label><input id="txAmount" type="number" min="1" step="0.01" required>
- <label>খাত</label><input id="txCategory" placeholder="যেমন: বাজার, বেতন, বাসা ভাড়া" required>
- <label>বিবরণ (ঐচ্ছিক)</label><input id="txDescription" placeholder="সংক্ষিপ্ত বিবরণ">
- <label>তারিখ</label><input id="txDate" type="date" required>
- <button class="primary" type="submit">সংরক্ষণ করুন</button><button class="ghost" type="button" style="width:100%;margin-top:9px" onclick="closeTx()">বাতিল</button><div id="txMessage" class="message"></div></form>
- </div></div>
+<div class="modal" id="txModal">
+ <div class="modalbox">
+  <h3>নতুন লেনদেন</h3>
+  <form id="txForm">
+   <label>ধরন</label>
+   <select id="txType">
+    <option value="expense">ব্যয়</option>
+    <option value="income">আয়</option>
+   </select>
+   <label>পরিমাণ (৳)</label>
+   <input id="txAmount" type="number" min="1" step="0.01" required>
+   <label>খাত</label>
+   <input id="txCategory" placeholder="যেমন: বাজার, বেতন, বাসা ভাড়া" required>
+   <label>বিবরণ (ঐচ্ছিক)</label>
+   <input id="txDescription" placeholder="সংক্ষিপ্ত বিবরণ">
+   <label>তারিখ</label>
+   <input id="txDate" type="date" required>
+   <button class="primary" type="submit">সংরক্ষণ করুন</button>
+   <button class="ghost" type="button" style="width:100%;margin-top:9px" onclick="closeTx()">বাতিল</button>
+   <div id="txMessage" class="message"></div>
+  </form>
+ </div>
+</div>
 
 <script>
 const SUPABASE_URL="https://cfwawizlncxdicjvngfw.supabase.co";
 const SUPABASE_KEY="sb_publishable_2AF1VMJg2CrpEzEVQE-S6g_ijXDho3Y";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null,currentFamily=null,currentMember=null,transactions=[],budgets=[],mode="login";
+
+let currentUser=null;
+let currentFamily=null;
+let currentMember=null;
+let transactions=[];
+let budgets=[];
+let mode="login";
+
 const $=id=>document.getElementById(id);
-function msg(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type;el.style.display="block"}
-function clearMsg(id){$(id).style.display="none"}
-function toggleTheme(){document.body.classList.toggle("light");$("themeBtn").textContent=document.body.classList.contains("light")?"🌙 Dark":"☀️ Light"}
-function toggleLang(){alert("বাংলা ও English ভাষা পরিবর্তন সম্পূর্ণভাবে পরবর্তী UI আপডেটে চালু হবে।")}
-function switchMode(){mode=mode==="login"?"signup":"login";$("authTitle").textContent=mode==="login"?"স্বাগতম 👋":"নতুন অ্যাকাউন্ট তৈরি করুন";$("authSubtitle").textContent=mode==="login"?"আপনার অ্যাকাউন্টে প্রবেশ করুন":"ইমেইল ও পাসওয়ার্ড দিয়ে নিবন্ধন করুন";$("submitBtn").textContent=mode==="login"?"Sign In →":"Create Account →";$("switchText").textContent=mode==="login"?"নতুন অ্যাকাউন্ট প্রয়োজন?":"আগে থেকেই অ্যাকাউন্ট আছে?";$("switchBtn").textContent=mode==="login"?"Create Account":"Sign In";$("password").autocomplete=mode==="login"?"current-password":"new-password";clearMsg("authMessage")}
-$("authForm").addEventListener("submit",async e=>{e.preventDefault();clearMsg("authMessage");const email=$("email").value.trim(),password=$("password").value;$("submitBtn").disabled=true;$("submitBtn").textContent="অপেক্ষা করুন...";
-try{if(mode==="signup"){const {data,error}=await db.auth.signUp({email,password});if(error)throw error;if(data.session){msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। প্রবেশ করা হচ্ছে...","ok")}else{msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাইয়ের লিংক পাঠানো হয়েছে। ইমেইল যাচাই করে Sign In করুন।","ok");return}}else {
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error) throw error;
-  if(data?.user) await showApp(data.user);
+
+function msg(id,text,type=""){
+ const el=$(id);
+ el.textContent=text;
+ el.className="message "+type;
+ el.style.display="block";
 }
-catch(err){msg("authMessage",err.message||"লগইন করা যায়নি। আবার চেষ্টা করুন।","error")}finally{$("submitBtn").disabled=false;$("submitBtn").textContent=mode==="login"?"Sign In →":"Create Account →"}});
-async function googleLogin(){clearMsg("authMessage");const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,"error")}
-async function resetPassword(){const email=$("email").value.trim();if(!email){msg("authMessage","আগে Email Address লিখুন।","error");return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)msg("authMessage",error.message,"error");else msg("authMessage","পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে।","ok")}
-async function logout(){await db.auth.signOut();currentUser=null;currentFamily=null;showAuth()}
-function showAuth(){$("authView").style.display="grid";$("app").style.display="none"}
-async function showApp(user){currentUser=user;$("authView").style.display="none";$("app").style.display="block";$("userEmail").textContent=user.email||"";await loadFamily()}
-async function loadFamily(){ $("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");
-const {data:member,error}=await db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle();
-if(error){msg("familyMessage","পরিবারের তথ্য লোড করা যায়নি: "+error.message,"error");$("familySetup").classList.remove("hide");$("dashboardContent").classList.add("hide");return}
-if(!member){$("familySetup").classList.remove("hide");$("dashboardContent").classList.add("hide");return}
-currentMember=member;const {data:family,error:familyError}=await db.from("families").select("id,name").eq("id",member.family_id).maybeSingle();
-if(familyError||!family){msg("familyMessage","পরিবারের তথ্য পাওয়া যায়নি। "+(familyError?.message||""),"error");return}
-currentFamily=family;await loadData()}
-async function createFamily(){const name=$("familyName").value.trim();if(!name){msg("familyMessage","পরিবারের নাম লিখুন।","error");return}
-const {data:family,error}=await db.from("families").insert({name,created_by:currentUser.id}).select("id,name").single();
-if(error){msg("familyMessage","পরিবার তৈরি হয়নি: "+error.message,"error");return}
-const {data:member,error:memberError}=await db.from("family_members").insert({family_id:family.id,user_id:currentUser.id,member_name:currentUser.email,role:"owner"}).select("id,family_id,member_name,role").single();
-if(memberError){msg("familyMessage","পরিবার তৈরি হয়েছে, কিন্তু সদস্য যুক্ত হয়নি: "+memberError.message,"error");return}
-currentFamily=family;currentMember=member;$("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");await loadData()}
-async function loadData(){const start=new Date();start.setDate(1);start.setHours(0,0,0,0);const end=new Date(start.getFullYear(),start.getMonth()+1,1);
-const {data,error}=await db.from("transactions").select("id,type,amount,category,description,transaction_date").eq("family_id",currentFamily.id).gte("transaction_date",start.toISOString().slice(0,10)).lt("transaction_date",end.toISOString().slice(0,10)).order("transaction_date",{ascending:false});
-if(error){msg("txMessage","লেনদেন লোড হয়নি: "+error.message,"error");transactions=[]}else transactions=data||[];
-const income=transactions.filter(x=>x.type==="income").reduce((a,x)=>a+Number(x.amount),0),expense=transactions.filter(x=>x.type==="expense").reduce((a,x)=>a+Number(x.amount),0);
-$("incomeTotal").textContent=money(income);$("expenseTotal").textContent=money(expense);$("balanceTotal").textContent=money(income-expense);$("txCount").textContent=transactions.length;
-$("recentList").innerHTML=transactions.length?transactions.slice(0,7).map(x=>`<div class="rowitem"><span>${esc(x.category)}<br><small class="muted">${esc(x.transaction_date||"")}</small></span><b class="${x.type==="income"?"positive":"negative"}">${x.type==="income"?"+":"−"}${money(Number(x.amount))}</b></div>`).join(""):"এখনো কোনো লেনদেন নেই।";
-$("insight").textContent=transactions.length?`এই মাসে আয় ${money(income)}, ব্যয় ${money(expense)}। ${income>=expense?"আয়ের তুলনায় ব্যয় কম—সঞ্চয়ের সুযোগ আছে।":"ব্যয় আয়ের চেয়ে বেশি। খরচের খাতগুলো পর্যালোচনা করুন।"}`:"লেনদেন যোগ করলে আপনার আয়-ব্যয়ের সারসংক্ষেপ এখানে দেখা যাবে।";
-$("pageTitle").textContent=currentFamily.name+" — Overview"}
-function money(n){return "৳ "+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2})}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openTx(){$("txDate").value=new Date().toISOString().slice(0,10);$("txModal").style.display="flex";clearMsg("txMessage")}
-function closeTx(){$("txModal").style.display="none"}
-$("txForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentFamily||!currentMember)return;const payload={family_id:currentFamily.id,member_id:currentMember.id,type:$("txType").value,amount:Number($("txAmount").value),category:$("txCategory").value.trim(),description:$("txDescription").value.trim(),transaction_date:$("txDate").value};
-const {error}=await db.from("transactions").insert(payload);if(error){msg("txMessage","সংরক্ষণ হয়নি: "+error.message,"error");return}closeTx();$("txForm").reset();await loadData()});
-function showPage(page,btn){document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");
-const titles={overview:"Overview",transactions:"Transactions",budgets:"Budgets",family:"Family"};$("pageTitle").textContent=titles[page]||"Overview";
-if(page==="transactions"){$("pageExtra").innerHTML="<h3>সব সাম্প্রতিক লেনদেন</h3>"+(transactions.length?transactions.map(x=>`<div class=\"rowitem\"><span>${esc(x.category)} · ${esc(x.transaction_date)}</span><b>${money(x.amount)}</b></div>`).join(""):"<p class=\"muted\">কোনো লেনদেন নেই।</p>")}
-else if(page==="budgets")$("pageExtra").innerHTML="<h3>বাজেট</h3><p class=\"muted\">বাজেট ব্যবস্থাপনা পরবর্তী ধাপে যুক্ত হবে।</p>";
-else if(page==="family")$("pageExtra").innerHTML=`<h3>পরিবার</h3><p class="muted">পরিবার: ${esc(currentFamily?.name||"")}</p><p class="muted">সদস্য ব্যবস্থাপনা পরবর্তী ধাপে যুক্ত হবে।</p>`;
-else $("pageExtra").innerHTML="<h3>আপনার হিসাব</h3><p class=\"muted\">লেনদেন যোগ করে পরিবারের আর্থিক হিসাব শুরু করুন।</p>"}
-db.auth.onAuthStateChange((event,session)=>{if(session?.user){setTimeout(()=>showApp(session.user),0)}else if(event==="SIGNED_OUT"){showAuth()}});
-(async()=>{const {data:{session}}=await db.auth.getSession();if(session?.user)await showApp(session.user);else showAuth()})();
+
+function clearMsg(id){
+ $(id).style.display="none";
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ $("themeBtn").textContent=document.body.classList.contains("light")?"🌙 Dark":"☀️ Light";
+}
+
+function toggleLang(){
+ alert("বাংলা ও English ভাষা পরিবর্তন পরবর্তী UI আপডেটে চালু হবে।");
+}
+
+function switchMode(){
+ mode=mode==="login"?"signup":"login";
+ $("authTitle").textContent=mode==="login"?"স্বাগতম 👋":"নতুন অ্যাকাউন্ট তৈরি করুন";
+ $("authSubtitle").textContent=mode==="login"?"আপনার অ্যাকাউন্টে প্রবেশ করুন":"ইমেইল ও পাসওয়ার্ড দিয়ে নিবন্ধন করুন";
+ $("submitBtn").textContent=mode==="login"?"Sign In →":"Create Account →";
+ $("switchText").textContent=mode==="login"?"নতুন অ্যাকাউন্ট প্রয়োজন?":"আগে থেকেই অ্যাকাউন্ট আছে?";
+ $("switchBtn").textContent=mode==="login"?"Create Account":"Sign In";
+ $("password").autocomplete=mode==="login"?"current-password":"new-password";
+ clearMsg("authMessage");
+}
+
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ clearMsg("authMessage");
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ $("submitBtn").disabled=true;
+ $("submitBtn").textContent="অপেক্ষা করুন...";
+
+ try{
+  if(mode==="signup"){
+   const {data,error}=await db.auth.signUp({email,password});
+   if(error) throw error;
+
+   if(data.session){
+    msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। প্রবেশ করা হচ্ছে...","ok");
+    if(data.user) await showApp(data.user);
+   }else{
+    msg("authMessage","অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাইয়ের লিংক পাঠানো হয়েছে। ইমেইল যাচাই করে Sign In করুন।","ok");
+   }
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   if(data?.user) await showApp(data.user);
+  }
+ }catch(err){
+  msg("authMessage",err.message||"লগইন করা যায়নি। আবার চেষ্টা করুন।","error");
+ }finally{
+  $("submitBtn").disabled=false;
+  $("submitBtn").textContent=mode==="login"?"Sign In →":"Create Account →";
+ }
+});
+
+async function googleLogin(){
+ clearMsg("authMessage");
+ const {error}=await db.auth.signInWithOAuth({
+  provider:"google",
+  options:{redirectTo:location.origin+location.pathname}
+ });
+ if(error) msg("authMessage",error.message,"error");
+}
+
+async function resetPassword(){
+ const email=$("email").value.trim();
+ if(!email){
+  msg("authMessage","আগে Email Address লিখুন।","error");
+  return;
+ }
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:location.origin+location.pathname
+ });
+ if(error) msg("authMessage",error.message,"error");
+ else msg("authMessage","পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে।","ok");
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ currentFamily=null;
+ currentMember=null;
+ showAuth();
+}
+
+function showAuth(){
+ $("authView").style.display="grid";
+ $("app").style.display="none";
+}
+
+async function showApp(user){
+ currentUser=user;
+ $("authView").style.display="none";
+ $("app").style.display="block";
+ $("userEmail").textContent=user.email||"";
+ await loadFamily();
+}
+
+async function loadFamily(){
+ $("familySetup").classList.add("hide");
+ $("dashboardContent").classList.remove("hide");
+
+ const {data:member,error}=await db
+  .from("family_members")
+  .select("id,family_id,member_name,role")
+  .eq("user_id",currentUser.id)
+  .limit(1)
+  .maybeSingle();
+
+ if(error){
+  msg("familyMessage","পরিবারের তথ্য লোড করা যায়নি: "+error.message,"error");
+  $("familySetup").classList.remove("hide");
+  $("dashboardContent").classList.add("hide");
+  return;
+ }
+
+ if(!member){
+  $("familySetup").classList.remove("hide");
+  $("dashboardContent").classList.add("hide");
+  return;
+ }
+
+ currentMember=member;
+
+ const {data:family,error:familyError}=await db
+  .from("families")
+  .select("id,name")
+  .eq("id",member.family_id)
+  .maybeSingle();
+
+ if(familyError||!family){
+  msg("familyMessage","পরিবারের তথ্য পাওয়া যায়নি। "+(familyError?.message||""),"error");
+  return;
+ }
+
+ currentFamily=family;
+ await loadData();
+}
+
+async function createFamily(){
+ const name=$("familyName").value.trim();
+
+ if(!name){
+  msg("familyMessage","পরিবারের নাম লিখুন।","error");
+  return;
+ }
+
+ const {data:family,error}=await db
+  .from("families")
+  .insert({name,created_by:currentUser.id})
+  .select("id,name")
+  .single();
+
+ if(error){
+  msg("familyMessage","পরিবার তৈরি হয়নি: "+error.message,"error");
+  return;
+ }
+
+ const {data:member,error:memberError}=await db
+  .from("family_members")
+  .insert({
+   family_id:family.id,
+   user_id:currentUser.id,
+   member_name:currentUser.email,
+   role:"owner"
+  })
+  .select("id,family_id,member_name,role")
+  .single();
+
+ if(memberError){
+  msg("familyMessage","পরিবার তৈরি হয়েছে, কিন্তু সদস্য যুক্ত হয়নি: "+memberError.message,"error");
+  return;
+ }
+
+ currentFamily=family;
+ currentMember=member;
+ $("familySetup").classList.add("hide");
+ $("dashboardContent").classList.remove("hide");
+ await loadData();
+}
+
+async function loadData(){
+ if(!currentFamily) return;
+
+ const start=new Date();
+ start.setDate(1);
+ start.setHours(0,0,0,0);
+
+ const end=new Date(start.getFullYear(),start.getMonth()+1,1);
+
+ const {data,error}=await db
+  .from("transactions")
+  .select("id,type,amount,category,description,transaction_date")
+  .eq("family_id",currentFamily.id)
+  .gte("transaction_date",start.toISOString().slice(0,10))
+  .lt("transaction_date",end.toISOString().slice(0,10))
+  .order("transaction_date",{ascending:false});
+
+ if(error){
+  msg("txMessage","লেনদেন লোড হয়নি: "+error.message,"error");
+  transactions=[];
+ }else{
+  transactions=data||[];
+ }
+
+ const income=transactions
+  .filter(x=>x.type==="income")
+  .reduce((a,x)=>a+Number(x.amount),0);
+
+ const expense=transactions
+  .filter(x=>x.type==="expense")
+  .reduce((a,x)=>a+Number(x.amount),0);
+
+ $("incomeTotal").textContent=money(income);
+ $("expenseTotal").textContent=money(expense);
+ $("balanceTotal").textContent=money(income-expense);
+ $("txCount").textContent=transactions.length;
+
+ $("recentList").innerHTML=transactions.length
+  ?transactions.slice(0,7).map(x=>`
+   <div class="rowitem">
+    <span>${esc(x.category)}<br><small class="muted">${esc(x.transaction_date||"")}</small></span>
+    <b class="${x.type==="income"?"positive":"negative"}">${x.type==="income"?"+":"−"}${money(Number(x.amount))}</b>
+   </div>
+  `).join("")
+  :"এখনো কোনো লেনদেন নেই।";
+
+ $("insight").textContent=transactions.length
+  ?`এই মাসে আয় ${money(income)}, ব্যয় ${money(expense)}। ${income>=expense?"আয়ের তুলনায় ব্যয় কম—সঞ্চয়ের সুযোগ আছে।":"ব্যয় আয়ের চেয়ে বেশি। খরচের খাতগুলো পর্যালোচনা করুন।"}`
+  :"লেনদেন যোগ করলে আপনার আয়-ব্যয়ের সারসংক্ষেপ এখানে দেখা যাবে।";
+
+ $("pageTitle").textContent=currentFamily.name+" — Overview";
+}
+
+function money(n){
+ return "৳ "+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2});
+}
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function openTx(){
+ $("txDate").value=new Date().toISOString().slice(0,10);
+ $("txModal").style.display="flex";
+ clearMsg("txMessage");
+}
+
+function closeTx(){
+ $("txModal").style.display="none";
+}
+
+$("txForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ if(!currentFamily||!currentMember) return;
+
+ const payload={
+  family_id:currentFamily.id,
+  member_id:currentMember.id,
+  type:$("txType").value,
+  amount:Number($("txAmount").value),
+  category:$("txCategory").value.trim(),
+  description:$("txDescription").value.trim(),
+  transaction_date:$("txDate").value
+ };
+
+ const {error}=await db.from("transactions").insert(payload);
+
+ if(error){
+  msg("txMessage","সংরক্ষণ হয়নি: "+error.message,"error");
+  return;
+ }
+
+ closeTx();
+ $("txForm").reset();
+ await loadData();
+});
+
+function showPage(page,btn){
+ document.querySelectorAll(".side button[data-page]")
+  .forEach(x=>x.classList.remove("active"));
+
+ if(btn) btn.classList.add("active");
+
+ const titles={
+  overview:"Overview",
+  transactions:"Transactions",
+  budgets:"Budgets",
+  family:"Family"
+ };
+
+ $("pageTitle").textContent=titles[page]||"Overview";
+
+ if(page==="transactions"){
+  $("pageExtra").innerHTML=
+   "<h3>সব সাম্প্রতিক লেনদেন</h3>"+
+   (transactions.length
+    ?transactions.map(x=>`
+      <div class="rowitem">
+       <span>${esc(x.category)} · ${esc(x.transaction_date)}</span>
+       <b>${money(x.amount)}</b>
+      </div>
+     `).join("")
+    :"<p class='muted'>কোনো লেনদেন নেই।</p>");
+ }else if(page==="budgets"){
+  $("pageExtra").innerHTML="<h3>বাজেট</h3><p class='muted'>বাজেট ব্যবস্থাপনা পরবর্তী ধাপে যুক্ত হবে।</p>";
+ }else if(page==="family"){
+  $("pageExtra").innerHTML=`
+   <h3>পরিবার</h3>
+   <p class="muted">পরিবার: ${esc(currentFamily?.name||"")}</p>
+   <p class="muted">সদস্য ব্যবস্থাপনা পরবর্তী ধাপে যুক্ত হবে।</p>
+  `;
+ }else{
+  $("pageExtra").innerHTML="<h3>আপনার হিসাব</h3><p class='muted'>লেনদেন যোগ করে পরিবারের আর্থিক হিসাব শুরু করুন।</p>";
+ }
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(session?.user){
+  setTimeout(()=>showApp(session.user),0);
+ }else if(event==="SIGNED_OUT"){
+  showAuth();
+ }
+});
+
+(async()=>{
+ const {data:{session}}=await db.auth.getSession();
+ if(session?.user){
+  await showApp(session.user);
+ }else{
+  showAuth();
+ }
+})();
 </script>
 </body>
 </html>
