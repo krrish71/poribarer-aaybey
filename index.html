@@ -177,6 +177,56 @@ input,select{text-align:left}
 
 /* Force full justification on the login security notice */
 .authbox .security-note{text-align:justify;text-align-last:justify;text-justify:inter-word}
+
+
+
+/* Modern premium login panel */
+.authbox{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:30px;
+ border:1px solid color-mix(in srgb,var(--green) 24%,var(--line));
+ border-radius:22px;
+ background:linear-gradient(155deg,color-mix(in srgb,var(--panel) 94%,var(--green) 6%),var(--panel) 58%,color-mix(in srgb,var(--panel) 92%,var(--blue) 8%));
+ box-shadow:0 24px 65px #0003,0 4px 18px #0002;
+}
+.authbox:before{
+ content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-105px;top:-120px;
+ border-radius:50%;background:var(--green);opacity:.10;filter:blur(5px);pointer-events:none;
+}
+.authbox:after{
+ content:"";position:absolute;left:28px;right:28px;top:0;height:3px;border-radius:0 0 8px 8px;
+ background:linear-gradient(90deg,var(--green),var(--blue));opacity:.9;
+}
+.authbox h2{font-size:25px;letter-spacing:-.45px;margin:2px 0 7px}
+.authbox>p:not(.note){margin:0 0 22px;line-height:1.65}
+.authbox label{font-weight:650;color:var(--text);font-size:12px;letter-spacing:.2px;margin:16px 0 7px}
+.authbox input{
+ min-height:46px;padding:12px 14px;border-radius:11px;
+ background:color-mix(in srgb,var(--card) 88%,transparent);
+ border:1px solid var(--line);transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.authbox input:hover{border-color:color-mix(in srgb,var(--green) 48%,var(--line))}
+.authbox input:focus{border-color:var(--green);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 16%,transparent);outline:0}
+.authbox .primary,.authbox .google{
+ min-height:46px;border-radius:11px;font-weight:750;letter-spacing:.1px;
+ transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.authbox .primary{box-shadow:0 8px 20px color-mix(in srgb,var(--green) 22%,transparent)}
+.authbox .primary:hover,.authbox .google:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.authbox .primary:active,.authbox .google:active{transform:translateY(0)}
+.authbox .google{border-color:var(--line);background:color-mix(in srgb,var(--card) 82%,transparent)}
+.authbox .linkbtn{font-weight:700}
+.authbox .security-note{margin-top:20px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--card) 72%,transparent);line-height:1.7}
+.authbox .note:last-child{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+@media(max-width:760px){
+ .authbox{padding:24px 20px;border-radius:19px}
+ .authbox h2{font-size:23px}
+ .authbox:after{left:20px;right:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .authbox input,.authbox .primary,.authbox .google{transition:none}
+}
+
 </style>
 </head>
 <body>
