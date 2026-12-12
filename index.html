@@ -405,6 +405,13 @@ main.auth{align-items:start!important;margin-top:12px!important}
  #mainNavigation.side button:last-child{margin-top:5px;border-top:1px solid var(--line);border-radius:10px}
 }
 
+/* Keep all navigation labels hidden until hamburger is pressed */
+@media(max-width:760px){
+ #mainNavigation.side{display:none!important}
+ #mainNavigation.side.mobile-menu-open{display:flex!important}
+ .mobile-menu-toggle{display:flex!important}
+}
+
 /* Modern overview redesign */
 #dashboardContent .modern-overview{max-width:1180px;margin:0 auto}
 .overview-topline{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:8px 0 20px;padding:2px 1px}
