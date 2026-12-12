@@ -347,12 +347,12 @@ main.auth{align-items:start!important;margin-top:12px!important}
 .trend-values{grid-column:2;display:flex;justify-content:space-between;font-size:10px;gap:8px}
 @media(max-width:760px){.overview-section-grid{grid-template-columns:minmax(0,1fr);gap:10px}.overview-section-grid .section{padding:14px}.trend-row{grid-template-columns:38px minmax(0,1fr)}}
 
-/* Compact hamburger control at the top-left of the dashboard */
+/* Hamburger sits after Dark mode; menu floats over dashboard content */
 .mobile-menu-toggle{display:none}
 @media(max-width:760px){
- .mobile-menu-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 0 10px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:22px;line-height:1}
+ .mobile-menu-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:22px;line-height:1}
  .hamburger-icon{font-size:22px;line-height:1}
- #mainNavigation{display:none;flex-direction:column;align-items:stretch;gap:4px;overflow:visible;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 12px}
+ #mainNavigation{display:none;position:fixed;top:64px;right:12px;z-index:1000;width:min(260px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:4px;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0002}
  #mainNavigation.mobile-menu-open{display:flex}
  #mainNavigation button{width:100%;min-height:42px;margin:0;padding:10px 13px;text-align:left;justify-content:flex-start;border-radius:9px;font-size:14px}
  .layout{grid-template-columns:minmax(0,1fr)}
@@ -362,7 +362,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
 <body class="light">
 <header class="top">
  <div class="brand"><div class="logo">৳</div><span>Poribarer <span class="green">aaybey</span></span></div>
- <div style="display:flex;gap:8px"><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
+ <div style="display:flex;align-items:center;gap:8px"><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
 </header>
 
 <main class="auth" id="authView">
