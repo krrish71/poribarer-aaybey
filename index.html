@@ -361,6 +361,91 @@ main.auth{align-items:start!important;margin-top:12px!important}
  #mainNavigation button:last-child{margin-top:5px;border-top-color:var(--line);border-radius:0 0 10px 10px}
  .layout{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Modern overview redesign */
+#dashboardContent .modern-overview{max-width:1180px;margin:0 auto}
+.overview-topline{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:8px 0 20px;padding:2px 1px}
+.overview-eyebrow{display:block;font-size:9px;font-weight:800;letter-spacing:1.8px;color:var(--green);margin-bottom:6px}
+.overview-heading-copy h2{font-size:clamp(21px,3vw,28px);line-height:1.2;letter-spacing:-.6px;margin:0;color:var(--text)}
+.overview-heading-copy p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.overview-period-control{display:flex;flex-direction:column;gap:5px;min-width:112px;color:var(--muted);font-size:10px;font-weight:650}
+.overview-period-control select{width:100%;height:38px;padding:0 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-size:12px;font-weight:700;box-shadow:0 3px 10px #172b4508}
+.overview-summary-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(170px,.85fr);gap:13px;margin-bottom:27px}
+.overview-balance-card{position:relative;overflow:hidden;min-height:178px;padding:21px 23px;border-radius:20px;color:#fff;background:linear-gradient(125deg,#0d795c 0%,#079b75 58%,#21b58c 100%);box-shadow:0 12px 28px #078c6b26}
+.overview-balance-card:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff20;border-radius:50%;right:-60px;top:-105px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06;pointer-events:none}
+.overview-balance-label{display:flex;align-items:center;gap:9px;font-size:12px;color:#e2fff5}
+.overview-balance-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#ffffff20;font-size:17px;font-weight:800}
+.overview-balance-card>strong{display:block;font-size:clamp(27px,4vw,36px);line-height:1.2;letter-spacing:-.8px;margin:13px 0 19px;overflow-wrap:anywhere}
+.overview-balance-split{display:flex;gap:34px;position:relative;z-index:1}
+.overview-balance-split div{display:grid;gap:4px}
+.overview-balance-split small{font-size:10px;color:#d8fff1;display:flex;align-items:center;gap:6px}
+.overview-balance-split b{font-size:14px;color:#fff}
+.overview-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a7f3d0}
+.overview-dot.expense-dot{background:#fecaca}
+.overview-count-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 8px 22px #172b4508}
+.overview-count-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#426be916;color:#426be9;font-size:21px;margin-bottom:13px}
+.overview-count-card small{font-size:11px;color:var(--muted)}
+.overview-count-card strong{font-size:29px;line-height:1.2;margin:5px 0;color:var(--text)}
+.overview-count-card>span:last-child{font-size:10px;color:var(--muted)}
+.overview-block-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 1px 12px}
+.overview-block-heading h3{margin:0;font-size:17px;letter-spacing:-.2px}
+.overview-block-heading .overview-eyebrow{margin-bottom:4px}
+.overview-block-heading>small{font-size:10px;color:var(--muted)}
+#dashboardContent .quick-menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 22px}
+#dashboardContent .quick-tile{min-height:112px;padding:13px 9px;border-radius:15px;gap:7px;box-shadow:0 5px 16px #172b4507}
+#dashboardContent .quick-icon{width:39px;height:39px;border-radius:12px;font-size:23px}
+#dashboardContent .quick-tile b{font-size:12px}
+#dashboardContent .quick-tile small{font-size:9px}
+#dashboardContent .two{gap:13px;margin:0 0 18px}
+#dashboardContent .two>.section{margin:0;padding:17px 18px;border-radius:17px;box-shadow:0 5px 18px #172b4508}
+#dashboardContent .two>.section h3{font-size:14px;margin-bottom:12px}
+#dashboardContent .two .rowitem{font-size:12px;padding:10px 0}
+#dashboardContent .two .muted{font-size:12px;line-height:1.65}
+.overview-analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:13px 0}
+#pageExtra .overview-panel{margin:0;min-width:0;padding:18px;border-radius:17px;box-shadow:0 5px 18px #172b4508}
+#pageExtra .overview-panel h3{font-size:14px;letter-spacing:-.15px;margin:0 0 13px}
+#pageExtra .overview-panel .rowitem{font-size:12px;padding:10px 0}
+#pageExtra .overview-panel .muted{font-size:11px;line-height:1.6}
+#pageExtra .overview-panel .overview-bar-row{margin:13px 0}
+#pageExtra .overview-panel .overview-track{height:7px;border:0;background:color-mix(in srgb,var(--muted) 12%,var(--panel))}
+#pageExtra .overview-panel .overview-bar-label{font-size:11px}
+#pageExtra .overview-panel .overview-bar-label b{font-size:11px}
+#pageExtra .overview-panel .trend-values{font-size:9px}
+@media(max-width:760px){
+ .overview-topline{align-items:center;margin:5px 0 15px;gap:8px}
+ .overview-heading-copy h2{font-size:21px}
+ .overview-heading-copy p{font-size:10px;max-width:210px;line-height:1.5}
+ .overview-period-control{min-width:100px;width:100px;flex:0 0 100px}
+ .overview-period-control select{height:35px;font-size:11px}
+ .overview-summary-layout{grid-template-columns:minmax(0,1fr) 112px;gap:9px;margin-bottom:22px}
+ .overview-balance-card{min-height:158px;padding:16px 14px;border-radius:17px}
+ .overview-balance-label{font-size:10px;gap:6px}
+ .overview-balance-icon{width:26px;height:26px;font-size:14px}
+ .overview-balance-card>strong{font-size:clamp(21px,6vw,29px);margin:12px 0 16px}
+ .overview-balance-split{gap:13px}
+ .overview-balance-split small{font-size:9px}
+ .overview-balance-split b{font-size:11px}
+ .overview-count-card{padding:12px 10px;border-radius:17px}
+ .overview-count-icon{width:32px;height:32px;margin-bottom:12px}
+ .overview-count-card small{font-size:9px}
+ .overview-count-card strong{font-size:24px}
+ .overview-count-card>span:last-child{font-size:8px;line-height:1.4}
+ .overview-block-heading h3{font-size:15px}
+ .overview-block-heading>small{font-size:9px}
+ #dashboardContent .quick-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:17px}
+ #dashboardContent .quick-tile{min-height:91px;display:grid;grid-template-columns:39px minmax(0,1fr);grid-template-rows:auto auto;justify-content:start;align-content:center;text-align:left;column-gap:10px;padding:10px;border-radius:13px}
+ #dashboardContent .quick-icon{grid-row:1/3;width:36px;height:36px;font-size:21px}
+ #dashboardContent .quick-tile b{align-self:end;font-size:11px;text-align:left}
+ #dashboardContent .quick-tile small{align-self:start;text-align:left;font-size:9px}
+ #dashboardContent .two{grid-template-columns:minmax(0,1fr);gap:9px}
+ #dashboardContent .two>.section{padding:14px}
+ .overview-analytics-grid{grid-template-columns:minmax(0,1fr);gap:9px;margin:9px 0}
+ #pageExtra .overview-panel{padding:15px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .overview-summary-layout{grid-template-columns:minmax(0,1.5fr) minmax(155px,.8fr)}
+}
+
 </style>
 </head>
 <body class="light">
@@ -427,22 +512,29 @@ main.auth{align-items:start!important;margin-top:12px!important}
    </div>
    <div id="dashboardContent">
     
-    <div id="overviewContent">
-    <div class="dashboard-section-title"><span id="overviewSummaryTitle">আর্থিক সারাংশ</span></div>
-    <div class="overview-period-row"><select id="overviewPeriod" aria-label="সময়কাল" onchange="renderOverview(this.value)"><option value="month">এই মাস</option><option value="year">এই বছর</option><option value="all">সব সময়</option></select></div>
-    <div class="grid">
-     <div class="metric income-card"><span class="metric-icon">↗</span><small>মোট আয়</small><strong class="green" id="incomeTotal">৳ ০</strong></div>
-     <div class="metric expense-card"><span class="metric-icon">↘</span><small>মোট ব্যয়</small><strong id="expenseTotal">৳ ০</strong></div>
-     <div class="metric balance-card"><span class="metric-icon">৳</span><small>অবশিষ্ট</small><strong id="balanceTotal" style="color:var(--blue)">৳ ০</strong></div>
-     <div class="metric count-card"><span class="metric-icon">▤</span><small>লেনদেন</small><strong id="txCount">০</strong></div>
-    </div>
-    <div class="dashboard-section-title"><span>দ্রুত কাজ</span><small>এক ট্যাপে শুরু করুন</small></div>
-    <div class="quick-menu">
-     <button class="quick-tile tile-income" onclick="openTx('income')"><span class="quick-icon">＋</span><b>আয় যোগ করুন</b><small>নতুন আয়ের হিসাব</small></button>
-     <button class="quick-tile tile-expense" onclick="openTx('expense')"><span class="quick-icon">−</span><b>ব্যয় যোগ করুন</b><small>খরচের হিসাব রাখুন</small></button>
-     <button class="quick-tile tile-history" onclick="showPage('transactions',document.querySelector('[data-page=transactions]'))"><span class="quick-icon">⇄</span><b>লেনদেন</b><small>সব হিসাব একসাথে</small></button>
-     <button class="quick-tile tile-budget" onclick="showPage('budgets',document.querySelector('[data-page=budgets]'))"><span class="quick-icon">▦</span><b>বাজেট</b><small>বাজেট বিভাগ</small></button>
-    </div>
+    <div id="overviewContent" class="modern-overview">
+     <div class="overview-topline">
+      <div class="overview-heading-copy"><span class="overview-eyebrow">FAMILY FINANCE</span><h2 id="overviewSummaryTitle">এই মাসের সারাংশ</h2><p>আপনার পরিবারের আয়-ব্যয়ের চিত্র এক নজরে</p></div>
+      <label class="overview-period-control"><span>সময়কাল</span><select id="overviewPeriod" aria-label="সময়কাল" onchange="renderOverview(this.value)"><option value="month">এই মাস</option><option value="year">এই বছর</option><option value="all">সব সময়</option></select></label>
+     </div>
+     <div class="overview-summary-layout">
+      <div class="overview-balance-card">
+       <div class="overview-balance-label"><span class="overview-balance-icon">৳</span><span>আয়-ব্যয়ের পর অবশিষ্ট</span></div>
+       <strong id="balanceTotal">৳ ০</strong>
+       <div class="overview-balance-split">
+        <div><small><i class="overview-dot income-dot"></i>মোট আয়</small><b id="incomeTotal">৳ ০</b></div>
+        <div><small><i class="overview-dot expense-dot"></i>মোট ব্যয়</small><b id="expenseTotal">৳ ০</b></div>
+       </div>
+      </div>
+      <div class="overview-count-card"><span class="overview-count-icon">⇄</span><small>মোট লেনদেন</small><strong id="txCount">০</strong><span>নির্বাচিত সময়ের হিসাব</span></div>
+     </div>
+     <div class="overview-block-heading"><div><span class="overview-eyebrow">QUICK ACTIONS</span><h3>দ্রুত কাজ</h3></div><small>প্রয়োজনীয় কাজ এক ট্যাপে</small></div>
+     <div class="quick-menu">
+      <button class="quick-tile tile-income" onclick="openTx('income')"><span class="quick-icon">＋</span><b>আয় যোগ করুন</b><small>নতুন আয়ের হিসাব</small></button>
+      <button class="quick-tile tile-expense" onclick="openTx('expense')"><span class="quick-icon">−</span><b>ব্যয় যোগ করুন</b><small>খরচের হিসাব রাখুন</small></button>
+      <button class="quick-tile tile-history" onclick="showPage('transactions',document.querySelector('[data-page=transactions]'))"><span class="quick-icon">⇄</span><b>লেনদেন</b><small>সব হিসাব একসাথে</small></button>
+      <button class="quick-tile tile-budget" onclick="showPage('budgets',document.querySelector('[data-page=budgets]'))"><span class="quick-icon">▦</span><b>বাজেট</b><small>বাজেট বিভাগ</small></button>
+     </div>
     <div class="two">
      <div class="section"><h3>সাম্প্রতিক লেনদেন</h3><div id="recentList" class="muted">এখনো কোনো লেনদেন নেই।</div></div>
      <div class="section"><h3>স্মার্ট ফাইন্যান্স</h3><p class="muted" id="insight">লেনদেন যোগ করলে আপনার আয়-ব্যয়ের সারসংক্ষেপ এখানে দেখা যাবে।</p></div>
@@ -553,7 +645,7 @@ function renderOverview(period="month"){
  $("pageTitle").textContent=currentFamily.name+" — Overview";
  const memberTotals={};expenseRows.forEach(x=>{if(x.member_id)memberTotals[x.member_id]=(memberTotals[x.member_id]||0)+Number(x.amount||0)});
  const memberHtml=familyMembers.length?familyMembers.map(m=>'<div class="rowitem"><span>'+esc(m.member_name||"পরিবারের সদস্য")+'</span><b>'+money(memberTotals[m.id]||0)+'</b></div>').join(""):'<p class="muted">সদস্যের তথ্য পাওয়া যায়নি।</p>';
- $("pageExtra").innerHTML='<div class="overview-section-grid"><div class="section"><h3>খরচের খাতভিত্তিক বিশ্লেষণ</h3>'+categoryHtml+'</div><div class="section"><h3>গত ৬ মাসের আয় ও ব্যয়</h3><div class="chart-legend"><span><i class="legend-income"></i> আয়</span><span><i class="legend-expense"></i> ব্যয়</span></div>'+trendHtml+'</div></div><div class="overview-section-grid"><div class="section"><h3>চলতি মাসের বাজেট</h3>'+budgetHtml+'</div><div class="section"><h3>অ্যাকাউন্ট ব্যালেন্স</h3>'+accountHtml+'</div></div><div class="overview-section-grid"><div class="section"><h3>ধার-দেনার সারাংশ</h3><div class="rowitem"><span>পাওনা</span><b class="positive">'+money(lent)+'</b></div><div class="rowitem"><span>দেনা</span><b class="negative">'+money(borrowed)+'</b></div><div class="rowitem"><span>নিট পাওনা</span><b>'+money(lent-borrowed)+'</b></div></div><div class="section"><h3>সঞ্চয়ের অগ্রগতি</h3><div class="rowitem"><span>মোট জমা</span><b class="positive">'+money(saved)+'</b></div><div class="rowitem"><span>মোট লক্ষ্য</span><b>'+money(targets)+'</b></div>'+savingsHtml+'</div></div><div class="overview-section-grid"><div class="section"><h3>সদস্যভিত্তিক ব্যয়</h3>'+memberHtml+'</div><div class="section"><h3>সারাংশ</h3><div class="rowitem"><span>মোট লেনদেন</span><b>'+inRange.length.toLocaleString("en-BD")+'</b></div><div class="rowitem"><span>গড় লেনদেন</span><b>'+money(inRange.length?(income+expense)/inRange.length:0)+'</b></div><div class="rowitem"><span>নিট ফলাফল</span><b class="'+(net>=0?'positive':'negative')+'">'+money(net)+'</b></div></div></div>';
+ $("pageExtra").innerHTML='<div class="overview-analytics-grid"><div class="section overview-panel"><h3>খরচের খাতভিত্তিক বিশ্লেষণ</h3>'+categoryHtml+'</div><div class="section overview-panel"><h3>গত ৬ মাসের আয় ও ব্যয়</h3><div class="chart-legend"><span><i class="legend-income"></i> আয়</span><span><i class="legend-expense"></i> ব্যয়</span></div>'+trendHtml+'</div></div><div class="overview-analytics-grid"><div class="section overview-panel"><h3>চলতি মাসের বাজেট</h3>'+budgetHtml+'</div><div class="section overview-panel"><h3>অ্যাকাউন্ট ব্যালেন্স</h3>'+accountHtml+'</div></div><div class="overview-analytics-grid"><div class="section overview-panel"><h3>ধার-দেনার সারাংশ</h3><div class="rowitem"><span>পাওনা</span><b class="positive">'+money(lent)+'</b></div><div class="rowitem"><span>দেনা</span><b class="negative">'+money(borrowed)+'</b></div><div class="rowitem"><span>নিট পাওনা</span><b>'+money(lent-borrowed)+'</b></div></div><div class="section overview-panel"><h3>সঞ্চয়ের অগ্রগতি</h3><div class="rowitem"><span>মোট জমা</span><b class="positive">'+money(saved)+'</b></div><div class="rowitem"><span>মোট লক্ষ্য</span><b>'+money(targets)+'</b></div>'+savingsHtml+'</div></div><div class="overview-analytics-grid"><div class="section overview-panel"><h3>সদস্যভিত্তিক ব্যয়</h3>'+memberHtml+'</div><div class="section overview-panel"><h3>সারাংশ</h3><div class="rowitem"><span>মোট লেনদেন</span><b>'+inRange.length.toLocaleString("en-BD")+'</b></div><div class="rowitem"><span>গড় লেনদেন</span><b>'+money(inRange.length?(income+expense)/inRange.length:0)+'</b></div><div class="rowitem"><span>নিট ফলাফল</span><b class="'+(net>=0?'positive':'negative')+'">'+money(net)+'</b></div></div></div>';
 }
 function money(n){return "৳ "+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2})}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
