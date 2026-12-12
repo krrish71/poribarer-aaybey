@@ -227,6 +227,16 @@ input,select{text-align:left}
  .authbox input,.authbox .primary,.authbox .google{transition:none}
 }
 
+
+/* Clean feature highlights for the login welcome area */
+.login-highlights{display:grid;gap:11px;margin-top:28px;max-width:510px}
+.highlight-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(110deg,color-mix(in srgb,var(--panel) 95%,var(--green) 5%),var(--panel));box-shadow:0 8px 24px #0000000d;transition:transform .18s,border-color .18s}
+.highlight-card:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.highlight-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:color-mix(in srgb,var(--green) 14%,var(--card));color:var(--green);font-size:22px;font-weight:800}
+.highlight-card b{display:block;font-size:14px;line-height:1.45}
+.highlight-card small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:760px){.login-highlights{margin-top:18px;gap:8px}.highlight-card{padding:11px 12px}.highlight-icon{width:38px;height:38px;flex-basis:38px}}
+
 </style>
 </head>
 <body>
@@ -240,8 +250,10 @@ input,select{text-align:left}
   <span class="tag">✦ SMART FAMILY FINANCE</span>
   <h1>পরিবারের অর্থব্যবস্থা,<br><span class="green">এবার আরও স্মার্ট।</span></h1>
   <p class="muted" style="line-height:1.8">পরিবারের আয়, ব্যয়, সঞ্চয় ও বাজেট—সবকিছু এক জায়গায়। সহজ হিসাব, সুন্দর পরিকল্পনা এবং AI-ভিত্তিক আর্থিক সহায়তা।</p>
-  <div class="preview"><b>আপনার স্মার্ট ফাইন্যান্স ড্যাশবোর্ড</b><div class="muted" style="font-size:13px;margin-top:5px">উদাহরণ নয়—লগইন করার পর আপনার নিজের তথ্য দেখাবে।</div>
-   <div class="stats"><div class="stat"><small>মোট আয়</small><strong class="green">৳ —</strong></div><div class="stat"><small>মোট ব্যয়</small><strong>৳ —</strong></div><div class="stat"><small>অবশিষ্ট</small><strong style="color:var(--blue)">৳ —</strong></div><div class="stat"><small>লেনদেন</small><strong>—</strong></div></div>
+  <div class="login-highlights">
+   <div class="highlight-card"><span class="highlight-icon">↗</span><div><b>আয়-ব্যয়ের পরিষ্কার হিসাব</b><small>প্রতিদিনের লেনদেন রাখুন এক জায়গায়</small></div></div>
+   <div class="highlight-card"><span class="highlight-icon">⌂</span><div><b>পরিবারের সঙ্গে এক অ্যাকাউন্ট</b><small>একই তথ্য একাধিক ডিভাইসে ব্যবহার করুন</small></div></div>
+   <div class="highlight-card"><span class="highlight-icon">◷</span><div><b>সহজ পরিকল্পনা</b><small>মাসের হিসাব দেখুন, খরচ বুঝে সিদ্ধান্ত নিন</small></div></div>
   </div>
  </section>
  <section class="panel authbox">
