@@ -287,6 +287,18 @@ input,select{text-align:left}
 @media(max-width:760px){.side{overflow-x:auto;flex-wrap:nowrap}.side button{flex:0 0 auto}.side button[data-page]{white-space:nowrap}}
 
 @media print{body{background:#fff!important;color:#111!important}.top,.side,.primary,.google,.linkbtn,.ghost{display:none!important}#app,.layout,.content{display:block!important;width:100%!important;max-width:none!important;padding:0!important}.section,.metric{background:#fff!important;border:1px solid #ddd!important;box-shadow:none!important;color:#111!important}#pageExtra{display:block!important}button{display:none!important}}
+
+/* Keep the complete login headline on one line */
+.login-headline{
+ white-space:nowrap;
+ font-size:clamp(16px,4.2vw,38px)!important;
+ line-height:1.35!important;
+ letter-spacing:-.35px;
+}
+@media(min-width:761px){
+ .login-headline{font-size:clamp(24px,3.1vw,38px)!important}
+}
+
 </style>
 </head>
 <body class="light">
@@ -298,7 +310,7 @@ input,select{text-align:left}
 <main class="auth" id="authView">
  <section class="welcome">
   <span class="tag">✦ SMART FAMILY FINANCE</span>
-  <h1>পরিবারের অর্থব্যবস্থা,<br><span class="green">এবার আরও স্মার্ট।</span></h1>
+  <h1 class="login-headline">পরিবারের অর্থব্যবস্থা, <span class="green">এবার আরও স্মার্ট।</span></h1>
   <p class="muted" style="line-height:1.8">পরিবারের আয়, ব্যয়, সঞ্চয় ও বাজেট—সবকিছু এক জায়গায়। সহজ হিসাব, সুন্দর পরিকল্পনা এবং AI-ভিত্তিক আর্থিক সহায়তা।</p>
   <div class="login-highlights">
    <div class="highlight-card"><span class="highlight-icon">↗</span><div><b>আয়-ব্যয়ের পরিষ্কার হিসাব</b><small>প্রতিদিনের লেনদেন রাখুন এক জায়গায়</small></div></div>
