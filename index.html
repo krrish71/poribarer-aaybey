@@ -430,6 +430,43 @@ main.auth{align-items:start!important;margin-top:12px!important}
  .mobile-menu-toggle{display:flex!important}
 }
 
+/* Standard readable typography inside all dashboard cards */
+#app .section,
+#app .metric,
+#app .overview-panel,
+#app .overview-count-card,
+#app .overview-balance-card{font-size:15px}
+#app .section h3,#app .overview-panel h3{font-size:17px!important;line-height:1.4}
+#app .section p,#app .section label,#app .section input,#app .section select,
+#app .section button,#app .section .rowitem,
+#app .overview-panel .rowitem,#app .overview-panel .muted,
+#app .overview-panel .overview-bar-label,
+#app .overview-panel .overview-bar-label b{font-size:14px!important;line-height:1.55}
+#app .section .rowitem small,#app .overview-panel .rowitem small{font-size:13px!important}
+#app .quick-tile b{font-size:15px!important}
+#app .quick-tile small{font-size:13px!important}
+#app .overview-balance-label{font-size:15px!important}
+#app .overview-balance-split small{font-size:13px!important}
+#app .overview-balance-split b{font-size:17px!important}
+#app .overview-count-card small{font-size:14px!important}
+#app .overview-count-card strong{font-size:30px!important}
+@media(max-width:760px){
+ #app .section h3,#app .overview-panel h3{font-size:16px!important}
+ #app .section p,#app .section label,#app .section input,#app .section select,
+ #app .section button,#app .section .rowitem,
+ #app .overview-panel .rowitem,#app .overview-panel .muted,
+ #app .overview-panel .overview-bar-label,
+ #app .overview-panel .overview-bar-label b{font-size:14px!important}
+ #app .section .rowitem small,#app .overview-panel .rowitem small{font-size:13px!important}
+ #app .quick-tile b{font-size:14px!important}
+ #app .quick-tile small{font-size:12px!important}
+ #app .overview-balance-label{font-size:14px!important}
+ #app .overview-balance-split small{font-size:12px!important}
+ #app .overview-balance-split b{font-size:15px!important}
+ #app .overview-count-card small{font-size:13px!important}
+ #app .overview-count-card strong{font-size:26px!important}
+}
+
 /* Modern overview redesign */
 #dashboardContent .modern-overview{max-width:1180px;margin:0 auto}
 .overview-topline{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:8px 0 20px;padding:2px 1px}
