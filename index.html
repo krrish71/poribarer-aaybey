@@ -320,6 +320,31 @@ main.auth{align-items:start!important;margin-top:12px!important}
 .authbox #authForm label{display:block;margin:13px 0 6px}
 .authbox #authForm input{width:100%;box-sizing:border-box}
 .authbox #submitBtn,.authbox .google{width:100%;margin-top:14px}
+
+/* Complete overview analytics */
+#dashboardContent>.dashboard-section-title select{width:auto;min-width:112px;min-height:34px;padding:6px 10px;font-size:12px;border-radius:9px;background:var(--panel)}
+.overview-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.overview-section-grid .section{margin:0;min-width:0}
+.overview-section-grid .section h3{margin-bottom:14px}
+.overview-bar-row{margin:12px 0}
+.overview-bar-label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}
+.overview-bar-label span{min-width:0;overflow-wrap:anywhere}
+.overview-bar-label b{font-size:12px;white-space:nowrap}
+.overview-track{height:8px;border-radius:20px;background:var(--card);overflow:hidden;border:1px solid var(--line)}
+.overview-track i{display:block;height:100%;border-radius:20px;background:var(--green);min-width:0}
+.overview-track i.over-budget{background:var(--red)}
+.chart-legend{display:flex;gap:15px;font-size:11px;color:var(--muted);margin:-4px 0 12px}
+.chart-legend span{display:flex;align-items:center;gap:6px}
+.chart-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.legend-income{background:var(--green)}.legend-expense{background:var(--red)}
+.trend-row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px;margin:11px 0;align-items:center}
+.trend-month{font-size:11px;color:var(--muted)}
+.trend-bars{display:grid;gap:4px}
+.trend-bars .overview-track{height:6px}
+.trend-bars .income-track i{background:var(--green)}
+.trend-bars .expense-track i{background:var(--red)}
+.trend-values{grid-column:2;display:flex;justify-content:space-between;font-size:10px;gap:8px}
+@media(max-width:760px){.overview-section-grid{grid-template-columns:minmax(0,1fr);gap:10px}.overview-section-grid .section{padding:14px}.trend-row{grid-template-columns:38px minmax(0,1fr)}}
 </style>
 </head>
 <body class="light">
@@ -385,7 +410,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
    </div>
    <div id="dashboardContent">
     <div class="heading"><div><h1 id="pageTitle">Overview</h1><div class="muted" id="userEmail" style="font-size:13px;margin-top:5px"></div></div><button class="primary" style="width:auto;margin:0" onclick="openTx()">＋ আয় / ব্যয় যোগ করুন</button></div>
-    <div class="dashboard-section-title"><span>এই মাসের সারাংশ</span><small>চলতি মাস</small></div>
+    <div class="dashboard-section-title"><span id="overviewSummaryTitle">আর্থিক সারাংশ</span><select id="overviewPeriod" aria-label="সময়কাল" onchange="renderOverview(this.value)"><option value="month">এই মাস</option><option value="year">এই বছর</option><option value="all">সব সময়</option></select></div>
     <div class="grid">
      <div class="metric income-card"><span class="metric-icon">↗</span><small>মোট আয়</small><strong class="green" id="incomeTotal">৳ ০</strong></div>
      <div class="metric expense-card"><span class="metric-icon">↘</span><small>মোট ব্যয়</small><strong id="expenseTotal">৳ ০</strong></div>
@@ -464,15 +489,48 @@ if(error){msg("familyMessage","পরিবার তৈরি হয়নি: "+e
 const {data:member,error:memberError}=await db.from("family_members").insert({family_id:family.id,user_id:currentUser.id,member_name:currentUser.email,role:"owner"}).select("id,family_id,member_name,role").single();
 if(memberError){msg("familyMessage","পরিবার তৈরি হয়েছে, কিন্তু সদস্য যুক্ত হয়নি: "+memberError.message,"error");return}
 currentFamily=family;currentMember=member;$("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");await loadData()}
-async function loadData(){const now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),1),end=new Date(now.getFullYear(),now.getMonth()+1,1);
-const {data,error}=await db.from("transactions").select("id,type,amount,category,description,transaction_date,account_id").eq("family_id",currentFamily.id).order("transaction_date",{ascending:false});
-if(error){msg("txMessage","লেনদেন লোড হয়নি: "+error.message,"error");transactions=[]}else transactions=data||[];
-const monthTransactions=transactions.filter(x=>x.transaction_date>=start.toISOString().slice(0,10)&&x.transaction_date<end.toISOString().slice(0,10));
-const income=monthTransactions.filter(x=>x.type==="income").reduce((a,x)=>a+Number(x.amount),0),expense=monthTransactions.filter(x=>x.type==="expense").reduce((a,x)=>a+Number(x.amount),0);
-$("incomeTotal").textContent=money(income);$("expenseTotal").textContent=money(expense);$("balanceTotal").textContent=money(income-expense);$("txCount").textContent=transactions.length;
-$("recentList").innerHTML=transactions.length?transactions.slice(0,7).map(x=>`<div class="rowitem"><span>${esc(x.category)}<br><small class="muted">${esc(x.transaction_date||"")}</small></span><b class="${x.type==="income"?"positive":"negative"}">${x.type==="income"?"+":"−"}${money(Number(x.amount))}</b></div>`).join(""):"এখনো কোনো লেনদেন নেই।";
-$("insight").textContent=transactions.length?`এই মাসে আয় ${money(income)}, ব্যয় ${money(expense)}। ${income>=expense?"আয়ের তুলনায় ব্যয় কম—সঞ্চয়ের সুযোগ আছে।":"ব্যয় আয়ের চেয়ে বেশি। খরচের খাতগুলো পর্যালোচনা করুন।"}`:"লেনদেন যোগ করলে আপনার আয়-ব্যয়ের সারসংক্ষেপ এখানে দেখা যাবে।";
-$("pageTitle").textContent=currentFamily.name+" — Overview"}
+function localDateString(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return y+"-"+m+"-"+d}
+function overviewRange(period){
+ const now=new Date(),y=now.getFullYear(),m=now.getMonth();
+ if(period==="year")return {start:y+"-01-01",end:(y+1)+"-01-01",label:"এই বছর"};
+ if(period==="all")return {start:null,end:null,label:"সব সময়"};
+ return {start:y+"-"+String(m+1).padStart(2,"0")+"-01",end:m===11?(y+1)+"-01-01":y+"-"+String(m+2).padStart(2,"0")+"-01",label:"এই মাস"};
+}
+async function loadData(){
+ const {data,error}=await db.from("transactions").select("id,type,amount,category,description,transaction_date,account_id").eq("family_id",currentFamily.id).order("transaction_date",{ascending:false});
+ if(error){msg("txMessage","লেনদেন লোড হয়নি: "+error.message,"error");transactions=[]}else transactions=data||[];
+ await refreshModules();
+ const monthStart=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1));
+ const {data:budgetRows,error:budgetError}=await db.from("budgets").select("*").eq("family_id",currentFamily.id).eq("month",monthStart).order("category");
+ budgets=budgetRows||[];
+ if(budgetError)console.warn("Budget summary unavailable:",budgetError.message);
+ renderOverview($("overviewPeriod")?.value||"month");
+}
+function renderOverview(period="month"){
+ if(!currentFamily)return;
+ const range=overviewRange(period),inRange=transactions.filter(x=>x.transaction_date&&(!range.start||x.transaction_date>=range.start)&&(!range.end||x.transaction_date<range.end));
+ const incomeRows=inRange.filter(x=>x.type==="income"),expenseRows=inRange.filter(x=>x.type==="expense");
+ const income=incomeRows.reduce((sum,x)=>sum+Number(x.amount||0),0),expense=expenseRows.reduce((sum,x)=>sum+Number(x.amount||0),0),net=income-expense;
+ $("incomeTotal").textContent=money(income);$("expenseTotal").textContent=money(expense);$("balanceTotal").textContent=money(net);$("txCount").textContent=inRange.length.toLocaleString("en-BD");
+ $("overviewSummaryTitle").textContent=period==="month"?"এই মাসের সারাংশ":period==="year"?"এই বছরের সারাংশ":"সর্বমোট সারাংশ";
+ const recent=inRange.slice(0,7);
+ $("recentList").innerHTML=recent.length?recent.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.transaction_date||"")+(x.description?" · "+esc(x.description):"")+'</small></span><b class="'+(x.type==="income"?"positive":"negative")+'">'+(x.type==="income"?"+":"−")+money(x.amount)+'</b></div>').join(""):'<p class="muted">এই সময়সীমায় কোনো লেনদেন নেই।</p>';
+ const categoryTotals={};expenseRows.forEach(x=>{const k=x.category||"অন্যান্য";categoryTotals[k]=(categoryTotals[k]||0)+Number(x.amount||0)});
+ const categories=Object.entries(categoryTotals).sort((a,b)=>b[1]-a[1]).slice(0,6),maxCategory=Math.max(1,...categories.map(x=>x[1]));
+ const categoryHtml=categories.length?categories.map(([name,value])=>'<div class="overview-bar-row"><div class="overview-bar-label"><span>'+esc(name)+'</span><b>'+money(value)+'</b></div><div class="overview-track"><i style="width:'+Math.max(2,value/maxCategory*100)+'%"></i></div></div>').join(""):'<p class="muted">খরচের খাতভিত্তিক বিশ্লেষণ দেখাতে লেনদেন যোগ করুন।</p>';
+ const now=new Date(),monthly=[];
+ for(let offset=5;offset>=0;offset--){const d=new Date(now.getFullYear(),now.getMonth()-offset,1),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),rows=transactions.filter(x=>(x.transaction_date||"").slice(0,7)===key),inc=rows.filter(x=>x.type==="income").reduce((s,x)=>s+Number(x.amount||0),0),exp=rows.filter(x=>x.type==="expense").reduce((s,x)=>s+Number(x.amount||0),0);monthly.push({label:d.toLocaleDateString("bn-BD",{month:"short"}),inc,exp})}
+ const maxMonthly=Math.max(1,...monthly.flatMap(x=>[x.inc,x.exp]));
+ const trendHtml=monthly.map(x=>'<div class="trend-row"><div class="trend-month">'+x.label+'</div><div class="trend-bars"><div class="overview-track income-track"><i style="width:'+Math.max(x.inc?1:0,x.inc/maxMonthly*100)+'%"></i></div><div class="overview-track expense-track"><i style="width:'+Math.max(x.exp?1:0,x.exp/maxMonthly*100)+'%"></i></div></div><div class="trend-values"><span class="positive">'+money(x.inc)+'</span><span class="negative">'+money(x.exp)+'</span></div></div>').join("");
+ const monthStart=localDateString(new Date(now.getFullYear(),now.getMonth(),1)),monthExpenses=transactions.filter(x=>x.type==="expense"&&(x.transaction_date||"")>=monthStart&&(x.transaction_date||"")<localDateString(new Date(now.getFullYear(),now.getMonth()+1,1)));
+ const budgetHtml=budgets.length?budgets.map(b=>{const used=monthExpenses.filter(x=>x.category===b.category).reduce((s,x)=>s+Number(x.amount||0),0),limit=Number(b.monthly_limit||0),pct=limit>0?used/limit*100:0;return '<div class="overview-bar-row"><div class="overview-bar-label"><span>'+esc(b.category)+'</span><b>'+money(used)+' / '+money(limit)+'</b></div><div class="overview-track"><i class="'+(pct>100?"over-budget":"")+'" style="width:'+Math.min(100,pct)+'%"></i></div><small class="'+(pct>100?"negative":"muted")+'">'+(pct>100?"বাজেট ছাড়িয়েছে":Math.round(pct)+"% ব্যবহৃত")+'</small></div>'}).join(""):'<p class="muted">চলতি মাসের কোনো বাজেট নেই। বাজেট তৈরি করলে এখানে অগ্রগতি দেখা যাবে।</p>';
+ const accountHtml=accounts.length?accounts.map(a=>{const activity=transactions.filter(x=>x.account_id===a.id&&x.type!=="transfer"),bal=Number(a.opening_balance||0)+activity.reduce((s,x)=>s+(x.type==="income"?1:-1)*Number(x.amount||0),0);return '<div class="rowitem"><span><b>'+esc(a.account_name)+'</b><br><small class="muted">'+esc(a.account_type||"অ্যাকাউন্ট")+'</small></span><b class="'+(bal<0?"negative":"")+'">'+money(bal)+'</b></div>'}).join(""):'<p class="muted">এখনো কোনো অ্যাকাউন্ট যোগ করা হয়নি। নগদ, ব্যাংক বা মোবাইল ব্যাংকিং অ্যাকাউন্ট যোগ করুন।</p>';
+ const lent=debts.filter(x=>x.debt_type==="lent").reduce((s,x)=>s+Number(x.remaining_amount||0),0),borrowed=debts.filter(x=>x.debt_type==="borrowed").reduce((s,x)=>s+Number(x.remaining_amount||0),0),saved=savings.reduce((s,x)=>s+Number(x.saved_amount||0),0),targets=savings.reduce((s,x)=>s+Number(x.target_amount||0),0);
+ const savingsHtml=savings.length?savings.slice(0,5).map(x=>{const target=Number(x.target_amount||0),amount=Number(x.saved_amount||0),pct=target>0?Math.min(100,amount/target*100):0;return '<div class="overview-bar-row"><div class="overview-bar-label"><span>'+esc(x.goal_name)+'</span><b>'+money(amount)+' / '+money(target)+'</b></div><div class="overview-track"><i style="width:'+pct+'%"></i></div><small class="muted">'+Math.round(pct)+'% সম্পন্ন</small></div>'}).join(""):'<p class="muted">সঞ্চয়ের লক্ষ্য তৈরি করলে অগ্রগতি এখানে দেখা যাবে।</p>';
+ $("insight").textContent=!inRange.length?"এই সময়সীমায় কোনো লেনদেন নেই। আয় ও ব্যয়ের হিসাব যোগ করলে আপনার আর্থিক চিত্র ও পরামর্শ এখানে দেখা যাবে.":expense>income?"এই সময়সীমায় ব্যয় আয়ের চেয়ে "+money(expense-income)+" বেশি। খরচের খাতগুলো পর্যালোচনা করুন।":income>0?"আয়ের "+Math.round(expense/income*100)+"% ব্যয় হয়েছে। অবশিষ্ট "+money(net)+"; নিয়মিত সঞ্চয়ের জন্য আলাদা লক্ষ্য নির্ধারণ করতে পারেন।":"এই সময়সীমায় আয় ও ব্যয়ের পরিমাণ সমান।";
+ $("pageTitle").textContent=currentFamily.name+" — Overview";
+ $("pageExtra").innerHTML='<div class="overview-section-grid"><div class="section"><h3>খরচের খাতভিত্তিক বিশ্লেষণ</h3>'+categoryHtml+'</div><div class="section"><h3>গত ৬ মাসের আয় ও ব্যয়</h3><div class="chart-legend"><span><i class="legend-income"></i> আয়</span><span><i class="legend-expense"></i> ব্যয়</span></div>'+trendHtml+'</div></div><div class="overview-section-grid"><div class="section"><h3>চলতি মাসের বাজেট</h3>'+budgetHtml+'</div><div class="section"><h3>অ্যাকাউন্ট ব্যালেন্স</h3>'+accountHtml+'</div></div><div class="overview-section-grid"><div class="section"><h3>ধার-দেনার সারাংশ</h3><div class="rowitem"><span>পাওনা</span><b class="positive">'+money(lent)+'</b></div><div class="rowitem"><span>দেনা</span><b class="negative">'+money(borrowed)+'</b></div><div class="rowitem"><span>নিট পাওনা</span><b>'+money(lent-borrowed)+'</b></div></div><div class="section"><h3>সঞ্চয়ের অগ্রগতি</h3><div class="rowitem"><span>মোট জমা</span><b class="positive">'+money(saved)+'</b></div><div class="rowitem"><span>মোট লক্ষ্য</span><b>'+money(targets)+'</b></div>'+savingsHtml+'</div></div>';
+}
 function money(n){return "৳ "+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2})}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function openTx(type){editingTransactionId=null;$("txForm").reset();$("txModal").querySelector("h3").textContent="নতুন লেনদেন";$("txDate").value=new Date().toISOString().slice(0,10);if(type)$("txType").value=type;await refreshModules();await populateAccountSelect();$("txModal").style.display="flex";clearMsg("txMessage")}
@@ -512,7 +570,7 @@ async function backupData(){await refreshModules();const payload={version:1,crea
 function pageShell(title,body){$("pageTitle").textContent=title;$("pageExtra").innerHTML=body}
 async function showPage(page,btn){
  document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");
- if(page==="overview"){$("pageTitle").textContent=currentFamily.name+" — Overview";$("pageExtra").innerHTML='<h3>আপনার হিসাব</h3><p class="muted">সাম্প্রতিক আয়-ব্যয় ও পরিবারের আর্থিক অবস্থা এখানে দেখুন।</p>';return}
+ if(page==="overview"){await loadData();return}
  if(page==="transactions"){pageShell("লেনদেন",renderTransactions());return}
  await refreshModules();
  if(page==="budgets"){
