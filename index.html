@@ -448,7 +448,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
 const SUPABASE_URL="https://cfwawizlncxdicjvngfw.supabase.co";
 const SUPABASE_KEY="sb_publishable_2AF1VMJg2CrpEzEVQE-S6g_ijXDho3Y";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null,currentFamily=null,currentMember=null,transactions=[],budgets=[],accounts=[],debts=[],savings=[],salaryTemplates=[],salaryEntries=[],editingTransactionId=null,mode="login";
+let currentUser=null,currentFamily=null,currentMember=null,transactions=[],budgets=[],accounts=[],debts=[],savings=[],salaryTemplates=[],salaryEntries=[],familyMembers=[],editingTransactionId=null,mode="login";
 const $=id=>document.getElementById(id);
 function msg(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type;el.style.display="block"}
 function clearMsg(id){$(id).style.display="none"}
@@ -497,9 +497,10 @@ function overviewRange(period){
  return {start:y+"-"+String(m+1).padStart(2,"0")+"-01",end:m===11?(y+1)+"-01-01":y+"-"+String(m+2).padStart(2,"0")+"-01",label:"এই মাস"};
 }
 async function loadData(){
- const {data,error}=await db.from("transactions").select("id,type,amount,category,description,transaction_date,account_id").eq("family_id",currentFamily.id).order("transaction_date",{ascending:false});
+ const {data,error}=await db.from("transactions").select("id,type,amount,category,description,transaction_date,account_id,member_id").eq("family_id",currentFamily.id).order("transaction_date",{ascending:false});
  if(error){msg("txMessage","লেনদেন লোড হয়নি: "+error.message,"error");transactions=[]}else transactions=data||[];
  await refreshModules();
+ const {data:memberRows}=await db.from("family_members").select("id,member_name").eq("family_id",currentFamily.id).order("created_at");familyMembers=memberRows||[];
  const monthStart=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1));
  const {data:budgetRows,error:budgetError}=await db.from("budgets").select("*").eq("family_id",currentFamily.id).eq("month",monthStart).order("category");
  budgets=budgetRows||[];
@@ -529,6 +530,8 @@ function renderOverview(period="month"){
  const savingsHtml=savings.length?savings.slice(0,5).map(x=>{const target=Number(x.target_amount||0),amount=Number(x.saved_amount||0),pct=target>0?Math.min(100,amount/target*100):0;return '<div class="overview-bar-row"><div class="overview-bar-label"><span>'+esc(x.goal_name)+'</span><b>'+money(amount)+' / '+money(target)+'</b></div><div class="overview-track"><i style="width:'+pct+'%"></i></div><small class="muted">'+Math.round(pct)+'% সম্পন্ন</small></div>'}).join(""):'<p class="muted">সঞ্চয়ের লক্ষ্য তৈরি করলে অগ্রগতি এখানে দেখা যাবে।</p>';
  $("insight").textContent=!inRange.length?"এই সময়সীমায় কোনো লেনদেন নেই। আয় ও ব্যয়ের হিসাব যোগ করলে আপনার আর্থিক চিত্র ও পরামর্শ এখানে দেখা যাবে.":expense>income?"এই সময়সীমায় ব্যয় আয়ের চেয়ে "+money(expense-income)+" বেশি। খরচের খাতগুলো পর্যালোচনা করুন।":income>0?"আয়ের "+Math.round(expense/income*100)+"% ব্যয় হয়েছে। অবশিষ্ট "+money(net)+"; নিয়মিত সঞ্চয়ের জন্য আলাদা লক্ষ্য নির্ধারণ করতে পারেন।":"এই সময়সীমায় আয় ও ব্যয়ের পরিমাণ সমান।";
  $("pageTitle").textContent=currentFamily.name+" — Overview";
+ const memberTotals={};expenseRows.forEach(x=>{if(x.member_id)memberTotals[x.member_id]=(memberTotals[x.member_id]||0)+Number(x.amount||0)});
+ const memberHtml=familyMembers.length?familyMembers.map(m=>'<div class="rowitem"><span>'+esc(m.member_name||"পরিবারের সদস্য")+'</span><b>'+money(memberTotals[m.id]||0)+'</b></div>').join(""):'<p class="muted">সদস্যের তথ্য পাওয়া যায়নি।</p>';
  $("pageExtra").innerHTML='<div class="overview-section-grid"><div class="section"><h3>খরচের খাতভিত্তিক বিশ্লেষণ</h3>'+categoryHtml+'</div><div class="section"><h3>গত ৬ মাসের আয় ও ব্যয়</h3><div class="chart-legend"><span><i class="legend-income"></i> আয়</span><span><i class="legend-expense"></i> ব্যয়</span></div>'+trendHtml+'</div></div><div class="overview-section-grid"><div class="section"><h3>চলতি মাসের বাজেট</h3>'+budgetHtml+'</div><div class="section"><h3>অ্যাকাউন্ট ব্যালেন্স</h3>'+accountHtml+'</div></div><div class="overview-section-grid"><div class="section"><h3>ধার-দেনার সারাংশ</h3><div class="rowitem"><span>পাওনা</span><b class="positive">'+money(lent)+'</b></div><div class="rowitem"><span>দেনা</span><b class="negative">'+money(borrowed)+'</b></div><div class="rowitem"><span>নিট পাওনা</span><b>'+money(lent-borrowed)+'</b></div></div><div class="section"><h3>সঞ্চয়ের অগ্রগতি</h3><div class="rowitem"><span>মোট জমা</span><b class="positive">'+money(saved)+'</b></div><div class="rowitem"><span>মোট লক্ষ্য</span><b>'+money(targets)+'</b></div>'+savingsHtml+'</div></div>';
 }
 function money(n){return "৳ "+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2})}
