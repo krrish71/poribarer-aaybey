@@ -697,6 +697,15 @@ body:not(.app-active) #authView #authMessage{color:#34465d!important}
  body:not(.app-active) #authView .authbox{padding:24px 20px!important}
  body:not(.app-active) #authView .authbox:after{left:20px;right:20px}
 }
+
+/* Center the family finance logo above the login form */
+body:not(.app-active) .login-brand-logo{
+ display:block;width:min(100%,190px);height:auto;max-height:190px;object-fit:contain;
+ margin:0 auto 18px;border-radius:14px;
+}
+@media(max-width:760px){
+ body:not(.app-active) .login-brand-logo{width:min(62vw,170px);max-height:170px;margin-bottom:16px}
+}
 </style>
 
 <script>
@@ -737,7 +746,7 @@ body:not(.app-active) #authView #authMessage{color:#34465d!important}
 
 <main class="auth" id="authView">
  <section class="panel authbox">
-  <div id="loginFields">
+  <img class="login-brand-logo" src="./assets/poribarer-aay-byay-logo.jpg" alt="পরিবারের আয়ব্যয় লোগো">\n  <div id="loginFields">
    <form id="authForm">
     <label>Email Address</label><input id="email" type="email" autocomplete="email" placeholder="Enter your email" required>
     <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6">
