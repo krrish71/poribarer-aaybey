@@ -608,6 +608,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
    <button data-page="salary" onclick="showPage('salary',this)">বেতন</button>
    <button data-page="reports" onclick="showPage('reports',this)">রিপোর্ট</button>
    <button data-page="family" onclick="showPage('family',this)">পরিবার</button>
+   <button data-page="settings" onclick="showPage('settings',this)">সেটিংস</button>
    <button onclick="logout()">লগআউট</button>
   </nav>
   <section class="content">
@@ -797,7 +798,49 @@ async function addSalaryTemplate(){const amount=Number($("salaryAmount").value);
 async function recordSalary(){const month=$("salaryMonth").value+"-01",amount=Number($("salaryPaid").value);const {error}=await db.from("salary_entries").insert({family_id:currentFamily.id,member_id:currentMember.id,salary_month:month,amount,payment_date:new Date().toISOString().slice(0,10)});if(error){alert("বেতন এন্ট্রি হয়নি: "+error.message);return}const {error:txError}=await db.from("transactions").insert({family_id:currentFamily.id,member_id:currentMember.id,type:"income",amount,category:"বেতন",description:"মাসিক বেতন",transaction_date:new Date().toISOString().slice(0,10),salary_month:month});if(txError)alert("বেতন সংরক্ষিত, তবে আয় হিসেবে যোগ হয়নি: "+txError.message);showPage("salary",document.querySelector('[data-page="salary"]'))}
 function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 function exportCSV(){const rows=[["Date","Type","Category","Description","Amount"],...transactions.map(x=>[x.transaction_date,x.type,x.category,x.description||"",x.amount])];downloadFile("poribarer-aaybey-transactions.csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
-async function backupData(){await refreshModules();const payload={version:1,created_at:new Date().toISOString(),family:currentFamily,transactions,accounts,budgets,debts,savings_goals:savings,salary_templates:salaryTemplates,salary_entries:salaryEntries};downloadFile("poribarer-aaybey-backup.json",JSON.stringify(payload,null,2),"application/json")}
+async function backupData(){
+ if(!currentFamily)return;
+ const tables=["transactions","accounts","budgets","debts","debt_payments","savings_goals","salary_templates","salary_entries","categories","app_settings","family_members"];
+ const payload={app:"Poribarer aaybey",version:2,created_at:new Date().toISOString(),family:{id:currentFamily.id,name:currentFamily.name},data:{}};
+ for(const table of tables){
+  const {data,error}=await db.from(table).select("*").eq("family_id",currentFamily.id);
+  if(error){alert("ব্যাকআপ তৈরি করা যায়নি ("+table+"): "+error.message);return}
+  payload.data[table]=data||[];
+ }
+ downloadFile("poribarer-aaybey-backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(payload,null,2),"application/json");
+}
+async function restoreBackup(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ try{
+  if(file.size>20*1024*1024)throw new Error("ব্যাকআপ ফাইল ২০ MB-এর বেশি।");
+  const payload=JSON.parse(await file.text());
+  if(payload.app!=="Poribarer aaybey"||![1,2].includes(payload.version))throw new Error("এটি সমর্থিত Poribarer aaybey ব্যাকআপ ফাইল নয়।");
+  if(!payload.family||!payload.data||typeof payload.data!=="object")throw new Error("ব্যাকআপ ফাইলের গঠন সঠিক নয়।");
+  if(!confirm("ব্যাকআপের তথ্য বর্তমান পরিবারের সঙ্গে যুক্ত হবে। একই ID থাকলে পুরোনো রেকর্ড আপডেট হবে; অন্য রেকর্ড মুছে ফেলা হবে না। চালিয়ে যাবেন?")){input.value="";return}
+  const {data:members,error:memberError}=await db.from("family_members").select("id").eq("family_id",currentFamily.id);
+  if(memberError)throw memberError;
+  const validMemberIds=new Set((members||[]).map(x=>x.id));validMemberIds.add(currentMember.id);
+  const tables=["accounts","categories","budgets","savings_goals","debts","salary_templates","salary_entries","transactions","debt_payments"];
+  for(const table of tables){
+   const rows=Array.isArray(payload.data[table])?payload.data[table]:[];
+   if(!rows.length)continue;
+   const safeRows=rows.map(row=>{
+    const item={...row,family_id:currentFamily.id};
+    if("member_id" in item&&item.member_id&&!validMemberIds.has(item.member_id))item.member_id=currentMember.id;
+    return item;
+   });
+   const {error}=await db.from(table).upsert(safeRows,{onConflict:"id"});
+   if(error)throw new Error(table+" পুনরুদ্ধার হয়নি: "+error.message);
+  }
+  const settingsRows=Array.isArray(payload.data.app_settings)?payload.data.app_settings:[];
+  if(settingsRows.length){
+   const {error}=await db.from("app_settings").upsert({family_id:currentFamily.id,settings:settingsRows[0].settings||{},updated_at:new Date().toISOString()},{onConflict:"family_id"});
+   if(error)throw new Error("সেটিংস পুনরুদ্ধার হয়নি: "+error.message);
+  }
+  await loadData();
+  alert("ব্যাকআপের তথ্য পুনরুদ্ধার সম্পন্ন হয়েছে।");
+ }catch(err){alert("রিস্টোর করা যায়নি: "+(err.message||String(err)))}finally{input.value=""}
+}
 function pageShell(title,body){$("pageExtra").innerHTML=body}
 function toggleMobileMenu(){
  const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
@@ -828,7 +871,8 @@ async function showPage(page,btn){
  if(page==="debts"){pageShell("ধার-দেনা",'<h3>নতুন ধার বা পাওনা</h3>'+formField("ব্যক্তির নাম","debtPerson")+'<label>ধরন</label><select id="debtType"><option value="lent">আমি পাব</option><option value="borrowed">আমি দেব</option></select>'+formField("পরিমাণ (৳)","debtAmount","number")+formField("বিবরণ","debtNote")+'<button class="primary" onclick="addDebt()">সংরক্ষণ</button><hr><h3>তালিকা</h3>'+(debts.map(x=>'<div class="rowitem"><span><b>'+esc(x.person_name)+'</b><br><small class="muted">'+(x.debt_type==="lent"?"পাওনা":"দেনা")+' · বাকি '+money(x.remaining_amount)+'</small></span><b>'+money(x.amount)+' <button class="linkbtn" onclick="removeRow(\'debts\',\''+x.id+'\')">মুছুন</button></b></div>').join("")||'<p class="muted">কোনো ধার-দেনা নেই।</p>'));return}
  if(page==="savings"){pageShell("সঞ্চয়ের লক্ষ্য",'<h3>নতুন লক্ষ্য</h3>'+formField("লক্ষ্যের নাম","goalName")+'<div class="formrow">'+formField("লক্ষ্যমাত্রা (৳)","goalTarget","number")+formField("শেষ তারিখ","goalDate","date")+'</div><button class="primary" onclick="addSavings()">লক্ষ্য তৈরি</button><hr><h3>আপনার লক্ষ্য</h3>'+(savings.map(x=>'<div class="section"><b>'+esc(x.goal_name)+'</b><p class="muted">'+money(x.saved_amount)+' / '+money(x.target_amount)+'</p><progress max="'+Math.max(1,Number(x.target_amount))+'" value="'+Math.min(Number(x.saved_amount),Number(x.target_amount))+'" style="width:100%"></progress><button class="linkbtn" onclick="contributeGoal(\''+x.id+'\')">＋ জমা যোগ</button> <button class="linkbtn" onclick="removeRow(\'savings_goals\',\''+x.id+'\')">মুছুন</button></div>').join("")||'<p class="muted">এখনো কোনো সঞ্চয় লক্ষ্য নেই।</p>'));return}
  if(page==="salary"){pageShell("বেতন ও নিয়মিত আয়",'<h3>মাসিক বেতন সেট করুন</h3>'+formField("মাসিক বেতন (৳)","salaryAmount","number")+formField("কার্যকর হওয়ার তারিখ","salaryFrom","date")+'<button class="primary" onclick="addSalaryTemplate()">বেতন সেট করুন</button><hr><h3>বেতন পেয়েছেন</h3>'+formField("মাস","salaryMonth","month")+formField("প্রাপ্ত বেতন (৳)","salaryPaid","number")+'<button class="primary" onclick="recordSalary()">বেতন আয় হিসেবে যোগ</button><hr><h3>বেতন ইতিহাস</h3>'+(salaryEntries.map(x=>'<div class="rowitem"><span>'+esc(x.salary_month)+'</span><b>'+money(x.amount)+'</b></div>').join("")||'<p class="muted">কোনো বেতন এন্ট্রি নেই।</p>'));$("salaryFrom").value=new Date().toISOString().slice(0,10);$("salaryMonth").value=new Date().toISOString().slice(0,7);if(salaryTemplates[0])$("salaryAmount").value=salaryTemplates[0].salary_amount;return}
- if(page==="reports"){pageShell("রিপোর্ট ও ব্যাকআপ",'<h3>আপনার আর্থিক তথ্য</h3><p class="muted">লেনদেন CSV ফাইল হিসেবে ডাউনলোড করুন, প্রিন্ট থেকে PDF সংরক্ষণ করুন অথবা JSON ব্যাকআপ রাখুন।</p><button class="primary" onclick="exportCSV()">লেনদেন Excel/CSV ডাউনলোড</button><button class="google" onclick="window.print()">PDF রিপোর্ট / Print</button><button class="google" onclick="backupData()">সম্পূর্ণ JSON Backup ডাউনলোড</button><div class="note">ব্যাকআপ ফাইলে পরিবারের লেনদেন, অ্যাকাউন্ট, বাজেট, ধার-দেনা, সঞ্চয় ও বেতনের তথ্য থাকবে। নিরাপদ জায়গায় সংরক্ষণ করুন।</div>');return}
+ if(page==="reports"){pageShell("রিপোর্ট",'<h3>আপনার আর্থিক রিপোর্ট</h3><p class="muted">লেনদেন CSV ফাইল হিসেবে ডাউনলোড করুন অথবা প্রিন্ট থেকে PDF সংরক্ষণ করুন।</p><button class="primary" onclick="exportCSV()">লেনদেন Excel/CSV ডাউনলোড</button><button class="google" onclick="window.print()">PDF রিপোর্ট / Print</button>');return}
+ if(page==="settings"){pageShell("সেটিংস",'<h3>অ্যাপের পছন্দ</h3><div class="rowitem"><span><b>থিম</b><br><small class="muted">ডার্ক বা লাইট মোড নির্বাচন করুন</small></span><button class="google" onclick="toggleTheme()">থিম পরিবর্তন</button></div><div class="rowitem"><span><b>ভাষা</b><br><small class="muted">বাংলা ও English</small></span><button class="google" onclick="toggleLang()">ভাষা পরিবর্তন</button></div><hr><h3>ব্যাকআপ ও রিস্টোর</h3><p class="muted">পরিবারের লেনদেন, সদস্য, অ্যাকাউন্ট, বাজেট, ধার-দেনা, পরিশোধ, সঞ্চয়, বেতন, ক্যাটাগরি ও অ্যাপ সেটিংস JSON ফাইলে সংরক্ষণ করুন।</p><button class="primary" onclick="backupData()">সম্পূর্ণ JSON Backup ডাউনলোড</button><label style="display:block;margin-top:18px">JSON Backup ফাইল নির্বাচন করুন</label><input id="restoreFile" type="file" accept=".json,application/json" onchange="restoreBackup(this)"><p class="note">রিস্টোরে ব্যাকআপের রেকর্ড বর্তমান পরিবারের সঙ্গে যুক্ত হবে। একই ID থাকলে সেই রেকর্ড আপডেট হবে; অন্য বর্তমান তথ্য মুছে ফেলা হবে না। ব্যাকআপ ফাইলটি নিরাপদে রাখুন।</p><hr><h3>পরিবার</h3><p class="muted">বর্তমান পরিবার: <b>'+esc(currentFamily.name)+'</b></p>');return}
  if(page==="family"){const {data:members}=await db.from("family_members").select("id,member_name,role,created_at").eq("family_id",currentFamily.id);pageShell("পরিবার",'<h3>'+esc(currentFamily.name)+'</h3><p class="muted">একই পরিবারের তথ্য একই অ্যাকাউন্টে একাধিক ডিভাইসে ব্যবহার করা যাবে।</p><h3>নতুন সদস্য যুক্ত করুন</h3>'+formField("সদস্যের নিবন্ধিত ইমেইল","memberEmail","email","name@example.com")+formField("সদস্যের নাম (ঐচ্ছিক)","memberDisplayName")+'<button class="primary" onclick="addFamilyMember()">সদস্য যুক্ত করুন</button><p class="note">সদস্যের আগে থেকে এই অ্যাপে নিবন্ধিত অ্যাকাউন্ট থাকতে হবে। শুধু পরিবারের মালিক সদস্য যুক্ত করতে পারবেন।</p><hr><h3>পরিবারের সদস্য</h3>'+(members||[]).map(x=>'<div class="rowitem"><span>'+esc(x.member_name)+'</span><b>'+esc(x.role==="owner"?"মালিক":"সদস্য")+'</b></div>').join(""));return}
 }
 
