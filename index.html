@@ -570,12 +570,16 @@ main.auth{align-items:start!important;margin-top:12px!important}
  .overview-summary-layout{grid-template-columns:minmax(0,1.5fr) minmax(155px,.8fr)}
 }
 
+
+#onlineToast{position:fixed;z-index:9999;top:12px;left:50%;transform:translate(-50%,-18px);padding:11px 18px;border-radius:12px;background:#159b68;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 26px #0003;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s;pointer-events:none;white-space:nowrap}
+#onlineToast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 </style>
 </head>
 <body class="light">
+<div id="onlineToast" role="status" aria-live="polite">✓ ইন্টারনেট সংযোগ ফিরে এসেছে</div>
 <header class="top">
  <div class="brand"><img class="logo" src="./icon.svg" alt="Poribarer aaybey logo"><span>Poribarer <span class="green">aaybey</span></span></div>
- <div style="display:flex;align-items:center;gap:8px"><span id="connectionStatus" class="ghost" style="font-size:11px;padding:7px 10px" aria-live="polite">অনলাইন</span><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
+ <div style="display:flex;align-items:center;gap:8px"><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
 </header>
 
 <main class="auth" id="authView">
@@ -743,15 +747,14 @@ async function syncPendingWrites(){
    else continue;
    const result=await query;if(result.error){console.warn("Sync paused:",item.table,result.error.message);break}await removePendingWrite(item.id);
   }
-  const count=await pendingCount();const el=$("connectionStatus");if(el&&navigator.onLine)el.textContent=count?"Sync বাকি: "+count:"অনলাইন · Sync সম্পন্ন";
+  const count=await pendingCount();
   if(count===0&&currentFamily)await loadData();
  }catch(error){console.warn("Offline sync paused:",error)}finally{syncingPendingWrites=false;updateConnectionStatus()}
 }
-function updateConnectionStatus(){
- const el=$("connectionStatus");if(!el)return;
- const online=navigator.onLine;el.textContent=online?"অনলাইন":"অফলাইন";el.style.borderColor=online?"var(--green)":"var(--red)";el.style.color=online?"var(--green)":"var(--red)";if(online)pendingCount().then(count=>{if(count)el.textContent="Sync বাকি: "+count});
-}
-window.addEventListener("online",()=>{updateConnectionStatus();setTimeout(syncPendingWrites,700)});window.addEventListener("offline",updateConnectionStatus);
+let onlineToastTimer=null;
+function updateConnectionStatus(){}
+function showOnlineToast(){const toast=$("onlineToast");if(!toast)return;toast.classList.add("show");clearTimeout(onlineToastTimer);onlineToastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
+window.addEventListener("online",()=>{showOnlineToast();setTimeout(syncPendingWrites,700)});
 if("serviceWorker" in navigator && location.protocol!=="file:"){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("Offline app shell unavailable:",error)));
 }
