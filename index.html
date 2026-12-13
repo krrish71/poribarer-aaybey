@@ -816,6 +816,43 @@ body.auth-checking #authView,body.auth-checking #app{display:none!important}body
 #dashboardContent{margin:0!important;padding-top:0!important}
 #dashboardContent.overview-active #overviewContent{margin:0 auto!important;padding-top:0!important}
 #dashboardContent.overview-active .overview-topline{margin-top:0!important;padding-top:0!important}
+
+/* High-contrast login brand heading and tagline */
+body:not(.app-active) #authView .login-brand-lockup strong{
+ display:inline-block;
+ margin-top:5px;
+ padding:8px 18px;
+ border:1px solid color-mix(in srgb,#20bd91 48%,transparent);
+ border-radius:13px;
+ background:linear-gradient(105deg,#087f65 0%,#12a982 48%,#2876bd 100%);
+ color:#ffffff!important;
+ font-size:clamp(23px,5vw,29px);
+ font-weight:900;
+ letter-spacing:.15px;
+ line-height:1.35;
+ text-shadow:0 1px 2px #003d3266;
+ box-shadow:0 7px 20px #087f6530;
+}
+body:not(.app-active) #authView .login-brand-lockup small{
+ display:block;
+ max-width:340px;
+ margin-top:5px;
+ padding:9px 13px;
+ border-radius:10px;
+ background:color-mix(in srgb,var(--green) 11%,var(--panel));
+ border:1px solid color-mix(in srgb,var(--green) 30%,var(--line));
+ color:var(--text)!important;
+ font-size:14px;
+ font-weight:650;
+ line-height:1.65;
+ text-align:center;
+ text-wrap:pretty;
+}
+@media(max-width:420px){
+ body:not(.app-active) #authView .login-brand-lockup strong{font-size:23px;padding:7px 14px}
+ body:not(.app-active) #authView .login-brand-lockup small{font-size:13px;padding:8px 11px}
+}
+
 </style>
 
 <script>
