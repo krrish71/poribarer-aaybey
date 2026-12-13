@@ -698,14 +698,11 @@ body:not(.app-active) #authView #authMessage{color:#34465d!important}
  body:not(.app-active) #authView .authbox:after{left:20px;right:20px}
 }
 
-/* Center the family finance logo above the login form */
-body:not(.app-active) .login-brand-logo{
- display:block;width:min(100%,190px);height:auto;max-height:190px;object-fit:contain;
- margin:0 auto 18px;border-radius:14px;
-}
-@media(max-width:760px){
- body:not(.app-active) .login-brand-logo{width:min(62vw,170px);max-height:170px;margin-bottom:16px}
-}
+/* Center the family finance brand above the login form */
+body:not(.app-active) .login-brand-lockup{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;margin:0 auto 20px}
+body:not(.app-active) .login-brand-logo{display:block;width:112px;height:112px;object-fit:contain}
+body:not(.app-active) .login-brand-lockup strong{font-size:20px;font-weight:850;color:var(--text);line-height:1.4}
+body:not(.app-active) .login-brand-lockup small{font-size:12px;color:var(--muted);line-height:1.5}
 </style>
 
 <script>
@@ -746,7 +743,11 @@ body:not(.app-active) .login-brand-logo{
 
 <main class="auth" id="authView">
  <section class="panel authbox">
-  <img class="login-brand-logo" src="./assets/poribarer-aay-byay-logo.jpg" alt="পরিবারের আয়ব্যয় লোগো">\n  <div id="loginFields">
+  <div class="login-brand-lockup">
+   <img class="login-brand-logo" src="./icon.svg" alt="পরিবারের আয়ব্যয় লোগো">
+   <strong>পরিবারের আয়ব্যয়</strong>
+   <small>কষ্টে উপার্জিত টাকার হিসাব রাখুন সহজেই।</small>
+  </div>\n  <div id="loginFields">
    <form id="authForm">
     <label>Email Address</label><input id="email" type="email" autocomplete="email" placeholder="Enter your email" required>
     <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6">
