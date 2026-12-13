@@ -1483,7 +1483,12 @@ async function restoreBackup(input){
   alert("ব্যাকআপের তথ্য পুনরুদ্ধার সম্পন্ন হয়েছে।");
  }catch(err){alert("রিস্টোর করা যায়নি: "+(err.message||String(err)))}finally{input.value=""}
 }
-function pageShell(title,body){$("pageExtra").innerHTML=body}
+function pageShell(title,body){
+ const pageName=title||appPageTitles[activeAppPage]||activeAppPage;
+ const canGoBack=appPageHistory.length>0;
+ $("pageExtra").innerHTML='<div class="app-page-header" style="display:flex!important;visibility:visible!important;align-items:center!important;gap:12px!important;margin:0 0 16px!important;padding:0 0 12px!important;border-bottom:1px solid var(--line)!important"><button type="button" class="app-page-back" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important" onclick="goBackPage()" aria-label="পূর্বের পেইজে ফিরে যান" title="পেছনে যান">‹</button><div class="app-page-title">'+esc(pageName)+'</div></div>'+body;
+ const back=$("pageExtra").querySelector(".app-page-back");if(back){back.disabled=!canGoBack;}
+}
 function renderSettingsPage(){
  const cards=[["dark","Midnight","গাঢ় নীল","#0b1220","#35d39a"],["light","Light","পরিষ্কার ও উজ্জ্বল","#f3f6fb","#079b6b"],["ocean","Ocean","সমুদ্রের নীল","#071a2b","#43d9c1"],["forest","Forest","প্রাকৃতিক সবুজ","#101d18","#8bd66b"],["sunset","Sunset","উষ্ণ বেগুনি-কমলা","#241727","#ffb36b"],["rose","Rose","সফট রোজ","#251923","#ff9fc5"]];
  const themeHtml=cards.map(t=>'<button type="button" class="theme-choice" data-theme-choice="'+t[0]+'" aria-pressed="false" onclick="setTheme(\''+t[0]+'\')"><span class="theme-swatch" style="background:linear-gradient(135deg,'+t[3]+' 0 55%,'+t[4]+' 55% 100%)"></span><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span></button>').join("");
