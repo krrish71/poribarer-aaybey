@@ -577,8 +577,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
 </style>
 <script>
 (function(){
- const mobileBrowser=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"");
- if(!mobileBrowser)return;
+ /* Always use the mobile layout, regardless of device or browser user-agent. */
  document.documentElement.classList.add("mobile-device");
  for(const sheet of Array.from(document.styleSheets)){
   let rules;
