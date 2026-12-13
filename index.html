@@ -578,6 +578,9 @@ main.auth{align-items:start!important;margin-top:12px!important}
 .header-brand{display:flex;align-items:baseline;gap:5px;font-size:18px;font-weight:850;letter-spacing:-.65px;color:var(--text);white-space:nowrap;line-height:1.1}
 .header-brand-accent{color:var(--green);font-weight:900;letter-spacing:-.75px}
 @media(max-width:380px){.header-brand{font-size:16px;gap:4px}}
+/* The hamburger menu belongs to the signed-in dashboard, never the login panel. */
+body:not(.app-active) #mobileMenuToggle{display:none!important}
+body.app-active #mobileMenuToggle{display:flex!important}
 </style>
 
 <script>
@@ -952,10 +955,10 @@ catch(err){msg("authMessage",err.message||"লগইন করা যায়ন�
 async function googleLogin(){clearMsg("authMessage");const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,"error")}
 async function resetPassword(){const email=$("email").value.trim();if(!email){msg("authMessage","আগে Email Address লিখুন।","error");return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)msg("authMessage",error.message,"error");else msg("authMessage","পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে।","ok")}
 async function logout(){await db.auth.signOut();currentUser=null;currentFamily=null;currentMember=null;showAuth()}
-function showAuth(){$("authView").style.display="grid";$("app").style.display="none"}
+function showAuth(){document.body.classList.remove("app-active");closeMobileMenu();$("authView").style.display="grid";$("app").style.display="none"}
 async function brandGoHome(){if(!currentUser){showAuth();return}if(!currentFamily){await loadFamily();return}const homeButton=document.querySelector('.side button[data-page="overview"]');await showPage("overview",homeButton)}
 let appInitPromise=null,appInitUserId=null,appReadyUserId=null;
-async function showApp(user){if(!user)return;if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;appInitUserId=user.id;appInitPromise=(async()=>{currentUser=user;$("authView").style.display="none";$("app").style.display="block";await loadFamily();appReadyUserId=user.id})();try{return await appInitPromise}finally{appInitPromise=null}}
+async function showApp(user){if(!user)return;if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;appInitUserId=user.id;appInitPromise=(async()=>{currentUser=user;document.body.classList.add("app-active");$("authView").style.display="none";$("app").style.display="block";await loadFamily();appReadyUserId=user.id})();try{return await appInitPromise}finally{appInitPromise=null}}
 async function loadFamily(){ $("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");
 let memberResult=await db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle();
 let member=memberResult.data;
