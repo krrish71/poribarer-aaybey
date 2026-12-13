@@ -579,17 +579,22 @@ main.auth{align-items:start!important;margin-top:12px!important}
 
 <script>
 (function(){
- /* Always use the mobile layout, regardless of device or browser user-agent. */
+ /* Force mobile breakpoints even when the browser requests a desktop site. */
  document.documentElement.classList.add("mobile-device");
- for(const sheet of Array.from(document.styleSheets)){
-  let rules;
-  try{rules=sheet.cssRules}catch(e){continue}
+ function forceMediaRules(rules){
   for(const rule of Array.from(rules||[])){
-   if(rule.type!==CSSRule.MEDIA_RULE)continue;
-   const media=rule.conditionText||rule.media.mediaText||"";
-   if(/max-width\s*:\s*760px/i.test(media))rule.media.mediaText="all";
-   else if(/min-width\s*:\s*761px/i.test(media))rule.media.mediaText="not all";
+   try{
+    if(rule.type===4){
+     const media=rule.conditionText||rule.media.mediaText||"";
+     if(/max-width\\s*:\\s*\\d+px/i.test(media))rule.media.mediaText="all";
+     else if(/min-width\\s*:\\s*(?:7[6-9]\\d|[89]\\d\\d|\\d{4,})px/i.test(media))rule.media.mediaText="not all";
+    }
+    if(rule.cssRules)forceMediaRules(rule.cssRules);
+   }catch(e){}
   }
+ }
+ for(const sheet of Array.from(document.styleSheets)){
+  try{forceMediaRules(sheet.cssRules)}catch(e){}
  }
 })();
 </script>
