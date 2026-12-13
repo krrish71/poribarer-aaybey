@@ -769,17 +769,21 @@ body:not(.app-active) #authView .authbox{
 }
 
 
-/* Premium page-loading overlay */
-#appLoadingOverlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 76%,transparent);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+/* Refined branded loading animation */
+#appLoadingOverlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #appLoadingOverlay.is-visible{display:flex}
-.app-loading-content{display:flex;flex-direction:column;align-items:center;gap:15px;padding:22px 28px;border:1px solid color-mix(in srgb,var(--green) 22%,var(--line));border-radius:20px;background:color-mix(in srgb,var(--panel) 92%,transparent);box-shadow:0 18px 55px #0003}
-.app-loading-dots{display:flex;align-items:center;gap:8px;height:22px}
-.app-loading-dots i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:appLoadingBounce .72s ease-in-out infinite}
-.app-loading-dots i:nth-child(2){animation-delay:.12s;background:var(--blue)}
-.app-loading-dots i:nth-child(3){animation-delay:.24s}
-.app-loading-label{font-size:12px;font-weight:650;letter-spacing:.3px;color:var(--muted)}
-@keyframes appLoadingBounce{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-8px);opacity:1}}
-@media(prefers-reduced-motion:reduce){.app-loading-dots i{animation:none;opacity:1}}
+.app-loading-content{display:flex;flex-direction:column;align-items:center;gap:17px;padding:28px 34px;border:0;border-radius:24px;background:transparent;box-shadow:none}
+.app-loading-mark{position:relative;width:76px;height:76px;display:grid;place-items:center}
+.app-loading-mark:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18%,var(--green) 38%,var(--blue) 68%,transparent 94%);animation:appLoadingSpin 1.05s linear infinite}
+.app-loading-mark:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--bg)}
+.app-loading-mark img{position:relative;z-index:1;width:43px;height:43px;object-fit:contain;border-radius:12px;animation:appLoadingPulse 1.5s ease-in-out infinite}
+.app-loading-label{font-size:12px;font-weight:700;letter-spacing:.45px;color:var(--text)}
+.app-loading-track{width:112px;height:3px;border-radius:9px;overflow:hidden;background:var(--line)}
+.app-loading-track i{display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--green),var(--blue));animation:appLoadingProgress 1.25s ease-in-out infinite}
+@keyframes appLoadingSpin{to{transform:rotate(360deg)}}
+@keyframes appLoadingPulse{0%,100%{transform:scale(.94);opacity:.82}50%{transform:scale(1.04);opacity:1}}
+@keyframes appLoadingProgress{0%{transform:translateX(-120%)}100%{transform:translateX(300%)}}
+@media(prefers-reduced-motion:reduce){.app-loading-mark:before,.app-loading-mark img,.app-loading-track i{animation:none}}
 
 </style>
 
@@ -812,7 +816,7 @@ body:not(.app-active) #authView .authbox{
 })();</script>
 </head>
 <body class="light">
-<div id="appLoadingOverlay" aria-live="polite" aria-label="পেইজ লোড হচ্ছে"><div class="app-loading-content"><div class="app-loading-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="app-loading-label">লোড হচ্ছে...</span></div></div>
+<div id="appLoadingOverlay" aria-live="polite" aria-label="পেইজ লোড হচ্ছে"><div class="app-loading-content"><div class="app-loading-mark"><img src="./icon.svg" alt=""></div><span class="app-loading-label">লোড হচ্ছে...</span><div class="app-loading-track" aria-hidden="true"><i></i></div></div></div>
 <div id="onlineToast" role="status" aria-live="polite">✓ ইন্টারনেট সংযোগ ফিরে এসেছে</div>
 <header class="top">
  <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNavigation" onclick="toggleMobileMenu()"><span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
