@@ -1222,11 +1222,7 @@ document.addEventListener("keydown",function(event){
 function persistCurrentPage(page){const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(!allowed.includes(page))return;try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page);localStorage.setItem("poribarer-last-page",page);sessionStorage.setItem("poribarer-last-page",page);history.replaceState(null,"",location.pathname+location.search+(page==="overview"?"":"#"+page))}catch(e){try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page)}catch(ignore){}}}
 async function showPage(page,btn){
  const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(allowed.includes(page))persistCurrentPage(page);
- const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
- if(nav&&toggle&&(window.matchMedia("(max-width:760px)").matches||document.documentElement.classList.contains("mobile-device"))){
-  nav.classList.remove("mobile-menu-open");toggle.setAttribute("aria-expanded","false");
-
- }
+ if(window.matchMedia("(max-width:760px)").matches||document.documentElement.classList.contains("mobile-device"))closeMobileMenu();
  document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");
  $("overviewContent").style.display=page==="overview"?"":"none";$("pageExtra").style.display=page==="overview"?"none":"block";
  if(page==="overview"){await loadData();return}
