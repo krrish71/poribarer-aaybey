@@ -581,6 +581,49 @@ main.auth{align-items:start!important;margin-top:12px!important}
 /* The hamburger menu belongs to the signed-in dashboard, never the login panel. */
 body:not(.app-active) #mobileMenuToggle{display:none!important}
 body.app-active #mobileMenuToggle{display:flex!important}
+
+/* bKash-inspired mobile navigation drawer */
+@media(max-width:760px){
+ .mobile-menu-toggle{display:flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;margin:0;border:0;border-radius:13px;background:var(--panel);color:var(--text);box-shadow:0 2px 9px #00000012;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ .hamburger-icon{width:21px;height:17px;position:relative;display:block}
+ .hamburger-icon i{position:absolute;left:0;width:21px;height:2.4px;border-radius:5px;background:currentColor;transition:top .22s ease,transform .22s ease,opacity .16s ease}
+ .hamburger-icon i:first-child{top:1px}.hamburger-icon i:nth-child(2){top:7px}.hamburger-icon i:last-child{top:13px}
+ .mobile-menu-toggle[aria-expanded="true"] .hamburger-icon i:first-child{top:7px;transform:rotate(45deg)}
+ .mobile-menu-toggle[aria-expanded="true"] .hamburger-icon i:nth-child(2){opacity:0;transform:scaleX(.3)}
+ .mobile-menu-toggle[aria-expanded="true"] .hamburger-icon i:last-child{top:7px;transform:rotate(-45deg)}
+ .mobile-menu-backdrop{position:fixed;inset:0;z-index:1998;background:rgba(8,15,25,.48);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
+ .mobile-menu-backdrop.mobile-menu-backdrop-open{opacity:1;visibility:visible;pointer-events:auto}
+ #mainNavigation.side,#mainNavigation.side.mobile-menu-open{
+  position:fixed!important;inset:0 auto 0 0!important;z-index:1999!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:min(304px,84vw)!important;min-width:0!important;max-width:84vw!important;height:100vh!important;height:100dvh!important;max-height:100vh!important;max-height:100dvh!important;
+  box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;padding:calc(env(safe-area-inset-top) + 20px) 14px calc(env(safe-area-inset-bottom) + 18px)!important;gap:7px!important;
+  border:0!important;border-right:1px solid var(--line)!important;border-radius:0 20px 20px 0!important;background:var(--panel)!important;box-shadow:12px 0 38px rgba(0,0,0,.2)!important;
+  transform:translateX(-105%)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .26s cubic-bezier(.22,.8,.25,1),visibility .26s ease!important
+ }
+ #mainNavigation.side::before{content:"Poribarer aaybey";display:block;padding:4px 12px 18px;margin:0 0 7px;border-bottom:1px solid var(--line);color:var(--text);font-size:19px;font-weight:850;letter-spacing:-.45px}
+ #mainNavigation.side.mobile-menu-open{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+ #mainNavigation.side button,#mainNavigation.side.mobile-menu-open button{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:48px!important;height:48px!important;
+  margin:0!important;padding:0 13px!important;gap:13px!important;white-space:nowrap!important;text-align:left!important;border:1px solid transparent!important;border-radius:12px!important;
+  background:transparent!important;color:var(--text)!important;font-size:15px!important;font-weight:600!important;line-height:1.2!important;box-shadow:none!important;transform:none!important
+ }
+ #mainNavigation.side button::before{display:inline-flex;align-items:center;justify-content:center;flex:0 0 25px;width:25px;font-size:19px;line-height:1}
+ #mainNavigation.side button[data-page="overview"]::before{content:"⌂"}
+ #mainNavigation.side button[data-page="transactions"]::before{content:"⇄"}
+ #mainNavigation.side button[data-page="budgets"]::before{content:"▤"}
+ #mainNavigation.side button[data-page="accounts"]::before{content:"▣"}
+ #mainNavigation.side button[data-page="debts"]::before{content:"↔"}
+ #mainNavigation.side button[data-page="savings"]::before{content:"◈"}
+ #mainNavigation.side button[data-page="salary"]::before{content:"৳"}
+ #mainNavigation.side button[data-page="reports"]::before{content:"▥"}
+ #mainNavigation.side button[data-page="family"]::before{content:"♧"}
+ #mainNavigation.side button[data-page="settings"]::before{content:"⚙"}
+ #mainNavigation.side button:last-child{margin-top:auto!important;border-top:1px solid var(--line)!important;padding-top:8px!important;color:var(--red)!important}
+ #mainNavigation.side button:last-child::before{content:"⇥"}
+ #mainNavigation.side button.active{background:color-mix(in srgb,var(--green) 13%,var(--panel))!important;color:var(--green)!important;border-color:color-mix(in srgb,var(--green) 24%,var(--line))!important;box-shadow:inset 3px 0 0 var(--green)!important}
+ #mainNavigation.side button:active{background:color-mix(in srgb,var(--green) 17%,var(--panel))!important}
+ body.mobile-menu-visible{overflow:hidden!important;touch-action:none}
+}
 </style>
 
 <script>
@@ -649,6 +692,7 @@ body.app-active #mobileMenuToggle{display:flex!important}
 </main>
 
 <div id="app">
+ <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" onclick="closeMobileMenu()" aria-hidden="true"></div>
  <div class="layout">
   <nav class="side" id="mainNavigation">
    <button class="active" data-page="overview" onclick="showPage('overview',this)">Overview</button>
@@ -1148,16 +1192,23 @@ function renderSettingsPage(){
  applyTheme(document.body.dataset.theme||"dark");
 }
 function toggleMobileMenu(){
- const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
+ const nav=$("mainNavigation"),toggle=$("mobileMenuToggle"),backdrop=$("mobileMenuBackdrop");
  if(!nav||!toggle)return;
- const open=nav.classList.toggle("mobile-menu-open");
+ const open=!nav.classList.contains("mobile-menu-open");
+ nav.classList.toggle("mobile-menu-open",open);
+ if(backdrop)backdrop.classList.toggle("mobile-menu-backdrop-open",open);
  toggle.setAttribute("aria-expanded",String(open));
+ toggle.setAttribute("aria-label",open?"মেনু বন্ধ করুন":"মেনু খুলুন");
+ document.body.classList.toggle("mobile-menu-visible",open);
 }
 function closeMobileMenu(){
- const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
+ const nav=$("mainNavigation"),toggle=$("mobileMenuToggle"),backdrop=$("mobileMenuBackdrop");
  if(!nav||!toggle)return;
  nav.classList.remove("mobile-menu-open");
+ if(backdrop)backdrop.classList.remove("mobile-menu-backdrop-open");
  toggle.setAttribute("aria-expanded","false");
+ toggle.setAttribute("aria-label","মেনু খুলুন");
+ document.body.classList.remove("mobile-menu-visible");
 }
 document.addEventListener("click",function(event){
  const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
