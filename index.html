@@ -647,34 +647,56 @@ body.app-active #mobileMenuToggle{display:flex!important}
 
 
 
-/* Plain white login screen: retain only the requested authentication controls. */
-body:not(.app-active){background:#fff!important;color:#111!important;min-height:100vh}
+/* Soft pastel theme for the minimal login screen. */
+body:not(.app-active){
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(190,239,220,.30),transparent 42%),
+  radial-gradient(ellipse at 94% 92%,rgba(207,225,255,.28),transparent 42%),
+  #fff!important;
+ color:#20312c!important;min-height:100vh
+}
 body:not(.app-active) .top{display:none!important}
 body:not(.app-active) #authView{
  display:flex!important;flex-direction:column;justify-content:center;align-items:center;
- width:100%;min-height:100vh;margin:0;padding:24px 18px;background:#fff!important;
+ width:100%;min-height:100vh;margin:0;padding:24px 18px;background:transparent!important;
 }
 body:not(.app-active) #authView .authbox{
- width:100%;max-width:420px;margin:0 auto;padding:0!important;
- border:0!important;border-radius:0!important;background:#fff!important;
- box-shadow:none!important;color:#111!important;
+ width:100%;max-width:420px;margin:0 auto;padding:26px 23px!important;
+ border:1px solid #e4f0eb!important;border-radius:17px!important;
+ background:rgba(255,255,255,.94)!important;
+ box-shadow:0 12px 34px rgba(55,105,85,.07)!important;color:#20312c!important;
 }
-body:not(.app-active) #authView .authbox:before,
-body:not(.app-active) #authView .authbox:after{display:none!important}
-body:not(.app-active) #authView .authbox label{color:#111!important;font-weight:400}
+body:not(.app-active) #authView .authbox:before{display:none!important}
+body:not(.app-active) #authView .authbox:after{
+ display:block!important;content:"";position:absolute;left:23px;right:23px;top:0;height:3px;
+ border-radius:0 0 8px 8px;background:linear-gradient(90deg,#b8e8d3,#c9dcfb)!important;opacity:1
+}
+body:not(.app-active) #authView .authbox label{color:#354b43!important;font-weight:600}
 body:not(.app-active) #authView .authbox input{
- background:#fff!important;color:#111!important;border:1px solid #bbb!important;
- border-radius:2px!important;box-shadow:none!important;
+ background:#fbfefc!important;color:#20312c!important;border:1px solid #dcebe3!important;
+ border-radius:9px!important;box-shadow:none!important;
+}
+body:not(.app-active) #authView .authbox input:focus{
+ border-color:#9bd5b8!important;box-shadow:0 0 0 3px rgba(155,213,184,.18)!important
 }
 body:not(.app-active) #authView .authbox .primary,
 body:not(.app-active) #authView .authbox .google{
- background:#fff!important;color:#111!important;border:1px solid #999!important;
- border-radius:2px!important;box-shadow:none!important;transform:none!important;
+ border-radius:9px!important;box-shadow:none!important;transform:none!important;
 }
-body:not(.app-active) #authView .authbox .linkbtn{color:#111!important;text-decoration:underline}
-body:not(.app-active) #authView .auth-divider{color:#555!important}
-body:not(.app-active) #authView #switchText{color:#111!important}
-
+body:not(.app-active) #authView .authbox .primary{
+ background:#e8f7ef!important;color:#28684c!important;border:1px solid #d2ecdd!important
+}
+body:not(.app-active) #authView .authbox .google{
+ background:#f1f5ff!important;color:#344d78!important;border:1px solid #e0e8fb!important
+}
+body:not(.app-active) #authView .authbox .linkbtn{color:#39785a!important;text-decoration:none}
+body:not(.app-active) #authView .auth-divider{color:#8a9a92!important}
+body:not(.app-active) #authView #switchText{color:#596a62!important}
+body:not(.app-active) #authView #authMessage{color:#354b43!important}
+@media(max-width:760px){
+ body:not(.app-active) #authView .authbox{padding:23px 19px!important}
+ body:not(.app-active) #authView .authbox:after{left:19px;right:19px}
+}
 </style>
 
 <script>
