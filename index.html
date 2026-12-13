@@ -575,7 +575,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
 <body class="light">
 <header class="top">
  <div class="brand"><img class="logo" src="./icon.svg" alt="Poribarer aaybey logo"><span>Poribarer <span class="green">aaybey</span></span></div>
- <div style="display:flex;align-items:center;gap:8px"><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
+ <div style="display:flex;align-items:center;gap:8px"><span id="connectionStatus" class="ghost" style="font-size:11px;padding:7px 10px" aria-live="polite">অনলাইন</span><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
 </header>
 
 <main class="auth" id="authView">
@@ -686,6 +686,32 @@ main.auth{align-items:start!important;margin-top:12px!important}
 const SUPABASE_URL="https://cfwawizlncxdicjvngfw.supabase.co";
 const SUPABASE_KEY="sb_publishable_2AF1VMJg2CrpEzEVQE-S6g_ijXDho3Y";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const OFFLINE_DB_NAME="poribarer-aaybey-offline",OFFLINE_DB_VERSION=1;
+let offlineDbPromise=null;
+function openOfflineDB(){
+ if(!("indexedDB" in window))return Promise.reject(new Error("এই ব্রাউজারে IndexedDB নেই"));
+ if(!offlineDbPromise)offlineDbPromise=new Promise((resolve,reject)=>{
+  const request=indexedDB.open(OFFLINE_DB_NAME,OFFLINE_DB_VERSION);
+  request.onupgradeneeded=()=>{const database=request.result;if(!database.objectStoreNames.contains("cache"))database.createObjectStore("cache");if(!database.objectStoreNames.contains("queue"))database.createObjectStore("queue",{keyPath:"id"})};
+  request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
+ });
+ return offlineDbPromise;
+}
+async function offlineStoreGet(key){
+ try{const database=await openOfflineDB();return await new Promise((resolve,reject)=>{const request=database.transaction("cache","readonly").objectStore("cache").get(key);request.onsuccess=()=>resolve(request.result??null);request.onerror=()=>reject(request.error)})}catch(error){console.warn("Offline cache read:",error);return null}
+}
+async function offlineStoreSet(key,value){
+ try{const database=await openOfflineDB();await new Promise((resolve,reject)=>{const tx=database.transaction("cache","readwrite");tx.objectStore("cache").put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}catch(error){console.warn("Offline cache write:",error)}
+}
+function updateConnectionStatus(){
+ const el=$("connectionStatus");if(!el)return;
+ const online=navigator.onLine;el.textContent=online?"অনলাইন":"অফলাইন";el.style.borderColor=online?"var(--green)":"var(--red)";el.style.color=online?"var(--green)":"var(--red)";
+}
+window.addEventListener("online",updateConnectionStatus);window.addEventListener("offline",updateConnectionStatus);
+updateConnectionStatus();
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("Offline app shell unavailable:",error)));
+}
 let currentUser=null,currentFamily=null,currentMember=null,transactions=[],budgets=[],accounts=[],debts=[],savings=[],salaryTemplates=[],salaryEntries=[],familyMembers=[],editingTransactionId=null,mode="login";
 const $=id=>document.getElementById(id);
 function msg(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type;el.style.display="block"}
@@ -719,11 +745,17 @@ async function logout(){await db.auth.signOut();currentUser=null;currentFamily=n
 function showAuth(){$("authView").style.display="grid";$("app").style.display="none"}
 async function showApp(user){currentUser=user;$("authView").style.display="none";$("app").style.display="block";await loadFamily()}
 async function loadFamily(){ $("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");
-const {data:member,error}=await db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle();
-if(error){msg("familyMessage","পরিবারের তথ্য লোড করা যায়নি: "+error.message,"error");$("familySetup").classList.remove("hide");$("dashboardContent").classList.add("hide");return}
-if(!member){$("familySetup").classList.remove("hide");$("dashboardContent").classList.add("hide");return}
-currentMember=member;const {data:family,error:familyError}=await db.from("families").select("id,name").eq("id",member.family_id).maybeSingle();
-if(familyError||!family){msg("familyMessage","পরিবারের তথ্য পাওয়া যায়নি। "+(familyError?.message||""),"error");return}
+let memberResult=await db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle();
+let member=memberResult.data;
+if(!memberResult.error&&member){await offlineStoreSet("auth:"+currentUser.id+":member",member)}
+if(memberResult.error||!member)member=await offlineStoreGet("auth:"+currentUser.id+":member");
+if(!member){if(memberResult.error){msg("familyMessage","পরিবারের তথ্য অফলাইনে পাওয়া যায়নি। প্রথমবার লগইন ও Sync করতে ইন্টারনেট প্রয়োজন।","error")}else{$("familySetup").classList.remove("hide");$("dashboardContent").classList.add("hide")}return}
+currentMember=member;
+let familyResult=await db.from("families").select("id,name").eq("id",member.family_id).maybeSingle();
+let family=familyResult.data;
+if(!familyResult.error&&family)await offlineStoreSet("family:"+member.family_id+":info",family);
+if(familyResult.error||!family)family=await offlineStoreGet("family:"+member.family_id+":info");
+if(!family){msg("familyMessage","পরিবারের তথ্য অফলাইনে পাওয়া যায়নি। একবার অনলাইনে Sync করুন।","error");return}
 currentFamily=family;await loadData();let savedPage="overview";try{savedPage=localStorage.getItem("poribarer-last-page")||"overview"}catch(e){}const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(!allowed.includes(savedPage))savedPage="overview";if(savedPage!=="overview"){const pageButton=document.querySelector('.side button[data-page="'+savedPage+'"]');await showPage(savedPage,pageButton)}else{document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page==="overview"))}}
 async function createFamily(){const name=$("familyName").value.trim();if(!name){msg("familyMessage","পরিবারের নাম লিখুন।","error");return}
 const {data:family,error}=await db.from("families").insert({name,created_by:currentUser.id}).select("id,name").single();
@@ -739,14 +771,21 @@ function overviewRange(period){
  return {start:y+"-"+String(m+1).padStart(2,"0")+"-01",end:m===11?(y+1)+"-01-01":y+"-"+String(m+2).padStart(2,"0")+"-01",label:"এই মাস"};
 }
 async function loadData(){
+ const cacheKey="family:"+currentFamily.id+":transactions";
  const {data,error}=await db.from("transactions").select("id,type,amount,category,description,transaction_date,account_id,member_id").eq("family_id",currentFamily.id).order("transaction_date",{ascending:false});
- if(error){msg("txMessage","লেনদেন লোড হয়নি: "+error.message,"error");transactions=[]}else transactions=data||[];
+ if(error){
+  const cached=await offlineStoreGet(cacheKey);
+  if(cached){transactions=cached;console.warn("লেনদেন অফলাইন ক্যাশ থেকে দেখানো হচ্ছে।")}
+  else{msg("txMessage","লেনদেন লোড হয়নি: "+error.message,"error");transactions=[]}
+ }else{transactions=data||[];await offlineStoreSet(cacheKey,transactions)}
  await refreshModules();
- const {data:memberRows}=await db.from("family_members").select("id,member_name").eq("family_id",currentFamily.id).order("created_at");familyMembers=memberRows||[];
+ const {data:memberRows,error:memberError}=await db.from("family_members").select("id,member_name").eq("family_id",currentFamily.id).order("created_at");
+ if(!memberError){familyMembers=memberRows||[];await offlineStoreSet("family:"+currentFamily.id+":members",familyMembers)}
+ else familyMembers=(await offlineStoreGet("family:"+currentFamily.id+":members"))||[];
  const monthStart=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1));
  const {data:budgetRows,error:budgetError}=await db.from("budgets").select("*").eq("family_id",currentFamily.id).eq("month",monthStart).order("category");
- budgets=budgetRows||[];
- if(budgetError)console.warn("Budget summary unavailable:",budgetError.message);
+ if(!budgetError){budgets=budgetRows||[];await offlineStoreSet("family:"+currentFamily.id+":budgets",budgets)}
+ else budgets=(await offlineStoreGet("family:"+currentFamily.id+":budgets"))||[];
  renderOverview($("overviewPeriod")?.value||"month");
 }
 function renderOverview(period="month"){
@@ -788,14 +827,20 @@ const query=editingTransactionId?db.from("transactions").update(payload).eq("id"
 const {error}=await query;if(error){msg("txMessage","সংরক্ষণ হয়নি: "+error.message,"error");return}closeTx();editingTransactionId=null;$("txForm").reset();await loadData()});
 
 async function refreshModules(){
- const [a,d,s,st,se]=await Promise.all([
+ const tables=["accounts","debts","savings_goals","salary_templates","salary_entries"];
+ const requests=await Promise.all([
   db.from("accounts").select("*").eq("family_id",currentFamily.id).order("created_at"),
   db.from("debts").select("*").eq("family_id",currentFamily.id).order("created_at",{ascending:false}),
   db.from("savings_goals").select("*").eq("family_id",currentFamily.id).order("created_at",{ascending:false}),
   db.from("salary_templates").select("*").eq("family_id",currentFamily.id).eq("active",true),
   db.from("salary_entries").select("*").eq("family_id",currentFamily.id).order("salary_month",{ascending:false})
  ]);
- accounts=a.data||[];debts=d.data||[];savings=s.data||[];salaryTemplates=st.data||[];salaryEntries=se.data||[];
+ const targets=["accounts","debts","savings","salaryTemplates","salaryEntries"];
+ for(let i=0;i<requests.length;i++){
+  const key="family:"+currentFamily.id+":"+tables[i],result=requests[i];
+  if(!result.error){const rows=result.data||[];await offlineStoreSet(key,rows);if(targets[i]==="accounts")accounts=rows;else if(targets[i]==="debts")debts=rows;else if(targets[i]==="savings")savings=rows;else if(targets[i]==="salaryTemplates")salaryTemplates=rows;else salaryEntries=rows}
+  else{const rows=(await offlineStoreGet(key))||[];if(targets[i]==="accounts")accounts=rows;else if(targets[i]==="debts")debts=rows;else if(targets[i]==="savings")savings=rows;else if(targets[i]==="salaryTemplates")salaryTemplates=rows;else salaryEntries=rows}
+ }
 }
 function formField(label,id,type="text",placeholder=""){return '<label>'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+placeholder+'" required>'}
 function renderTransactions(){return '<h3>সব লেনদেন</h3><button class="primary" style="width:auto;margin:0 0 12px" onclick="openTx()">＋ নতুন লেনদেন</button>'+(transactions.length?transactions.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.transaction_date)+' · '+(x.type==="income"?"আয়":"ব্যয়")+'</small></span><span style="text-align:right;min-width:110px"><b class="'+(x.type==="income"?"positive":"negative")+'">'+(x.type==="income"?"+":"−")+money(x.amount)+'</b><span class="tx-actions"><button class="tx-edit" onclick="editTransaction(\''+x.id+'\')">সম্পাদনা</button><button class="tx-delete" onclick="deleteTransaction(\''+x.id+'\')">মুছুন</button></span></span></div>').join(''):'<p class="muted">এখনো কোনো লেনদেন নেই।</p>')}
