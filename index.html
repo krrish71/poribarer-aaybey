@@ -1555,6 +1555,11 @@ async function renderAppPage(page,btn,options={}){
  }
  activeAppPage=page;
  $("dashboardContent").classList.toggle("overview-active",page==="overview");
+ const pageHeader=$("appPageHeader");
+ if(pageHeader){
+  if(page==="overview"){pageHeader.innerHTML="";}
+  else{pageHeader.innerHTML='<button type="button" class="app-page-back" onclick="goBackPage()" aria-label="পূর্বের পেইজে ফিরে যান" title="পেছনে যান">‹</button><div class="app-page-title">'+esc(appPageTitles[page]||page)+'</div>';}
+ }
  const pageTitle=$("appPageTitle");if(pageTitle)pageTitle.textContent=appPageTitles[page]||page;
  const backButton=document.querySelector(".app-page-back");if(backButton){backButton.disabled=appPageHistory.length===0;backButton.setAttribute("aria-label",appPageHistory.length?"পূর্বের পেইজে ফিরে যান":"এটি প্রথম পেইজ");}
  persistCurrentPage(page);
