@@ -628,22 +628,12 @@ body.app-active #mobileMenuToggle{display:flex!important}
  body.mobile-menu-visible{overflow:hidden!important;touch-action:none}
 }
 
-/* App-style independent page header and back navigation */
-.app-page-header{display:flex;align-items:center;gap:13px;min-height:54px;margin:0 0 17px;padding:0 0 13px;border-bottom:1px solid var(--line)}
-/* Do not reserve blank space for the hidden/empty page title on Overview. */
-#appPageHeader:empty{display:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important}
-#dashboardContent.overview-active #appPageHeader{display:none!important;min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important}
-@media(max-width:760px){#app .content{padding-top:0!important}}
-.app-page-back{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font-size:34px;font-weight:400;line-height:1;cursor:pointer;transition:background .18s ease,transform .18s ease}
-.app-page-back:active{transform:scale(.94);background:color-mix(in srgb,var(--green) 12%,var(--panel))}
+/* Compact standalone back arrow, outside all content cards */
+#pageBackControl{align-items:center;justify-content:flex-start;min-height:0;margin:0 0 9px;padding:0;background:transparent;border:0;box-shadow:none}
+.app-page-back{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);font-size:25px;font-weight:500;line-height:1;cursor:pointer;box-shadow:none}
+.app-page-back:active{transform:scale(.92);background:color-mix(in srgb,var(--green) 12%,transparent)}
 .app-page-back:disabled{opacity:.42;cursor:default}
-.app-page-title{min-width:0;color:var(--text);font-size:19px;font-weight:800;letter-spacing:-.25px}
-@media(max-width:760px){
- .app-page-header{min-height:51px;gap:11px;margin:0 0 14px;padding:0 0 11px}
- .app-page-back{flex-basis:42px;width:42px;height:42px;border-radius:14px;font-size:34px}
- .app-page-title{font-size:18px}
- #dashboardContent{min-width:0}
-}
+@media(max-width:760px){#pageBackControl{margin:0 0 7px}.app-page-back{flex-basis:28px;width:28px;height:28px;font-size:23px}}
 
 
 
@@ -962,8 +952,7 @@ body:not(.app-active) #authView .login-brand-lockup small{
     <div id="familyMessage" class="message"></div>
    </div>
    <div id="dashboardContent">
-    <div class="app-page-header" id="appPageHeader">
-    </div>
+    <div id="pageBackControl" style="display:none"></div>
     <div class="dashboard-motto" lang="bn" aria-label="আয় করছেন যিনি, হিসাব রাখুন তিনিই"><span>“আয় করছেন যিনি, হিসাব রাখুন তিনিই”</span></div>
     
     <div id="overviewContent" class="modern-overview">
@@ -1484,10 +1473,7 @@ async function restoreBackup(input){
  }catch(err){alert("রিস্টোর করা যায়নি: "+(err.message||String(err)))}finally{input.value=""}
 }
 function pageShell(title,body){
- const pageName=title||appPageTitles[activeAppPage]||activeAppPage;
- const canGoBack=appPageHistory.length>0;
- $("pageExtra").innerHTML='<div class="app-page-header" style="display:flex!important;visibility:visible!important;align-items:center!important;gap:12px!important;margin:0 0 16px!important;padding:0 0 12px!important;border-bottom:1px solid var(--line)!important"><button type="button" class="app-page-back" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important" onclick="goBackPage()" aria-label="পূর্বের পেইজে ফিরে যান" title="পেছনে যান">‹</button><div class="app-page-title">'+esc(pageName)+'</div></div>'+body;
- const back=$("pageExtra").querySelector(".app-page-back");if(back){back.disabled=!canGoBack;}
+ $("pageExtra").innerHTML=body;
 }
 function renderSettingsPage(){
  const cards=[["dark","Midnight","গাঢ় নীল","#0b1220","#35d39a"],["light","Light","পরিষ্কার ও উজ্জ্বল","#f3f6fb","#079b6b"],["ocean","Ocean","সমুদ্রের নীল","#071a2b","#43d9c1"],["forest","Forest","প্রাকৃতিক সবুজ","#101d18","#8bd66b"],["sunset","Sunset","উষ্ণ বেগুনি-কমলা","#241727","#ffb36b"],["rose","Rose","সফট রোজ","#251923","#ff9fc5"]];
@@ -1560,13 +1546,14 @@ async function renderAppPage(page,btn,options={}){
  }
  activeAppPage=page;
  $("dashboardContent").classList.toggle("overview-active",page==="overview");
- const pageHeader=$("appPageHeader");
- if(pageHeader){
-  if(page==="overview"){pageHeader.innerHTML="";}
-  else{pageHeader.innerHTML='<button type="button" class="app-page-back" onclick="goBackPage()" aria-label="পূর্বের পেইজে ফিরে যান" title="পেছনে যান">‹</button><div class="app-page-title">'+esc(appPageTitles[page]||page)+'</div>';}
+ const backControl=$("pageBackControl");
+ if(backControl){
+  backControl.innerHTML=page==="overview"?"":'<button type="button" class="app-page-back" onclick="goBackPage()" aria-label="পূর্বের পেইজে ফিরে যান" title="পেছনে যান">‹</button>';
+  backControl.style.display=page==="overview"?"none":"flex";
+  const backButton=backControl.querySelector(".app-page-back");
+  if(backButton){backButton.disabled=appPageHistory.length===0;backButton.setAttribute("aria-label",appPageHistory.length?"পূর্বের পেইজে ফিরে যান":"এটি প্রথম পেইজ");}
  }
  const pageTitle=$("appPageTitle");if(pageTitle)pageTitle.textContent=appPageTitles[page]||page;
- const backButton=document.querySelector(".app-page-back");if(backButton){backButton.disabled=appPageHistory.length===0;backButton.setAttribute("aria-label",appPageHistory.length?"পূর্বের পেইজে ফিরে যান":"এটি প্রথম পেইজ");}
  persistCurrentPage(page);
  if(window.matchMedia("(max-width:760px)").matches||document.documentElement.classList.contains("mobile-device"))closeMobileMenu();
  document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.remove("active"));
