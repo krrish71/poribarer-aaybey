@@ -1273,7 +1273,7 @@ async function loadData(){
   familyMembers=(await offlineStoreGet("family:"+currentFamily.id+":members"))||[];
   const monthStart=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1));
   budgets=(await offlineStoreGet("family:"+currentFamily.id+":budgets"))||[];
-  renderOverview($("overviewPeriod")?.value||"month");
+  renderOverview(currentOverviewPeriod());
   return;
  }
  const {data,error}=await db.from("transactions").select("id,type,amount,category,description,transaction_date,account_id,member_id").eq("family_id",currentFamily.id).order("transaction_date",{ascending:false});
@@ -1292,27 +1292,22 @@ async function loadData(){
  else budgets=(await offlineStoreGet("family:"+currentFamily.id+":budgets"))||[];
  renderOverview($("overviewPeriod")?.value||"month");
 }
+function currentOverviewPeriod(){
+ return String(new Date().getMonth()+1).padStart(2,"0");
+}
 function changeOverviewPeriod(period){
  if(!currentFamily)return;
- try{localStorage.setItem("poribarer-aaybey:overview-period:"+currentFamily.id,period)}catch(e){}
- renderOverview(period);
+ renderOverview(period||currentOverviewPeriod());
 }
 function renderOverview(period){
  if(!currentFamily)return;
  const selector=$("overviewPeriod");
- /* First visit defaults to the current month. A month explicitly selected by
-    the user is saved per family and restored after reload. */
- if(selector&&selector.dataset.defaultMonthApplied!=="1"){
-  let savedPeriod=null;
-  try{savedPeriod=localStorage.getItem("poribarer-aaybey:overview-period:"+currentFamily.id)}catch(e){}
-  period=savedPeriod||String(new Date().getMonth()+1).padStart(2,"0");
+ period=period||currentOverviewPeriod();
+ if(selector){
   selector.value=period;
   selector.dataset.defaultMonthApplied="1";
   selector.style.visibility="visible";
- }else if(!period){
-  period=String(new Date().getMonth()+1).padStart(2,"0");
-  if(selector)selector.value=period;
- }else if(selector)selector.value=period;
+ }
  const range=overviewRange(period),inRange=transactions.filter(x=>x.transaction_date&&(!range.start||x.transaction_date>=range.start)&&(!range.end||x.transaction_date<range.end));
  const incomeRows=inRange.filter(x=>x.type==="income"),expenseRows=inRange.filter(x=>x.type==="expense");
  const income=incomeRows.reduce((sum,x)=>sum+Number(x.amount||0),0),expense=expenseRows.reduce((sum,x)=>sum+Number(x.amount||0),0),net=income-expense;
@@ -1508,7 +1503,11 @@ async function renderAppPage(page,btn,options={}){
  document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.remove("active"));
  const activeButton=btn||document.querySelector('.side button[data-page="'+page+'"]');if(activeButton)activeButton.classList.add("active");
  $("overviewContent").style.display=page==="overview"?"":"none";$("pageExtra").style.display=page==="overview"?"none":"block";
- if(page==="overview"){await loadData();return}
+ if(page==="overview"){
+  const periodSelector=$("overviewPeriod");
+  if(periodSelector){periodSelector.value=currentOverviewPeriod();periodSelector.style.visibility="visible"}
+  await loadData();return
+ }
  if(page==="transactions"){pageShell("লেনদেন",renderTransactions());return}
  await refreshModules();
  if(page==="budgets"){
