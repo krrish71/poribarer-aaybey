@@ -1,0 +1,17 @@
+{
+  "name": "Poribarer aaybey",
+  "short_name": "aaybey",
+  "description": "Smart Family Finance",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071b4b",
+  "theme_color": "#071b4b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
