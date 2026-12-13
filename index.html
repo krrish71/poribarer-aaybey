@@ -574,6 +574,23 @@ main.auth{align-items:start!important;margin-top:12px!important}
 #onlineToast{position:fixed;z-index:9999;top:12px;left:50%;transform:translate(-50%,-18px);padding:11px 18px;border-radius:12px;background:#159b68;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 26px #0003;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s;pointer-events:none;white-space:nowrap}
 #onlineToast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 </style>
+<script>
+(function(){
+ const mobileBrowser=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"");
+ if(!mobileBrowser)return;
+ document.documentElement.classList.add("mobile-device");
+ for(const sheet of Array.from(document.styleSheets)){
+  let rules;
+  try{rules=sheet.cssRules}catch(e){continue}
+  for(const rule of Array.from(rules||[])){
+   if(rule.type!==CSSRule.MEDIA_RULE)continue;
+   const media=rule.conditionText||rule.media.mediaText||"";
+   if(/max-width\s*:\s*760px/i.test(media))rule.media.mediaText="all";
+   else if(/min-width\s*:\s*761px/i.test(media))rule.media.mediaText="not all";
+  }
+ }
+})();
+</script>
 </head>
 <body class="light">
 <div id="onlineToast" role="status" aria-live="polite">✓ ইন্টারনেট সংযোগ ফিরে এসেছে</div>
@@ -997,7 +1014,7 @@ document.addEventListener("keydown",function(event){
 async function showPage(page,btn){
  const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(allowed.includes(page)){try{localStorage.setItem("poribarer-last-page",page)}catch(e){}}
  const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
- if(nav&&toggle&&window.matchMedia("(max-width:760px)").matches){
+ if(nav&&toggle&&(window.matchMedia("(max-width:760px)").matches||document.documentElement.classList.contains("mobile-device"))){
   nav.classList.remove("mobile-menu-open");toggle.setAttribute("aria-expanded","false");
 
  }
