@@ -797,14 +797,14 @@ function translateText(root=document.body){
  const entries=Object.entries(map).sort((a,b)=>b[0].length-a[0].length);
  const replaceText=value=>{let result=value;for(const [from,to] of entries){if(result.includes(from))result=result.split(from).join(to)}return result};
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
- while(node=walker.nextNode())node.nodeValue=replaceText(node.nodeValue);
+ while(node=walker.nextNode()){const translated=replaceText(node.nodeValue);if(translated!==node.nodeValue)node.nodeValue=translated;}
  root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(el=>{
   for(const attr of ["placeholder","title","aria-label"]){const value=el.getAttribute(attr);if(value)el.setAttribute(attr,replaceText(value))}
  });
 }
 
 function toggleLang(){currentLang=currentLang==="bn"?"en":"bn";try{localStorage.setItem("poribarer-lang",currentLang)}catch(e){}document.documentElement.lang=currentLang;$("langBtn").textContent=currentLang==="bn"?"বাংলা / EN":"EN / বাংলা";translateText();}
-const languageObserver=new MutationObserver(records=>{if(currentLang!=="en")return;for(const record of records){if(record.type==="childList")record.addedNodes.forEach(n=>{if(n.nodeType===1)translateText(n);else if(n.nodeType===3){const reverse=Object.fromEntries(Object.entries(translations).map(([bn,en])=>[bn,en]));let value=n.nodeValue;for(const [bn,en] of Object.entries(translations).sort((a,b)=>b[0].length-a[0].length))value=value.split(bn).join(en);n.nodeValue=value}});else if(record.type==="characterData"){let value=record.target.nodeValue;for(const [bn,en] of Object.entries(translations).sort((a,b)=>b[0].length-a[0].length))value=value.split(bn).join(en);record.target.nodeValue=value}}});
+const languageObserver=new MutationObserver(records=>{if(currentLang!=="en")return;for(const record of records){if(record.type==="childList"){record.addedNodes.forEach(n=>{if(n.nodeType===1)translateText(n);else if(n.nodeType===3){const translated=Object.entries(translations).sort((a,b)=>b[0].length-a[0].length).reduce((value,[bn,en])=>value.split(bn).join(en),n.nodeValue);if(translated!==n.nodeValue)n.nodeValue=translated;}});}else if(record.type==="characterData"){const translated=Object.entries(translations).sort((a,b)=>b[0].length-a[0].length).reduce((value,[bn,en])=>value.split(bn).join(en),record.target.nodeValue);if(translated!==record.target.nodeValue)record.target.nodeValue=translated;}}});
 languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true});if(currentLang==="en"){document.documentElement.lang="en";$("langBtn").textContent="EN / বাংলা";translateText();}
 function showLoginForm(){$("email").focus()}
 function backToAuthChoice(){mode="login";clearMsg("authMessage")}
