@@ -253,7 +253,7 @@ input,select{text-align:left}
 @media(max-width:760px){.login-highlights{margin-top:18px;gap:8px}.highlight-card{padding:11px 12px}.highlight-icon{width:38px;height:38px;flex-basis:38px}}
 
 
-/* Simple icon-first family finance dashboard */
+/* Simple icon-first  dashboard */
 .dashboard-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 1px 10px;font-weight:800;font-size:15px;color:var(--text)}
 .dashboard-section-title small{font-size:11px;font-weight:500;color:var(--muted)}
 #dashboardContent>.heading{padding:5px 2px 10px}
@@ -688,7 +688,7 @@ body:not(.app-active) #authView #authMessage{color:#34465d!important}
  body:not(.app-active) #authView .authbox:after{left:20px;right:20px}
 }
 
-/* Center the family finance brand above the login form */
+/* Center the  brand above the login form */
 body:not(.app-active) .login-brand-lockup{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;margin:0 auto 20px}
 body:not(.app-active) .login-brand-logo{display:block;width:112px;height:112px;object-fit:contain}
 body:not(.app-active) .login-brand-lockup strong{font-size:20px;font-weight:850;color:var(--text);line-height:1.4}
@@ -953,11 +953,9 @@ body:not(.app-active) #authView .login-brand-lockup small{
    </div>
    <div id="dashboardContent">
     <div id="pageBackControl" style="display:none"></div>
-    <div class="dashboard-motto" lang="bn" aria-label="আয় করছেন যিনি, হিসাব রাখুন তিনিই"><span>“আয় করছেন যিনি, হিসাব রাখুন তিনিই”</span></div>
-    
-    <div id="overviewContent" class="modern-overview">
+<div id="overviewContent" class="modern-overview">
      <div class="overview-topline">
-      <div class="overview-heading-copy"><span class="overview-eyebrow">FAMILY FINANCE</span><h2 id="overviewSummaryTitle">ডিসেম্বর</h2><p>আপনার পরিবারের আয়-ব্যয়ের চিত্র এক নজরে</p></div>
+      <div class="overview-heading-copy"><span class="overview-eyebrow"></span><h2 id="overviewSummaryTitle">ডিসেম্বর</h2><p>আপনার পরিবারের আয়-ব্যয়ের চিত্র এক নজরে</p></div>
       <label class="overview-period-control"><span>সময়কাল</span><select id="overviewPeriod" aria-label="সময়কাল" onchange="changeOverviewPeriod(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></label>
      <script>(function(){const month=new Date().getMonth(),period=document.getElementById("overviewPeriod"),title=document.getElementById("overviewSummaryTitle"),names=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];if(period)period.value=String(month+1).padStart(2,"0");if(title)title.textContent=names[month]})();</script>
      </div>
@@ -1090,15 +1088,15 @@ Object.assign(translations,{
 });
 
 Object.assign(translations,{
- "পরিবারের অর্থব্যবস্থা,":"Family finances,",
- "পরিবারের অর্থব্যবস্থা, এবার আরও স্মার্ট।":"Family finances, made smarter.",
+ "পরিবারের অর্থব্যবস্থা,":"s,",
+ "পরিবারের অর্থব্যবস্থা, এবার আরও স্মার্ট।":"s, made smarter.",
  "আয়-ব্যয়ের পরিষ্কার হিসাব":"Clear income and expense tracking",
  "প্রতিদিনের লেনদেন রাখুন এক জায়গায়":"Keep your daily transactions in one place",
  "পরিবারের সঙ্গে এক অ্যাকাউন্ট":"One account for the whole family",
  "একই তথ্য একাধিক ডিভাইসে ব্যবহার করুন":"Access the same information across multiple devices",
  "সহজ পরিকল্পনা":"Simple financial planning",
  "মাসের হিসাব দেখুন, খরচ বুঝে সিদ্ধান্ত নিন":"Review your monthly finances and make informed spending decisions",
- "Familyের অর্থব্যবস্থা, এবার আরও স্মার্ট।":"Family finances, made smarter.",
+ "Familyের অর্থব্যবস্থা, এবার আরও স্মার্ট।":"s, made smarter.",
  "Income-Expenseের পরিষ্কার হিসাব":"Clear income and expense tracking",
  "Familyের সঙ্গে এক Account":"One account for the whole family",
  "Monthের হিসাব দেখুন, খরচ বুঝে সিদ্ধান্ত নিন":"Review your monthly finances and make informed spending decisions"
@@ -1108,7 +1106,7 @@ Object.assign(translations,{
 
 Object.assign(translations,{
  "এবার আরও স্মার্ট।":"made smarter.",
- "পরিবারের অর্থব্যবস্থা, ":"Family finances, ",
+ "পরিবারের অর্থব্যবস্থা, ":"s, ",
  "ওভারভিউ":"Overview",
  "নতুন লেনদেন":"New transaction",
  "আয় / ব্যয় যোগ করুন":"Add income / expense",
