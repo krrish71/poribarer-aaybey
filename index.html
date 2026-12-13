@@ -910,7 +910,7 @@ body:has(#appLoadingOverlay.is-visible){overflow:hidden!important;overscroll-beh
     <div id="overviewContent" class="modern-overview">
      <div class="overview-topline">
       <div class="overview-heading-copy"><span class="overview-eyebrow">FAMILY FINANCE</span><h2 id="overviewSummaryTitle">এই মাসের সারাংশ</h2><p>আপনার পরিবারের আয়-ব্যয়ের চিত্র এক নজরে</p></div>
-      <label class="overview-period-control"><span>সময়কাল</span><select id="overviewPeriod" aria-label="সময়কাল" onchange="renderOverview(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></label>
+      <label class="overview-period-control"><span>সময়কাল</span><select id="overviewPeriod" aria-label="সময়কাল" onchange="changeOverviewPeriod(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></label>
      </div>
      <div class="overview-summary-layout">
       <div class="overview-balance-card">
@@ -1291,13 +1291,20 @@ async function loadData(){
  else budgets=(await offlineStoreGet("family:"+currentFamily.id+":budgets"))||[];
  renderOverview($("overviewPeriod")?.value||"month");
 }
+function changeOverviewPeriod(period){
+ if(!currentFamily)return;
+ try{localStorage.setItem("poribarer-aaybey:overview-period:"+currentFamily.id,period)}catch(e){}
+ renderOverview(period);
+}
 function renderOverview(period){
  if(!currentFamily)return;
  const selector=$("overviewPeriod");
- /* On first render, override the select's first-option default with the current month.
-    Later user selections are preserved. */
+ /* First visit defaults to the current month. A month explicitly selected by
+    the user is saved per family and restored after reload. */
  if(selector&&selector.dataset.defaultMonthApplied!=="1"){
-  period=String(new Date().getMonth()+1).padStart(2,"0");
+  let savedPeriod=null;
+  try{savedPeriod=localStorage.getItem("poribarer-aaybey:overview-period:"+currentFamily.id)}catch(e){}
+  period=savedPeriod||String(new Date().getMonth()+1).padStart(2,"0");
   selector.value=period;
   selector.dataset.defaultMonthApplied="1";
  }else if(!period){
