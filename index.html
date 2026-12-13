@@ -577,6 +577,9 @@ main.auth{align-items:start!important;margin-top:12px!important}
 
 .header-brand{display:flex;align-items:baseline;gap:5px;font-size:18px;font-weight:850;letter-spacing:-.65px;color:var(--text);white-space:nowrap;line-height:1.1}
 .header-brand-accent{color:var(--green);font-weight:900;letter-spacing:-.75px}
+/* Show the brand logo only on the login screen, not in the dashboard. */
+.login-header-logo{width:34px;height:34px;object-fit:contain;display:block;flex:0 0 34px;margin-right:3px}
+body.app-active .login-header-logo{display:none!important}
 @media(max-width:380px){.header-brand{font-size:16px;gap:4px}}
 /* The hamburger menu belongs to the signed-in dashboard, never the login panel. */
 body:not(.app-active) #mobileMenuToggle{display:none!important}
@@ -673,7 +676,7 @@ body.app-active #mobileMenuToggle{display:flex!important}
 <div id="onlineToast" role="status" aria-live="polite">✓ ইন্টারনেট সংযোগ ফিরে এসেছে</div>
 <header class="top">
  <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNavigation" onclick="toggleMobileMenu()"><span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
- <div class="header-brand"><span>Poribarer</span><span class="header-brand-accent">aaybey</span></div>
+ <div class="header-brand"><img class="login-header-logo" src="./icon.svg" alt="Poribarer aaybey logo"><span>Poribarer</span><span class="header-brand-accent">aaybey</span></div>
  <div style="display:flex;align-items:center;gap:8px;margin-left:auto"><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
 </header>
 
