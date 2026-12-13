@@ -853,6 +853,18 @@ body:not(.app-active) #authView .login-brand-lockup small{
  body:not(.app-active) #authView .login-brand-lockup small{font-size:13px;padding:8px 11px}
 }
 
+
+/* Login brand: remove the pill/card backgrounds */
+body:not(.app-active) #authView .login-brand-lockup strong{
+ display:block!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;text-shadow:none!important;
+ color:var(--green)!important;
+}
+body:not(.app-active) #authView .login-brand-lockup small{
+ display:block!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;color:var(--text)!important;
+ font-weight:500!important;
+}
 </style>
 
 <script>
