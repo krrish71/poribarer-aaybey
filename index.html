@@ -978,8 +978,22 @@ function toggleMobileMenu(){
  if(!nav||!toggle)return;
  const open=nav.classList.toggle("mobile-menu-open");
  toggle.setAttribute("aria-expanded",String(open));
-
 }
+function closeMobileMenu(){
+ const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
+ if(!nav||!toggle)return;
+ nav.classList.remove("mobile-menu-open");
+ toggle.setAttribute("aria-expanded","false");
+}
+document.addEventListener("click",function(event){
+ const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
+ if(!nav||!toggle||!nav.classList.contains("mobile-menu-open"))return;
+ if(nav.contains(event.target)||toggle.contains(event.target))return;
+ closeMobileMenu();
+});
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape")closeMobileMenu();
+});
 async function showPage(page,btn){
  const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(allowed.includes(page)){try{localStorage.setItem("poribarer-last-page",page)}catch(e){}}
  const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
