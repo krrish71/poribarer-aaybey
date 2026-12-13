@@ -624,6 +624,20 @@ body.app-active #mobileMenuToggle{display:flex!important}
  #mainNavigation.side button:active{background:color-mix(in srgb,var(--green) 17%,var(--panel))!important}
  body.mobile-menu-visible{overflow:hidden!important;touch-action:none}
 }
+
+/* App-style independent page header and back navigation */
+.app-page-header{display:flex;align-items:center;gap:13px;min-height:54px;margin:0 0 17px;padding:0 0 13px;border-bottom:1px solid var(--line)}
+.app-page-back{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font-size:34px;font-weight:400;line-height:1;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.app-page-back:active{transform:scale(.94);background:color-mix(in srgb,var(--green) 12%,var(--panel))}
+.app-page-back:disabled{opacity:.42;cursor:default}
+.app-page-title{min-width:0;color:var(--text);font-size:19px;font-weight:800;letter-spacing:-.25px}
+@media(max-width:760px){
+ .app-page-header{min-height:51px;gap:11px;margin:0 0 14px;padding:0 0 11px}
+ .app-page-back{flex-basis:42px;width:42px;height:42px;border-radius:14px;font-size:34px}
+ .app-page-title{font-size:18px}
+ #dashboardContent{min-width:0}
+}
+
 </style>
 
 <script>
@@ -721,6 +735,10 @@ body.app-active #mobileMenuToggle{display:flex!important}
     <div id="familyMessage" class="message"></div>
    </div>
    <div id="dashboardContent">
+    <div class="app-page-header" id="appPageHeader">
+     <button type="button" class="app-page-back" onclick="goBackPage()" aria-label="পূর্বের পেইজে ফিরে যান">‹</button>
+     <div class="app-page-title" id="appPageTitle">Overview</div>
+    </div>
     
     <div id="overviewContent" class="modern-overview">
      <div class="overview-topline">
@@ -1220,10 +1238,25 @@ document.addEventListener("keydown",function(event){
  if(event.key==="Escape")closeMobileMenu();
 });
 function persistCurrentPage(page){const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(!allowed.includes(page))return;try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page);localStorage.setItem("poribarer-last-page",page);sessionStorage.setItem("poribarer-last-page",page);history.replaceState(null,"",location.pathname+location.search+(page==="overview"?"":"#"+page))}catch(e){try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page)}catch(ignore){}}}
-async function showPage(page,btn){
- const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(allowed.includes(page))persistCurrentPage(page);
+let activeAppPage="overview";
+const appPageHistory=[];
+const appPageTitles={overview:"Overview",transactions:"লেনদেন",budgets:"বাজেট",accounts:"অ্যাকাউন্ট",debts:"ধার-দেনা",savings:"সঞ্চয়",salary:"বেতন",reports:"রিপোর্ট",family:"পরিবার",settings:"সেটিংস"};
+function goBackPage(){
+ if(!appPageHistory.length)return;
+ const previous=appPageHistory.pop();
+ showPage(previous,null,{skipHistory:true});
+}
+async function showPage(page,btn,options={}){
+ const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];
+ if(!allowed.includes(page))return;
+ if(!options.skipHistory&&page!==activeAppPage)appPageHistory.push(activeAppPage);
+ activeAppPage=page;
+ const pageTitle=$("appPageTitle");if(pageTitle)pageTitle.textContent=appPageTitles[page]||page;
+ const backButton=document.querySelector(".app-page-back");if(backButton){backButton.disabled=appPageHistory.length===0;backButton.setAttribute("aria-label",appPageHistory.length?"পূর্বের পেইজে ফিরে যান":"এটি প্রথম পেইজ");}
+ persistCurrentPage(page);
  if(window.matchMedia("(max-width:760px)").matches||document.documentElement.classList.contains("mobile-device"))closeMobileMenu();
- document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");
+ document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.remove("active"));
+ const activeButton=btn||document.querySelector('.side button[data-page="'+page+'"]');if(activeButton)activeButton.classList.add("active");
  $("overviewContent").style.display=page==="overview"?"":"none";$("pageExtra").style.display=page==="overview"?"none":"block";
  if(page==="overview"){await loadData();return}
  if(page==="transactions"){pageShell("লেনদেন",renderTransactions());return}
