@@ -737,7 +737,7 @@ async function syncPendingWrites(){
  try{
   const pending=(await getPendingWrites()).sort((a,b)=>a.created_at.localeCompare(b.created_at));
   for(const item of pending){if(!navigator.onLine)break;let query=db.from(item.table);
-   if(item.operation==="insert")query=query.insert(item.payload);
+   if(item.operation==="insert")query=query.upsert(item.payload,{onConflict:"id"});
    else if(item.operation==="update"){query=query.update(item.payload);for(const f of item.filters||[])query=query.eq(f.column,f.value)}
    else if(item.operation==="delete"){query=query.delete();for(const f of item.filters||[])query=query.eq(f.column,f.value)}
    else continue;
