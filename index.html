@@ -786,6 +786,17 @@ body:has(#appLoadingOverlay.is-visible){overflow:hidden!important;overscroll-beh
 @keyframes appLoadingProgress{0%{transform:translateX(-120%)}100%{transform:translateX(300%)}}
 @media(prefers-reduced-motion:reduce){.app-loading-mark:before,.app-loading-track i{animation:none}}
 
+
+
+/* Remove the vertical auto-centering gap beneath the app header. */
+@media(max-width:760px){
+ #app .layout{align-items:start!important;min-height:calc(100vh - 60px)!important;}
+ #app .content{align-self:start!important;margin:0 auto!important;padding:0 13px 18px!important;}
+ #dashboardContent{margin-top:0!important;padding-top:0!important;}
+ #dashboardContent>.app-page-header{margin-top:0!important;}
+ #dashboardContent.overview-active #overviewContent{margin-top:0!important;padding-top:0!important;}
+ #dashboardContent.overview-active .overview-topline{margin-top:0!important;padding-top:0!important;}
+}
 </style>
 
 <script>
