@@ -769,18 +769,18 @@ body:not(.app-active) #authView .authbox{
 }
 
 
-/* Stable branded loading screen: lock the page while loading and keep the logo still */
+/* Initial and in-app loading: fixed stable stage, small stationary logo, rotating outer ring */
 html:has(#appLoadingOverlay.is-visible),
-body:has(#appLoadingOverlay.is-visible){overflow:hidden!important;overscroll-behavior:none!important}
-#appLoadingOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#appLoadingOverlay.is-visible{display:flex}
-.app-loading-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;width:100%;min-height:100%;padding:20px;border:0;background:transparent;box-shadow:none}
-.app-loading-mark{position:relative;width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center}
-.app-loading-mark:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 12%,var(--green) 38%,var(--blue) 72%,transparent 96%);animation:appLoadingSpin .9s linear infinite}
-.app-loading-mark:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--bg)}
-.app-loading-mark img{position:relative;z-index:1;width:29px;height:29px;object-fit:contain;border-radius:7px;animation:none;transform:none}
-.app-loading-label{font-size:12px;font-weight:700;letter-spacing:.45px;color:var(--text)}
-.app-loading-track{width:92px;height:3px;border-radius:9px;overflow:hidden;background:var(--line)}
+body:has(#appLoadingOverlay.is-visible){overflow:hidden!important;overscroll-behavior:none!important;position:relative}
+#appLoadingOverlay{position:fixed;inset:0;width:100%;height:100vh;height:100svh;z-index:99999;display:none;overflow:hidden;touch-action:none;isolation:isolate;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#appLoadingOverlay.is-visible{display:block}
+.app-loading-content{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:max-content;min-height:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;box-sizing:border-box}
+.app-loading-mark{position:relative;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center}
+.app-loading-mark:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 12%,var(--green) 38%,var(--blue) 72%,transparent 96%);animation:appLoadingSpin 1s linear infinite}
+.app-loading-mark:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg)}
+.app-loading-mark img{position:relative;z-index:1;width:22px;height:22px;object-fit:contain;border-radius:5px;animation:none;transform:none}
+.app-loading-label{font-size:11px;font-weight:700;letter-spacing:.35px;color:var(--text)}
+.app-loading-track{width:76px;height:2px;border-radius:9px;overflow:hidden;background:var(--line)}
 .app-loading-track i{display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--green),var(--blue));animation:appLoadingProgress 1.25s ease-in-out infinite}
 @keyframes appLoadingSpin{to{transform:rotate(360deg)}}
 @keyframes appLoadingProgress{0%{transform:translateX(-120%)}100%{transform:translateX(300%)}}
