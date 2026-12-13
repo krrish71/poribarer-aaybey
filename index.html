@@ -816,6 +816,19 @@ function overviewRange(period){
 }
 async function loadData(){
  const cacheKey="family:"+currentFamily.id+":transactions";
+ if(!navigator.onLine){
+  transactions=(await offlineStoreGet(cacheKey))||[];
+  accounts=(await offlineStoreGet("family:"+currentFamily.id+":accounts"))||[];
+  debts=(await offlineStoreGet("family:"+currentFamily.id+":debts"))||[];
+  savings=(await offlineStoreGet("family:"+currentFamily.id+":savings"))||[];
+  salaryTemplates=(await offlineStoreGet("family:"+currentFamily.id+":salaryTemplates"))||[];
+  salaryEntries=(await offlineStoreGet("family:"+currentFamily.id+":salaryEntries"))||[];
+  familyMembers=(await offlineStoreGet("family:"+currentFamily.id+":members"))||[];
+  const monthStart=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1));
+  budgets=(await offlineStoreGet("family:"+currentFamily.id+":budgets"))||[];
+  renderOverview($("overviewPeriod")?.value||"month");
+  return;
+ }
  const {data,error}=await db.from("transactions").select("id,type,amount,category,description,transaction_date,account_id,member_id").eq("family_id",currentFamily.id).order("transaction_date",{ascending:false});
  if(error){
   const cached=await offlineStoreGet(cacheKey);
@@ -870,6 +883,14 @@ $("txForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentFa
 let result;if(editingTransactionId)result=await writeData("transactions","update",payload,[{column:"id",value:editingTransactionId},{column:"family_id",value:currentFamily.id}]);else{payload.id=makeLocalId();result=await writeData("transactions","insert",payload)}if(result.error){msg("txMessage","সংরক্ষণ হয়নি: "+result.error.message,"error");return}if(result.queued)msg("txMessage","অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।","ok");closeTx();editingTransactionId=null;$("txForm").reset();await loadData()});
 
 async function refreshModules(){
+ if(!navigator.onLine){
+  accounts=(await offlineStoreGet("family:"+currentFamily.id+":accounts"))||[];
+  debts=(await offlineStoreGet("family:"+currentFamily.id+":debts"))||[];
+  savings=(await offlineStoreGet("family:"+currentFamily.id+":savings"))||[];
+  salaryTemplates=(await offlineStoreGet("family:"+currentFamily.id+":salaryTemplates"))||[];
+  salaryEntries=(await offlineStoreGet("family:"+currentFamily.id+":salaryEntries"))||[];
+  return;
+ }
  const tables=["accounts","debts","savings_goals","salary_templates","salary_entries"];
  const requests=await Promise.all([
   db.from("accounts").select("*").eq("family_id",currentFamily.id).order("created_at"),
