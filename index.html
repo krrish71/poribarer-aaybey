@@ -871,7 +871,7 @@ body:not(.app-active) #authView .login-brand-lockup small{
  background:transparent!important;box-shadow:none!important;color:var(--text)!important;
  font-weight:500!important;
 }
-</style>
+\n\n/* Decorative Bengali motto below the dashboard header */\n.dashboard-motto{display:flex;justify-content:center;align-items:center;text-align:center;margin:2px 0 13px;padding:0 8px;color:var(--green);}\n.dashboard-motto span{display:inline-block;font-family:"Noto Serif Bengali","Noto Serif",serif;font-size:clamp(15px,3.5vw,19px);font-weight:700;font-style:italic;letter-spacing:.1px;line-height:1.7;text-shadow:0 2px 12px color-mix(in srgb,var(--green) 20%,transparent);transform:rotate(-1deg);}\n@media(max-width:380px){.dashboard-motto{margin:0 0 10px}.dashboard-motto span{font-size:14px;}}\n</style>
 
 <script>
 (function(){
@@ -964,6 +964,7 @@ body:not(.app-active) #authView .login-brand-lockup small{
    <div id="dashboardContent">
     <div class="app-page-header" id="appPageHeader">
     </div>
+    <div class="dashboard-motto" lang="bn" aria-label="আয় করছেন যিনি, হিসাব রাখুন তিনিই"><span>“আয় করছেন যিনি, হিসাব রাখুন তিনিই”</span></div>
     
     <div id="overviewContent" class="modern-overview">
      <div class="overview-topline">
