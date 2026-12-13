@@ -575,6 +575,8 @@ main.auth{align-items:start!important;margin-top:12px!important}
 #onlineToast{position:fixed;z-index:9999;top:12px;left:50%;transform:translate(-50%,-18px);padding:11px 18px;border-radius:12px;background:#159b68;color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 26px #0003;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s;pointer-events:none;white-space:nowrap}
 #onlineToast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
+.header-brand{font-size:17px;font-weight:800;letter-spacing:-.25px;color:var(--text);white-space:nowrap;line-height:1.2}
+@media(max-width:380px){.header-brand{font-size:15px}}
 </style>
 
 <script>
@@ -603,6 +605,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
 <div id="onlineToast" role="status" aria-live="polite">✓ ইন্টারনেট সংযোগ ফিরে এসেছে</div>
 <header class="top">
  <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mainNavigation" onclick="toggleMobileMenu()"><span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
+ <div class="header-brand">Poribarer aaybey</div>
  <div style="display:flex;align-items:center;gap:8px;margin-left:auto"><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
 </header>
 
