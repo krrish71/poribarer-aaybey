@@ -721,6 +721,19 @@ body:not(.app-active) #authView .authbox .google{
 }
 body:not(.app-active) #authView .authbox .google:hover{border-color:#35d39a;background:linear-gradient(110deg,color-mix(in srgb,#35d39a 23%,var(--panel)),color-mix(in srgb,#8af0c5 19%,var(--panel)))}
 
+
+/* Login screen: remove the outer card frame; keep the form controls intact */
+body:not(.app-active) #authView .authbox{
+ padding:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ overflow:visible!important;
+}
+body:not(.app-active) #authView .authbox:before,
+body:not(.app-active) #authView .authbox:after{display:none!important;content:none!important}
+
 </style>
 
 <script>
