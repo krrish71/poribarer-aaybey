@@ -703,6 +703,24 @@ body:not(.app-active) .login-brand-lockup{display:flex;flex-direction:column;ali
 body:not(.app-active) .login-brand-logo{display:block;width:112px;height:112px;object-fit:contain}
 body:not(.app-active) .login-brand-lockup strong{font-size:20px;font-weight:850;color:var(--text);line-height:1.4}
 body:not(.app-active) .login-brand-lockup small{font-size:12px;color:var(--muted);line-height:1.5}
+
+
+/* Login buttons matched to the app logo palette */
+body:not(.app-active) #authView .authbox .primary{
+ border:1px solid #35d39a;
+ background:linear-gradient(110deg,#35d39a 0%,#8af0c5 100%);
+ color:#073322;
+ box-shadow:0 8px 22px #35d39a38;
+}
+body:not(.app-active) #authView .authbox .primary:hover{filter:brightness(1.06);box-shadow:0 10px 26px #35d39a48}
+body:not(.app-active) #authView .authbox .google{
+ border:1px solid color-mix(in srgb,#35d39a 65%,var(--line));
+ background:linear-gradient(110deg,color-mix(in srgb,#35d39a 16%,var(--panel)),color-mix(in srgb,#8af0c5 13%,var(--panel)));
+ color:var(--text);
+ box-shadow:0 5px 16px #35d39a16;
+}
+body:not(.app-active) #authView .authbox .google:hover{border-color:#35d39a;background:linear-gradient(110deg,color-mix(in srgb,#35d39a 23%,var(--panel)),color-mix(in srgb,#8af0c5 19%,var(--panel)))}
+
 </style>
 
 <script>
