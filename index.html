@@ -585,25 +585,31 @@ body.app-active #mobileMenuToggle{display:flex!important}
 
 <script>
 (function(){
- /* Force mobile breakpoints even when the browser requests a desktop site. */
+ /* Keep the app in its mobile layout, including when Android requests desktop site. */
  document.documentElement.classList.add("mobile-device");
- function forceMediaRules(rules){
+ function forceMobileBreakpoints(rules){
   for(const rule of Array.from(rules||[])){
    try{
-    if(rule.type===4){
+    if(rule.type===CSSRule.MEDIA_RULE){
      const media=rule.conditionText||rule.media.mediaText||"";
-     if(/max-width\\s*:\\s*\\d+px/i.test(media))rule.media.mediaText="all";
-     else if(/min-width\\s*:\\s*(?:7[6-9]\\d|[89]\\d\\d|\\d{4,})px/i.test(media))rule.media.mediaText="not all";
+     if(/max-width\s*:\s*\d+px/i.test(media)){
+      rule.media.mediaText="all";
+     }else if(/min-width\s*:\s*(?:7[6-9]\d|[89]\d\d|\d{4,})px/i.test(media)){
+      rule.media.mediaText="not all";
+     }
     }
-    if(rule.cssRules)forceMediaRules(rule.cssRules);
+    if(rule.cssRules)forceMobileBreakpoints(rule.cssRules);
    }catch(e){}
   }
  }
- for(const sheet of Array.from(document.styleSheets)){
-  try{forceMediaRules(sheet.cssRules)}catch(e){}
+ function applyMobileLayout(){
+  for(const sheet of Array.from(document.styleSheets)){
+   try{forceMobileBreakpoints(sheet.cssRules)}catch(e){}
+  }
  }
-})();
-</script>
+ applyMobileLayout();
+ document.addEventListener("DOMContentLoaded",applyMobileLayout,{once:true});
+})();</script>
 </head>
 <body class="light">
 <div id="onlineToast" role="status" aria-live="polite">✓ ইন্টারনেট সংযোগ ফিরে এসেছে</div>
