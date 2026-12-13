@@ -772,6 +772,7 @@ body:not(.app-active) #authView .authbox{
 /* Fixed startup/page loader: no body positioning, no layout movement */
 html:has(#appLoadingOverlay.is-visible),
 body:has(#appLoadingOverlay.is-visible){overflow:hidden!important;overscroll-behavior:none!important}
+body.auth-checking #authView,body.auth-checking #app{display:none!important}body.auth-checking #appLoadingOverlay{display:grid!important;place-items:center!important;z-index:2147483647!important}
 #appLoadingOverlay{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100%!important;height:100%!important;min-height:100%!important;z-index:9997;display:none;overflow:hidden;touch-action:none;isolation:isolate;background:color-mix(in srgb,var(--bg) 72%,transparent)}
 /* Keep the overview period selector visible above the translucent page loader. */
 .overview-period-control{position:relative;z-index:10000}
@@ -845,7 +846,7 @@ body:has(#appLoadingOverlay.is-visible){overflow:hidden!important;overscroll-beh
  document.addEventListener("DOMContentLoaded",applyMobileLayout,{once:true});
 })();</script>
 </head>
-<body class="light">
+<body class="light auth-checking">
 <div id="appLoadingOverlay" aria-live="polite" aria-label="পেইজ লোড হচ্ছে"><div class="app-loading-content"><div class="app-loading-mark"><img src="./icon.svg" alt=""></div><span class="app-loading-label">লোড হচ্ছে...</span><div class="app-loading-track" aria-hidden="true"><i></i></div></div></div>
 <div id="onlineToast" role="status" aria-live="polite">✓ ইন্টারনেট সংযোগ ফিরে এসেছে</div>
 <header class="top">
@@ -1231,10 +1232,10 @@ window.addEventListener("pagehide",markAppExit);
 window.addEventListener("pageshow",checkAppExitLogout);
 checkAppExitLogout();
 async function logout(){try{localStorage.removeItem(APP_EXIT_LOGOUT_KEY)}catch(e){}if(appExitLogoutTimer)clearTimeout(appExitLogoutTimer);await db.auth.signOut();currentUser=null;currentFamily=null;currentMember=null;showAuth()}
-function showAuth(){document.body.classList.remove("app-active");closeMobileMenu();$("authView").style.display="grid";$("app").style.display="none"}
+function showAuth(){document.body.classList.remove("auth-checking","app-active");closeMobileMenu();$("authView").style.display="grid";$("app").style.display="none"}
 async function brandGoHome(){if(!currentUser){showAuth();return}if(!currentFamily){await loadFamily();return}const homeButton=document.querySelector('.side button[data-page="overview"]');await showPage("overview",homeButton)}
 let appInitPromise=null,appInitUserId=null,appReadyUserId=null;
-async function showApp(user){if(!user)return;if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;appInitUserId=user.id;appInitPromise=(async()=>{currentUser=user;document.body.classList.add("app-active");$("authView").style.display="none";$("app").style.display="block";await loadFamily();appReadyUserId=user.id})();try{return await appInitPromise}finally{appInitPromise=null}}
+async function showApp(user){if(!user)return;document.body.classList.remove("auth-checking");if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;appInitUserId=user.id;appInitPromise=(async()=>{currentUser=user;document.body.classList.add("app-active");$("authView").style.display="none";$("app").style.display="block";await loadFamily();appReadyUserId=user.id})();try{return await appInitPromise}finally{appInitPromise=null}}
 async function loadFamily(){ $("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");
 let memberResult=await db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle();
 let member=memberResult.data;
