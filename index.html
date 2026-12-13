@@ -1294,8 +1294,16 @@ async function loadData(){
 function renderOverview(period){
  if(!currentFamily)return;
  const selector=$("overviewPeriod");
- if(!period){period=String(new Date().getMonth()+1).padStart(2,"0");if(selector)selector.value=period;}
- else if(selector)selector.value=period;
+ /* On first render, override the select's first-option default with the current month.
+    Later user selections are preserved. */
+ if(selector&&selector.dataset.defaultMonthApplied!=="1"){
+  period=String(new Date().getMonth()+1).padStart(2,"0");
+  selector.value=period;
+  selector.dataset.defaultMonthApplied="1";
+ }else if(!period){
+  period=String(new Date().getMonth()+1).padStart(2,"0");
+  if(selector)selector.value=period;
+ }else if(selector)selector.value=period;
  const range=overviewRange(period),inRange=transactions.filter(x=>x.transaction_date&&(!range.start||x.transaction_date>=range.start)&&(!range.end||x.transaction_date<range.end));
  const incomeRows=inRange.filter(x=>x.type==="income"),expenseRows=inRange.filter(x=>x.type==="expense");
  const income=incomeRows.reduce((sum,x)=>sum+Number(x.amount||0),0),expense=expenseRows.reduce((sum,x)=>sum+Number(x.amount||0),0),net=income-expense;
