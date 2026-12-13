@@ -911,9 +911,9 @@ body:has(#appLoadingOverlay.is-visible){overflow:hidden!important;overscroll-beh
     
     <div id="overviewContent" class="modern-overview">
      <div class="overview-topline">
-      <div class="overview-heading-copy"><span class="overview-eyebrow">FAMILY FINANCE</span><h2 id="overviewSummaryTitle">ডিসেম্বর মাসের সারাংশ</h2><p>আপনার পরিবারের আয়-ব্যয়ের চিত্র এক নজরে</p></div>
+      <div class="overview-heading-copy"><span class="overview-eyebrow">FAMILY FINANCE</span><h2 id="overviewSummaryTitle">ডিসেম্বর</h2><p>আপনার পরিবারের আয়-ব্যয়ের চিত্র এক নজরে</p></div>
       <label class="overview-period-control"><span>সময়কাল</span><select id="overviewPeriod" aria-label="সময়কাল" onchange="changeOverviewPeriod(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></label>
-     <script>(function(){const month=new Date().getMonth(),period=document.getElementById("overviewPeriod"),title=document.getElementById("overviewSummaryTitle"),names=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];if(period)period.value=String(month+1).padStart(2,"0");if(title)title.textContent=names[month]+" মাসের সারাংশ"})();</script>
+     <script>(function(){const month=new Date().getMonth(),period=document.getElementById("overviewPeriod"),title=document.getElementById("overviewSummaryTitle"),names=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];if(period)period.value=String(month+1).padStart(2,"0");if(title)title.textContent=names[month]})();</script>
      </div>
      <div class="overview-summary-layout">
       <div class="overview-balance-card">
@@ -1314,7 +1314,7 @@ function renderOverview(period){
  const incomeRows=inRange.filter(x=>x.type==="income"),expenseRows=inRange.filter(x=>x.type==="expense");
  const income=incomeRows.reduce((sum,x)=>sum+Number(x.amount||0),0),expense=expenseRows.reduce((sum,x)=>sum+Number(x.amount||0),0),net=income-expense;
  $("incomeTotal").textContent=money(income);$("expenseTotal").textContent=money(expense);$("balanceTotal").textContent=money(net);$("txCount").textContent=inRange.length.toLocaleString("en-BD");
- $("overviewSummaryTitle").textContent=period==="all"?"সর্বমোট সারাংশ":range.label+" মাসের সারাংশ";
+ $("overviewSummaryTitle").textContent=period==="all"?"সব সময়":range.label;
  const recent=inRange.slice(0,7);
  $("recentList").innerHTML=recent.length?recent.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.transaction_date||"")+(x.description?" · "+esc(x.description):"")+'</small></span><b class="'+(x.type==="income"?"positive":"negative")+'">'+(x.type==="income"?"+":"−")+money(x.amount)+'</b></div>').join(""):'<p class="muted">এই সময়সীমায় কোনো লেনদেন নেই।</p>';
  const categoryTotals={};expenseRows.forEach(x=>{const k=x.category||"অন্যান্য";categoryTotals[k]=(categoryTotals[k]||0)+Number(x.amount||0)});
