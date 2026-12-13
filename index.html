@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="manifest" href="./manifest.json">
 <title>Poribarer aaybey</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -12,7 +14,7 @@
 body.light{--bg:#f3f6fb;--panel:#fff;--card:#f7f9fd;--text:#182338;--muted:#6b7890;--line:#e3e9f2;--green:#079b6b;--blue:#426be9;--red:#d94b5a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
 .top{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--panel)}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#062319;background:linear-gradient(135deg,#35d39a,#8af0c5);font-size:23px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#062319;background:linear-gradient(135deg,#35d39a,#8af0c5);font-size:23px}.logo{object-fit:cover;display:block;flex:0 0 auto}
 .ghost{background:var(--card);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:11px}
 main.auth{width:min(1080px,92%);margin:42px auto;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .welcome h1{font-size:clamp(30px,5vw,47px);line-height:1.2}.green{color:var(--green)}.muted{color:var(--muted)}.tag{display:inline-block;padding:7px 12px;border-radius:30px;background:#35d39a18;color:var(--green);font-size:12px;font-weight:750}
@@ -561,7 +563,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
 </head>
 <body class="light">
 <header class="top">
- <div class="brand"><div class="logo">৳</div><span>Poribarer <span class="green">aaybey</span></span></div>
+ <div class="brand"><img class="logo" src="./icon.svg" alt="Poribarer aaybey logo"><span>Poribarer <span class="green">aaybey</span></span></div>
  <div style="display:flex;align-items:center;gap:8px"><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
 </header>
 
