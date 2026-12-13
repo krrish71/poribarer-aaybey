@@ -734,6 +734,40 @@ body:not(.app-active) #authView .authbox{
 body:not(.app-active) #authView .authbox:before,
 body:not(.app-active) #authView .authbox:after{display:none!important;content:none!important}
 
+
+/* Keep the login screen fixed in the viewport; prevent page drag/scroll */
+html:has(body:not(.app-active)),
+body:not(.app-active){
+ height:100%;
+ min-height:100%;
+ overflow:hidden!important;
+ overscroll-behavior:none;
+}
+body:not(.app-active) #authView{
+ position:fixed!important;
+ inset:0!important;
+ width:100%!important;
+ height:100vh!important;
+ height:100dvh!important;
+ min-height:0!important;
+ margin:0!important;
+ padding: max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,480px)!important;
+ align-content:center!important;
+ justify-content:center!important;
+ align-items:center!important;
+ gap:0!important;
+ overflow:hidden!important;
+ overscroll-behavior:none;
+}
+body:not(.app-active) #authView .authbox{
+ width:100%!important;
+ max-height:100%!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain;
+}
+
 </style>
 
 <script>
