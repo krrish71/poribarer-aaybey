@@ -646,6 +646,35 @@ body.app-active #mobileMenuToggle{display:flex!important}
 }
 
 
+
+/* Plain white login screen: retain only the requested authentication controls. */
+body:not(.app-active){background:#fff!important;color:#111!important;min-height:100vh}
+body:not(.app-active) .top{display:none!important}
+body:not(.app-active) #authView{
+ display:flex!important;flex-direction:column;justify-content:center;align-items:center;
+ width:100%;min-height:100vh;margin:0;padding:24px 18px;background:#fff!important;
+}
+body:not(.app-active) #authView .authbox{
+ width:100%;max-width:420px;margin:0 auto;padding:0!important;
+ border:0!important;border-radius:0!important;background:#fff!important;
+ box-shadow:none!important;color:#111!important;
+}
+body:not(.app-active) #authView .authbox:before,
+body:not(.app-active) #authView .authbox:after{display:none!important}
+body:not(.app-active) #authView .authbox label{color:#111!important;font-weight:400}
+body:not(.app-active) #authView .authbox input{
+ background:#fff!important;color:#111!important;border:1px solid #bbb!important;
+ border-radius:2px!important;box-shadow:none!important;
+}
+body:not(.app-active) #authView .authbox .primary,
+body:not(.app-active) #authView .authbox .google{
+ background:#fff!important;color:#111!important;border:1px solid #999!important;
+ border-radius:2px!important;box-shadow:none!important;transform:none!important;
+}
+body:not(.app-active) #authView .authbox .linkbtn{color:#111!important;text-decoration:underline}
+body:not(.app-active) #authView .auth-divider{color:#555!important}
+body:not(.app-active) #authView #switchText{color:#111!important}
+
 </style>
 
 <script>
@@ -685,11 +714,6 @@ body.app-active #mobileMenuToggle{display:flex!important}
 </header>
 
 <main class="auth" id="authView">
- <section class="welcome">
-  <span class="tag">✦ SMART FAMILY FINANCE</span>
-  <h1 class="login-headline">পরিবারের অর্থব্যবস্থা, <span class="green">এবার আরও স্মার্ট।</span></h1>
-  
- </section>
  <section class="panel authbox">
   <div id="loginFields">
    <form id="authForm">
@@ -703,8 +727,6 @@ body.app-active #mobileMenuToggle{display:flex!important}
    <div style="text-align:center;margin-top:15px;font-size:13px"><span id="switchText">নতুন অ্যাকাউন্ট প্রয়োজন?</span> <button class="linkbtn" id="switchBtn" type="button" onclick="switchMode()">Create Account</button></div>
   </div>
   <div id="authMessage" class="message"></div>
-  <p class="note security-note">🔒 আপনার পরিবারের আর্থিক তথ্য ব্যক্তিগত অ্যাকাউন্টে সুরক্ষিত থাকবে। একই অ্যাকাউন্ট একাধিক ডিভাইসে ব্যবহার করা যাবে।</p>
-  <p class="note" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">2026 Poribarer aaybey<br>Designed &amp; Developed by <strong>SL Krishna</strong></p>
  </section>
 </main>
 
