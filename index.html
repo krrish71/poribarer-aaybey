@@ -805,7 +805,7 @@ async function backupData(){
  for(const table of tables){
   const {data,error}=await db.from(table).select("*").eq("family_id",currentFamily.id);
   if(error){alert("ব্যাকআপ তৈরি করা যায়নি ("+table+"): "+error.message);return}
-  payload.data[table]=data||[];
+  backupTables[table]=data||[];
  }
  downloadFile("poribarer-aaybey-backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(payload,null,2),"application/json");
 }
@@ -822,7 +822,7 @@ async function restoreBackup(input){
   const validMemberIds=new Set((members||[]).map(x=>x.id));validMemberIds.add(currentMember.id);
   const tables=["accounts","categories","budgets","savings_goals","debts","salary_templates","salary_entries","transactions","debt_payments"];
   for(const table of tables){
-   const rows=Array.isArray(payload.data[table])?payload.data[table]:[];
+   const rows=Array.isArray(backupTables[table])?backupTables[table]:[];
    if(!rows.length)continue;
    const safeRows=rows.map(row=>{
     const item={...row,family_id:currentFamily.id};
@@ -832,7 +832,7 @@ async function restoreBackup(input){
    const {error}=await db.from(table).upsert(safeRows,{onConflict:"id"});
    if(error)throw new Error(table+" পুনরুদ্ধার হয়নি: "+error.message);
   }
-  const settingsRows=Array.isArray(payload.data.app_settings)?payload.data.app_settings:[];
+  const settingsRows=Array.isArray(backupTables.app_settings)?backupTables.app_settings:[];
   if(settingsRows.length){
    const {error}=await db.from("app_settings").upsert({family_id:currentFamily.id,settings:settingsRows[0].settings||{},updated_at:new Date().toISOString()},{onConflict:"family_id"});
    if(error)throw new Error("সেটিংস পুনরুদ্ধার হয়নি: "+error.message);
