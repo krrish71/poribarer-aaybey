@@ -42,6 +42,7 @@ label{display:block;font-size:13px;margin:16px 0 7px}input,select{width:100%;pad
 body{font-size:14px;line-height:1.5}
 .top{height:60px;padding:0 4%;gap:12px}
 .brand{gap:9px;font-size:17px}
+.brand[role="button"]{cursor:pointer;user-select:none}.brand[role="button"]:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:8px}
 .logo{width:34px;height:34px;border-radius:10px;font-size:20px}
 .ghost{padding:8px 12px;border-radius:9px;font-size:13px;min-height:36px}
 main.auth{width:min(1000px,92%);margin:32px auto;gap:32px}
@@ -595,7 +596,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
 <body class="light">
 <div id="onlineToast" role="status" aria-live="polite">✓ ইন্টারনেট সংযোগ ফিরে এসেছে</div>
 <header class="top">
- <div class="brand"><img class="logo" src="./icon.svg" alt="Poribarer aaybey logo"><span>Poribarer <span class="green">aaybey</span></span></div>
+ <div class="brand" role="button" tabindex="0" aria-label="হোমপেজে যান" onclick="brandGoHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();brandGoHome()}"><img class="logo" src="./icon.svg" alt="Poribarer aaybey logo"><span>Poribarer <span class="green">aaybey</span></span></div>
  <div style="display:flex;align-items:center;gap:8px"><button class="ghost" id="langBtn" onclick="toggleLang()">বাংলা / EN</button><button class="ghost" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button></div>
 </header>
 
@@ -806,6 +807,7 @@ async function googleLogin(){clearMsg("authMessage");const {error}=await db.auth
 async function resetPassword(){const email=$("email").value.trim();if(!email){msg("authMessage","আগে Email Address লিখুন।","error");return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)msg("authMessage",error.message,"error");else msg("authMessage","পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে।","ok")}
 async function logout(){await db.auth.signOut();currentUser=null;currentFamily=null;currentMember=null;showAuth()}
 function showAuth(){$("authView").style.display="grid";$("app").style.display="none"}
+async function brandGoHome(){if(!currentUser){showAuth();return}if(!currentFamily){await loadFamily();return}const homeButton=document.querySelector('.side button[data-page="overview"]');await showPage("overview",homeButton)}
 async function showApp(user){currentUser=user;$("authView").style.display="none";$("app").style.display="block";await loadFamily()}
 async function loadFamily(){ $("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");
 let memberResult=await db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle();
