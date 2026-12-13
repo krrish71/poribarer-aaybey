@@ -534,7 +534,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
  .overview-topline{align-items:center;margin:5px 0 15px;gap:8px}
  .overview-heading-copy h2{font-size:21px}
  .overview-heading-copy p{font-size:12px;max-width:210px;line-height:1.5}
- .overview-period-control{min-width:100px;width:100px;flex:0 0 100px}
+ .overview-period-control{min-width:0;width:100%;flex:1 1 100%}
  .overview-period-control select{height:35px;font-size:11px}
  .overview-summary-layout{grid-template-columns:minmax(0,1fr) 112px;gap:9px;margin-bottom:22px}
  .overview-balance-card{min-height:158px;padding:16px 14px;border-radius:17px}
@@ -955,7 +955,7 @@ body:not(.app-active) #authView .login-brand-lockup small{
     <div id="pageBackControl" style="display:none"></div>
 <div id="overviewContent" class="modern-overview">
      <div class="overview-topline">
-      <label class="overview-period-control"><span>সময়কাল</span><select id="overviewPeriod" aria-label="সময়কাল" onchange="changeOverviewPeriod(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></label>
+      <label class="overview-period-control"><span>পূর্বের আয়-ব্যয়ের হিসাব দেখতে মাস নির্বাচন করুন</span><select id="overviewPeriod" aria-label="পূর্বের আয়-ব্যয়ের হিসাব দেখতে মাস নির্বাচন করুন" onchange="changeOverviewPeriod(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></label>
      <script>(function(){const month=new Date().getMonth(),period=document.getElementById("overviewPeriod");if(period)period.value=String(month+1).padStart(2,"0")})();</script>
      </div>
      <div class="overview-summary-layout">
