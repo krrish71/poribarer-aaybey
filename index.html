@@ -805,6 +805,14 @@ body:has(#appLoadingOverlay.is-visible){overflow:hidden!important;overscroll-beh
 #dashboardContent.overview-active .overview-topline:after,
 #dashboardContent.overview-active .overview-heading-copy:before,
 #dashboardContent.overview-active .overview-heading-copy:after{content:none!important;display:none!important;}
+
+/* Keep the Overview content directly below the compact app header.
+   Do not let the grid item's auto margins vertically center the dashboard. */
+#app .layout{align-items:start!important}
+#app .content{align-self:start!important;margin:0 auto!important;padding-top:0!important}
+#dashboardContent{margin:0!important;padding-top:0!important}
+#dashboardContent.overview-active #overviewContent{margin:0 auto!important;padding-top:0!important}
+#dashboardContent.overview-active .overview-topline{margin-top:0!important;padding-top:0!important}
 </style>
 
 <script>
