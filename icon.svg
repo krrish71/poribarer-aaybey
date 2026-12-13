@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b4b"/><stop offset="1" stop-color="#087f9e"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5f52d"/><stop offset="1" stop-color="#16c978"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe66a"/><stop offset="1" stop-color="#f6a800"/></linearGradient>
+</defs>
+<rect x="8" y="8" width="496" height="496" rx="112" fill="url(#bg)"/>
+<path d="M70 240 256 82l186 158" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 222v150q0 16 16 16h256q16 0 16-16V222" fill="#102d61" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>
+<rect x="218" y="139" width="76" height="63" rx="12" fill="url(#gold)"/>
+<path d="M256 141v59M220 171h72" stroke="#fff4b0" stroke-width="6"/>
+<circle cx="198" cy="264" r="31" fill="#fff"/><path d="M145 356q4-67 53-67t53 67" fill="#fff"/>
+<circle cx="311" cy="264" r="31" fill="#fff"/><path d="M258 356q4-67 53-67t53 67" fill="#fff"/>
+<circle cx="255" cy="303" r="25" fill="#ffe0bd"/><path d="M215 374q4-53 40-53t40 53" fill="#f8fbff"/>
+<path d="M82 384q87 83 196 40" fill="none" stroke="url(#green)" stroke-width="24" stroke-linecap="round"/>
+<rect x="366" y="309" width="24" height="70" rx="7" fill="#69e85a"/><rect x="397" y="282" width="24" height="97" rx="7" fill="#42df75"/><rect x="428" y="250" width="24" height="129" rx="7" fill="#b5f52d"/>
+<path d="m362 292 50-48 34-3" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="m430 222 26 19-28 18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="382" cy="406" r="43" fill="url(#gold)" stroke="#fff0a8" stroke-width="6"/><text x="382" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="700" fill="#fff">৳</text>
+<path d="M78 126q-3-35 34-43-4 38-34 43Zm-3 5q-35-27-64-3 31 29 64 3Z" fill="url(#green)"/>
+</svg>
