@@ -944,7 +944,8 @@ async function resetPassword(){const email=$("email").value.trim();if(!email){ms
 async function logout(){await db.auth.signOut();currentUser=null;currentFamily=null;currentMember=null;showAuth()}
 function showAuth(){$("authView").style.display="grid";$("app").style.display="none"}
 async function brandGoHome(){if(!currentUser){showAuth();return}if(!currentFamily){await loadFamily();return}const homeButton=document.querySelector('.side button[data-page="overview"]');await showPage("overview",homeButton)}
-async function showApp(user){currentUser=user;$("authView").style.display="none";$("app").style.display="block";await loadFamily()}
+let appInitPromise=null,appInitUserId=null,appReadyUserId=null;
+async function showApp(user){if(!user)return;if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;appInitUserId=user.id;appInitPromise=(async()=>{currentUser=user;$("authView").style.display="none";$("app").style.display="block";await loadFamily();appReadyUserId=user.id})();try{return await appInitPromise}finally{appInitPromise=null}}
 async function loadFamily(){ $("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");
 let memberResult=await db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle();
 let member=memberResult.data;
@@ -1178,7 +1179,7 @@ async function showPage(page,btn){
  if(page==="family"){const {data:members}=await db.from("family_members").select("id,member_name,role,created_at").eq("family_id",currentFamily.id);pageShell("পরিবার",'<h3>'+esc(currentFamily.name)+'</h3><p class="muted">একই পরিবারের তথ্য একই অ্যাকাউন্টে একাধিক ডিভাইসে ব্যবহার করা যাবে।</p><h3>নতুন সদস্য যুক্ত করুন</h3>'+formField("সদস্যের নিবন্ধিত ইমেইল","memberEmail","email","name@example.com")+formField("সদস্যের নাম (ঐচ্ছিক)","memberDisplayName")+'<button class="primary" onclick="addFamilyMember()">সদস্য যুক্ত করুন</button><p class="note">সদস্যের আগে থেকে এই অ্যাপে নিবন্ধিত অ্যাকাউন্ট থাকতে হবে। শুধু পরিবারের মালিক সদস্য যুক্ত করতে পারবেন।</p><hr><h3>পরিবারের সদস্য</h3>'+(members||[]).map(x=>'<div class="rowitem"><span>'+esc(x.member_name)+'</span><b>'+esc(x.role==="owner"?"মালিক":"সদস্য")+'</b></div>').join(""));return}
 }
 
-db.auth.onAuthStateChange((event,session)=>{if(session?.user){setTimeout(()=>showApp(session.user),0)}else if(event==="SIGNED_OUT"){showAuth()}});
+db.auth.onAuthStateChange((event,session)=>{if(session?.user){setTimeout(()=>showApp(session.user),0)}else if(event==="SIGNED_OUT"){appReadyUserId=null;appInitPromise=null;appInitUserId=null;showAuth()}});
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session?.user)await showApp(session.user);else showAuth()})();
 </script>
 </body>
