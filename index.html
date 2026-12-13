@@ -752,12 +752,12 @@ function updateConnectionStatus(){
  const online=navigator.onLine;el.textContent=online?"অনলাইন":"অফলাইন";el.style.borderColor=online?"var(--green)":"var(--red)";el.style.color=online?"var(--green)":"var(--red)";if(online)pendingCount().then(count=>{if(count)el.textContent="Sync বাকি: "+count});
 }
 window.addEventListener("online",()=>{updateConnectionStatus();setTimeout(syncPendingWrites,700)});window.addEventListener("offline",updateConnectionStatus);
-updateConnectionStatus();
 if("serviceWorker" in navigator && location.protocol!=="file:"){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("Offline app shell unavailable:",error)));
 }
 let currentUser=null,currentFamily=null,currentMember=null,transactions=[],budgets=[],accounts=[],debts=[],savings=[],salaryTemplates=[],salaryEntries=[],familyMembers=[],editingTransactionId=null,mode="login";
 const $=id=>document.getElementById(id);
+updateConnectionStatus();
 function msg(id,text,type=""){const el=$(id);el.textContent=text;el.className="message "+type;el.style.display="block"}
 function clearMsg(id){$(id).style.display="none"}
 const themeNames={dark:"Midnight",light:"Light",ocean:"Ocean",forest:"Forest",sunset:"Sunset",rose:"Rose"};
