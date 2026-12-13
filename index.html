@@ -1237,10 +1237,22 @@ document.addEventListener("click",function(event){
 document.addEventListener("keydown",function(event){
  if(event.key==="Escape")closeMobileMenu();
 });
-function persistCurrentPage(page){const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(!allowed.includes(page))return;try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page);localStorage.setItem("poribarer-last-page",page);sessionStorage.setItem("poribarer-last-page",page);history.replaceState(null,"",location.pathname+location.search+(page==="overview"?"":"#"+page))}catch(e){try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page)}catch(ignore){}}}
+function persistCurrentPage(page){const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(!allowed.includes(page))return;try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page);localStorage.setItem("poribarer-last-page",page);sessionStorage.setItem("poribarer-last-page",page);history.replaceState({poribarerAppBack:true,appPage:page},"",location.pathname+location.search+(page==="overview"?"":"#"+page))}catch(e){try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page)}catch(ignore){}}}
 let activeAppPage="overview";
 const appPageHistory=[];
+let appBackTrapReady=false;
 const appPageTitles={overview:"Overview",transactions:"লেনদেন",budgets:"বাজেট",accounts:"অ্যাকাউন্ট",debts:"ধার-দেনা",savings:"সঞ্চয়",salary:"বেতন",reports:"রিপোর্ট",family:"পরিবার",settings:"সেটিংস"};
+function installAppBackNavigation(){
+ if(appBackTrapReady)return;
+ appBackTrapReady=true;
+ try{history.pushState({poribarerAppBack:true,appPage:activeAppPage},"",location.href)}catch(e){}
+ window.addEventListener("popstate",function(){
+  const dashboard=$("dashboardContent");
+  if(!dashboard||dashboard.style.display==="none")return;
+  if(appPageHistory.length){const previous=appPageHistory.pop();showPage(previous,null,{skipHistory:true,fromPopstate:true});}
+  else{try{history.pushState({poribarerAppBack:true,appPage:activeAppPage},"",location.href)}catch(e){}}
+ });
+}
 function goBackPage(){
  if(!appPageHistory.length)return;
  const previous=appPageHistory.pop();
@@ -1249,7 +1261,11 @@ function goBackPage(){
 async function showPage(page,btn,options={}){
  const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];
  if(!allowed.includes(page))return;
- if(!options.skipHistory&&page!==activeAppPage)appPageHistory.push(activeAppPage);
+ installAppBackNavigation();
+ if(!options.skipHistory&&page!==activeAppPage){
+  appPageHistory.push(activeAppPage);
+  try{history.pushState({poribarerAppBack:true,appPage:page},"",location.pathname+location.search+(page==="overview"?"":"#"+page))}catch(e){}
+ }
  activeAppPage=page;
  const pageTitle=$("appPageTitle");if(pageTitle)pageTitle.textContent=appPageTitles[page]||page;
  const backButton=document.querySelector(".app-page-back");if(backButton){backButton.disabled=appPageHistory.length===0;backButton.setAttribute("aria-label",appPageHistory.length?"পূর্বের পেইজে ফিরে যান":"এটি প্রথম পেইজ");}
