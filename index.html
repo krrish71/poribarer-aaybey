@@ -724,7 +724,7 @@ if(error){msg("familyMessage","পরিবারের তথ্য লোড �
 if(!member){$("familySetup").classList.remove("hide");$("dashboardContent").classList.add("hide");return}
 currentMember=member;const {data:family,error:familyError}=await db.from("families").select("id,name").eq("id",member.family_id).maybeSingle();
 if(familyError||!family){msg("familyMessage","পরিবারের তথ্য পাওয়া যায়নি। "+(familyError?.message||""),"error");return}
-currentFamily=family;await loadData()}
+currentFamily=family;await loadData();let savedPage="overview";try{savedPage=localStorage.getItem("poribarer-last-page")||"overview"}catch(e){}const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(!allowed.includes(savedPage))savedPage="overview";if(savedPage!=="overview"){const pageButton=document.querySelector('.side button[data-page="'+savedPage+'"]');await showPage(savedPage,pageButton)}else{document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page==="overview"))}}
 async function createFamily(){const name=$("familyName").value.trim();if(!name){msg("familyMessage","পরিবারের নাম লিখুন।","error");return}
 const {data:family,error}=await db.from("families").insert({name,created_by:currentUser.id}).select("id,name").single();
 if(error){msg("familyMessage","পরিবার তৈরি হয়নি: "+error.message,"error");return}
@@ -869,6 +869,7 @@ function toggleMobileMenu(){
 
 }
 async function showPage(page,btn){
+ const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(allowed.includes(page)){try{localStorage.setItem("poribarer-last-page",page)}catch(e){}}
  const nav=$("mainNavigation"),toggle=$("mobileMenuToggle");
  if(nav&&toggle&&window.matchMedia("(max-width:760px)").matches){
   nav.classList.remove("mobile-menu-open");toggle.setAttribute("aria-expanded","false");
