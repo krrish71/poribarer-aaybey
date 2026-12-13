@@ -797,6 +797,14 @@ body:has(#appLoadingOverlay.is-visible){overflow:hidden!important;overscroll-beh
  #dashboardContent.overview-active #overviewContent{margin-top:0!important;padding-top:0!important;}
  #dashboardContent.overview-active .overview-topline{margin-top:0!important;padding-top:0!important;}
 }
+
+/* Remove the stray horizontal divider above the Overview heading. */
+#dashboardContent.overview-active .overview-topline,
+#dashboardContent.overview-active .overview-heading-copy{border-top:0!important;box-shadow:none!important;background-image:none!important;}
+#dashboardContent.overview-active .overview-topline:before,
+#dashboardContent.overview-active .overview-topline:after,
+#dashboardContent.overview-active .overview-heading-copy:before,
+#dashboardContent.overview-active .overview-heading-copy:after{content:none!important;display:none!important;}
 </style>
 
 <script>
