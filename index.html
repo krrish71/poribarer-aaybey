@@ -864,7 +864,119 @@ body:not(.app-active) #authView .login-brand-lockup small{
  background:transparent!important;box-shadow:none!important;color:var(--text)!important;
  font-weight:500!important;
 }
-\n\n/* Decorative Bengali motto below the dashboard header */\n.dashboard-motto{display:flex;justify-content:center;align-items:center;text-align:center;margin:-9px 0 13px;padding:0 8px;color:var(--green);}\n.dashboard-motto span{display:inline-block;font-family:"Noto Serif Bengali","Noto Serif",serif;font-size:clamp(15px,3.5vw,19px);font-weight:700;font-style:italic;letter-spacing:.1px;line-height:1.7;text-shadow:0 2px 12px color-mix(in srgb,var(--green) 20%,transparent);transform:rotate(-1deg);}\n@media(max-width:380px){.dashboard-motto{margin:-9px 0 10px}.dashboard-motto span{font-size:14px;}}\n</style>
+\n\n/* Decorative Bengali motto below the dashboard header */\n.dashboard-motto{display:flex;justify-content:center;align-items:center;text-align:center;margin:-9px 0 13px;padding:0 8px;color:var(--green);}\n.dashboard-motto span{display:inline-block;font-family:"Noto Serif Bengali","Noto Serif",serif;font-size:clamp(15px,3.5vw,19px);font-weight:700;font-style:italic;letter-spacing:.1px;line-height:1.7;text-shadow:0 2px 12px color-mix(in srgb,var(--green) 20%,transparent);transform:rotate(-1deg);}\n@media(max-width:380px){.dashboard-motto{margin:-9px 0 10px}.dashboard-motto span{font-size:14px;}}\n
+
+/* Premium smart-finance dashboard refresh — presentation only */
+#app{--finance-ink:#10243a;--finance-emerald:#0aa77b;--finance-mint:#d8fff0}
+#app .content{background:transparent}
+#dashboardContent.overview-active #overviewContent{max-width:1220px}
+#dashboardContent.overview-active .overview-topline{
+ display:flex;align-items:flex-end;justify-content:flex-end;gap:14px;
+ margin:0 0 17px;padding:15px 2px 0;border:0
+}
+#dashboardContent.overview-active .overview-topline:before{
+ content:"আর্থিক ড্যাশবোর্ড";margin-right:auto;color:var(--text);
+ font-size:clamp(20px,3vw,26px);font-weight:850;letter-spacing:-.6px;line-height:1.2
+}
+#dashboardContent.overview-active .overview-period-control{
+ min-width:145px;max-width:190px;gap:5px;font-size:11px;align-items:flex-end
+}
+#dashboardContent.overview-active .overview-period-control span{font-size:11px;text-align:right;color:var(--muted);font-weight:650}
+#dashboardContent.overview-active .overview-period-control select{
+ height:40px;border-radius:12px;padding-left:13px;border-color:var(--line);
+ background:var(--panel);box-shadow:0 5px 18px #10243a0b;font-size:13px
+}
+#dashboardContent .overview-summary-layout{display:block;margin:0 0 23px}
+#dashboardContent .overview-balance-card{
+ min-height:208px;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);
+ gap:24px;padding:27px 30px;border:1px solid #ffffff20;border-radius:24px;
+ background:radial-gradient(circle at 90% 12%,#2ed5a533 0,transparent 34%),
+ linear-gradient(118deg,#10243a 0%,#123d4b 54%,#087c65 100%);
+ box-shadow:0 18px 42px #092d3526
+}
+#dashboardContent .overview-balance-card:after{right:-72px;top:-130px;width:260px;height:260px;border-color:#ffffff16;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+#dashboardContent .overview-balance-label{font-size:14px;font-weight:650;color:#d9f8ed}
+#dashboardContent .overview-balance-icon{width:34px;height:34px;border-radius:12px;background:#ffffff1c}
+#dashboardContent .overview-balance-card>strong{font-size:clamp(30px,4.5vw,42px);letter-spacing:-1px;margin:15px 0 22px}
+#dashboardContent .overview-balance-split{gap:30px}
+#dashboardContent .overview-balance-split div{gap:5px}
+#dashboardContent .overview-balance-split small{font-size:12px;color:#c5e8dc}
+#dashboardContent .overview-balance-split b{font-size:17px;font-weight:800}
+#dashboardContent .overview-speedometer{padding:5px 8px 5px 25px;border-left:1px solid #ffffff2c}
+#dashboardContent .overview-speedometer h3{font-size:13px;letter-spacing:.2px;color:#d9f8ed}
+#dashboardContent .overview-gauge{width:min(100%,190px)}
+#dashboardContent .overview-gauge-track{stroke:#ffffff30}
+#dashboardContent .overview-gauge-value{stroke:#9af2cb}
+#dashboardContent .overview-gauge-caption,#dashboardContent .overview-gauge-values{color:#d4f5e8}
+#dashboardContent .overview-block-heading{align-items:center;margin:0 2px 12px}
+#dashboardContent .overview-block-heading h3{font-size:17px;font-weight:800}
+#dashboardContent .overview-block-heading .overview-eyebrow{font-size:10px;letter-spacing:1.5px}
+#dashboardContent .overview-block-heading>small{font-size:11px}
+#dashboardContent .quick-menu{gap:12px;margin-bottom:22px}
+#dashboardContent .quick-tile{
+ min-height:104px;border:1px solid var(--line);border-radius:17px;
+ background:var(--panel);box-shadow:0 7px 22px #10243a0a;
+ transition:transform .18s,border-color .18s,box-shadow .18s
+}
+#dashboardContent .quick-tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--green) 55%,var(--line));box-shadow:0 12px 26px #10243a12}
+#dashboardContent .quick-icon{width:42px;height:42px;border-radius:14px;background:color-mix(in srgb,var(--green) 15%,var(--panel));color:var(--green)}
+#dashboardContent .tile-expense .quick-icon{background:#e45b6817;color:#e45b68}
+#dashboardContent .tile-history .quick-icon{background:#426be918;color:#426be9}
+#dashboardContent .tile-budget .quick-icon{background:#9870dc18;color:#9870dc}
+#dashboardContent .quick-tile b{font-size:13px;font-weight:800}
+#dashboardContent .quick-tile small{font-size:11px;color:var(--muted)}
+#dashboardContent .two{gap:14px;margin-bottom:18px}
+#dashboardContent .two>.section{
+ padding:19px 20px;border-radius:18px;border:1px solid var(--line);
+ background:var(--panel);box-shadow:0 8px 24px #10243a09
+}
+#dashboardContent .two>.section h3{font-size:15px;font-weight:800;margin-bottom:13px}
+#dashboardContent .two .rowitem{padding:12px 0;border-bottom-color:color-mix(in srgb,var(--line) 75%,transparent)}
+#dashboardContent .two .muted{line-height:1.75}
+body[data-theme="light"] #dashboardContent .overview-balance-card,
+body.light #dashboardContent .overview-balance-card{color:#fff}
+@media(max-width:760px){
+ #dashboardContent.overview-active .overview-topline{align-items:flex-end;margin:0 0 13px;padding:13px 1px 0;gap:8px}
+ #dashboardContent.overview-active .overview-topline:before{font-size:19px;white-space:nowrap}
+ #dashboardContent.overview-active .overview-period-control{min-width:116px;max-width:138px;flex:0 0 138px}
+ #dashboardContent.overview-active .overview-period-control span{font-size:10px;line-height:1.35}
+ #dashboardContent.overview-active .overview-period-control select{height:36px;font-size:12px}
+ #dashboardContent .overview-summary-layout{margin-bottom:18px}
+ #dashboardContent .overview-balance-card{
+  grid-template-columns:minmax(0,1fr) minmax(112px,.72fr);gap:9px;
+  min-height:166px;padding:17px 13px;border-radius:19px
+ }
+ #dashboardContent .overview-balance-label{font-size:11px;gap:6px}
+ #dashboardContent .overview-balance-icon{width:27px;height:27px;font-size:14px}
+ #dashboardContent .overview-balance-card>strong{font-size:clamp(20px,6vw,28px);margin:12px 0 16px;letter-spacing:-.6px}
+ #dashboardContent .overview-balance-split{gap:12px;flex-wrap:wrap}
+ #dashboardContent .overview-balance-split small{font-size:10px;gap:4px}
+ #dashboardContent .overview-balance-split b{font-size:12px}
+ #dashboardContent .overview-speedometer{padding:4px 0 4px 9px}
+ #dashboardContent .overview-speedometer h3{font-size:10px;line-height:1.35}
+ #dashboardContent .overview-gauge{width:min(100%,132px)}
+ #dashboardContent .overview-gauge-caption{font-size:8px;gap:6px}
+ #dashboardContent .overview-gauge-values{font-size:8px;gap:5px}
+ #dashboardContent .overview-block-heading{margin-bottom:10px}
+ #dashboardContent .overview-block-heading h3{font-size:15px}
+ #dashboardContent .overview-block-heading>small{font-size:9px}
+ #dashboardContent .quick-menu{gap:8px;margin-bottom:17px}
+ #dashboardContent .quick-tile{min-height:78px;grid-template-columns:34px minmax(0,1fr);column-gap:8px;padding:9px;border-radius:13px}
+ #dashboardContent .quick-icon{width:32px;height:32px;border-radius:10px;font-size:19px}
+ #dashboardContent .quick-tile b{font-size:12px!important}
+ #dashboardContent .quick-tile small{font-size:10px!important}
+ #dashboardContent .two{gap:9px}
+ #dashboardContent .two>.section{padding:14px;border-radius:15px}
+ #dashboardContent .two>.section h3{font-size:14px}
+}
+@media(max-width:360px){
+ #dashboardContent.overview-active .overview-topline:before{font-size:17px}
+ #dashboardContent.overview-active .overview-period-control{flex-basis:126px;max-width:126px}
+ #dashboardContent .overview-balance-card{grid-template-columns:minmax(0,1fr) 105px;padding:14px 10px}
+ #dashboardContent .overview-balance-card>strong{font-size:20px}
+}
+
+</style>
 
 <script>
 (function(){
