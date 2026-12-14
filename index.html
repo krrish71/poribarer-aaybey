@@ -1174,13 +1174,14 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 }
 
 
-.overview-period-combined{display:flex;align-items:center;width:100%;min-height:46px;padding:4px 7px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 4px 14px #172b450a;overflow:hidden}
-.overview-period-combined>div{position:relative;min-width:0;flex:1}
-.overview-period-combined select{display:block;width:100%;height:36px;padding:0 27px 0 10px;border:0!important;border-radius:9px;background:transparent!important;color:var(--text);font-size:15px!important;font-weight:750!important;appearance:none;-webkit-appearance:none;outline:none!important;box-shadow:none!important}
-.overview-period-combined>div:after{content:"";position:absolute;right:10px;top:13px;width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg);pointer-events:none}
-.overview-period-divider{height:25px;width:1px;background:var(--line);flex:0 0 1px}
-.overview-period-combined select:disabled{opacity:.5}
-@media(max-width:480px){.overview-period-control{min-width:0!important;width:min(100%,280px)!important}.overview-period-combined{min-height:44px}}
+.overview-period-combined{display:inline-flex;align-items:center;justify-content:center;gap:0;width:auto;min-width:190px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 4px 14px #172b450a}
+.overview-period-combined>div{position:relative;min-width:0;flex:0 0 auto}
+.overview-period-combined select{display:block;width:auto;height:34px;padding:0 2px;border:0!important;border-radius:7px;background:transparent!important;color:var(--text);font-size:16px!important;font-weight:800!important;appearance:none;-webkit-appearance:none;background-image:none!important;outline:none!important;box-shadow:none!important;cursor:pointer;text-align:center}
+.overview-period-month select{min-width:104px}
+.overview-period-year select{min-width:58px}
+.overview-period-combined select:disabled{opacity:.5;cursor:default}
+.overview-period-combined select option{background:var(--panel);color:var(--text)}
+@media(max-width:480px){.overview-period-control{min-width:0!important;width:min(100%,280px)!important}.overview-period-combined{min-height:43px;min-width:184px}}
 /* Larger text for the currently selected default month */
 .overview-period-control select#overviewPeriod{font-size:17px!important;font-weight:750!important}
 
@@ -1641,12 +1642,10 @@ function renderOverview(period){
   selector.style.visibility="visible";
  }
  if(yearSelector){
-  const nowYear=new Date().getFullYear(),years=transactions.map(x=>Number(String(x.transaction_date||"").slice(0,4))).filter(y=>Number.isInteger(y)&&y>=1900&&y<=nowYear+1);
-  const firstYear=Math.min(nowYear,...years),selectedYear=Number(yearSelector.value)||nowYear;
+  const nowYear=new Date().getFullYear(),selectedYear=Number(yearSelector.value)||nowYear;
   yearSelector.innerHTML="";
-  for(let y=nowYear;y>=firstYear;y--)yearSelector.add(new Option(String(y),String(y)));
-  if(!Array.from(yearSelector.options).some(o=>Number(o.value)===selectedYear))yearSelector.add(new Option(String(selectedYear),String(selectedYear)));
-  yearSelector.value=String(selectedYear);
+  for(let y=2026;y<=2100;y++)yearSelector.add(new Option(String(y),String(y)));
+  yearSelector.value=String(selectedYear>=2026&&selectedYear<=2100?selectedYear:nowYear);
   yearSelector.disabled=period==="all";
   yearSelector.style.opacity=period==="all"?"0.55":"1";
  }
