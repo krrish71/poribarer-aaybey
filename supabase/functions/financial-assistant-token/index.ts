@@ -77,7 +77,7 @@ Deno.serve(async (req: Request) => {
         uses: 1,
         expireTime: new Date(now + 30 * 60 * 1000).toISOString(),
         newSessionExpireTime: new Date(now + 60 * 1000).toISOString(),
-        liveConnectConstraints: {
+        bidiGenerateContentSetup: {
           model: "models/" + MODEL,
           config: {
             responseModalities: ["AUDIO"],
