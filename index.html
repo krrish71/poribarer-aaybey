@@ -1013,6 +1013,29 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 .financial-assistant-notice-card button{margin-top:17px;width:100%;padding:11px;border:0;border-radius:10px;background:var(--green);color:#062319;font-weight:750}
 @media(max-width:760px){.financial-assistant-launch{min-height:58px;margin:12px 0 17px;padding:11px 12px;font-size:13px;gap:10px}.financial-assistant-mark{width:34px;height:34px;flex-basis:34px}}
 
+
+/* Live financial assistant */
+.financial-assistant-notice-card{max-height:min(88vh,760px);overflow:auto}
+.financial-assistant-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.financial-assistant-head h3{margin:0 0 7px;font-size:19px}
+.financial-assistant-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.financial-assistant-x{width:32px;height:32px;flex:0 0 32px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--text);font-size:22px;line-height:1}
+.financial-assistant-status{margin:16px 0 10px;padding:10px 12px;border-radius:10px;background:var(--card);color:var(--green);font-size:12px}
+.financial-assistant-transcript{height:210px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--bg);display:flex;flex-direction:column;gap:9px}
+.financial-assistant-empty{margin:auto;color:var(--muted);font-size:13px;text-align:center}
+.financial-assistant-message{max-width:88%;padding:9px 11px;border-radius:12px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.financial-assistant-message.user{align-self:flex-end;background:color-mix(in srgb,var(--blue) 20%,var(--card));color:var(--text)}
+.financial-assistant-message.ai{align-self:flex-start;background:var(--card);color:var(--text)}
+.financial-assistant-controls{display:flex;gap:9px;margin-top:12px}
+.financial-assistant-controls button{min-height:42px;border-radius:11px;font-weight:750}
+.financial-assistant-start{flex:1;border:0;background:var(--green);color:#062319}
+.financial-assistant-stop{padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.financial-assistant-stop:disabled{opacity:.45;cursor:not-allowed}
+.financial-assistant-textform{display:flex;gap:8px;margin-top:10px}
+.financial-assistant-textform input{min-width:0;flex:1}
+.financial-assistant-textform button{width:44px;border:0;border-radius:10px;background:var(--blue);color:white;font-size:19px}
+.financial-assistant-foot{margin-top:10px;text-align:center;color:var(--muted);font-size:10px}
+
 </style>
 
 <script>
@@ -1076,9 +1099,15 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 
 <div id="financialAssistantNotice" class="financial-assistant-notice" role="dialog" aria-modal="true" aria-labelledby="financialAssistantTitle" onclick="if(event.target===this)closeFinancialAssistant()">
  <div class="financial-assistant-notice-card">
-  <h3 id="financialAssistantTitle">AI আর্থিক সহকারী</h3>
-  <p>আয়-ব্যয়, বাজেট, সঞ্চয়, ব্যাংক, ঋণ, বিনিয়োগ ও ব্যক্তিগত আর্থিক পরিকল্পনা নিয়ে কথা বলার সুবিধাটি তৈরি করা হচ্ছে। পরিবারের হিসাব বিশ্লেষণের নিরাপদ সংযোগ সম্পন্ন হলে এখানে ভয়েসে কথা বলতে পারবেন।</p>
-  <button type="button" onclick="closeFinancialAssistant()">ঠিক আছে</button>
+  <div class="financial-assistant-head"><div><h3 id="financialAssistantTitle">✦ AI আর্থিক সহকারী</h3><p>পরিবারের আয়-ব্যয়, বাজেট, সঞ্চয়, ব্যাংক, ঋণ ও বিনিয়োগ বিষয়ে সরাসরি কথা বলুন।</p></div><button class="financial-assistant-x" type="button" onclick="closeFinancialAssistant()" aria-label="বন্ধ করুন">×</button></div>
+  <div id="financialAssistantStatus" class="financial-assistant-status">কথা শুরু করতে নিচের বোতাম চাপুন।</div>
+  <div id="financialAssistantTranscript" class="financial-assistant-transcript" aria-live="polite"><div class="financial-assistant-empty">আমি আপনার পরিবারের আর্থিক বিষয়ে সাহায্য করতে প্রস্তুত।</div></div>
+  <div class="financial-assistant-controls">
+   <button id="financialAssistantStart" type="button" class="financial-assistant-start" onclick="startFinancialAssistant()">🎙️ কথা বলা শুরু করুন</button>
+   <button id="financialAssistantStop" type="button" class="financial-assistant-stop" onclick="stopFinancialAssistant()" disabled>কথা বন্ধ</button>
+  </div>
+  <form class="financial-assistant-textform" onsubmit="sendFinancialAssistantText(event)"><input id="financialAssistantText" type="text" placeholder="আর্থিক বিষয়ে লিখেও প্রশ্ন করতে পারেন..." autocomplete="off"><button type="submit" aria-label="পাঠান">➤</button></form>
+  <div class="financial-assistant-foot">আপনার কথোপকথন শুধু আর্থিক বিষয়ে সীমাবদ্ধ থাকবে।</div>
  </div>
 </div>
 
@@ -1645,8 +1674,39 @@ async function restoreBackup(input){
   alert("ব্যাকআপের তথ্য পুনরুদ্ধার সম্পন্ন হয়েছে।");
  }catch(err){alert("রিস্টোর করা যায়নি: "+(err.message||String(err)))}finally{input.value=""}
 }
-function openFinancialAssistant(){const panel=$("financialAssistantNotice");if(panel){panel.classList.add("open");document.body.style.overflow="hidden"}}
-function closeFinancialAssistant(){const panel=$("financialAssistantNotice");if(panel){panel.classList.remove("open");document.body.style.overflow=""}}
+let financialAssistantSocket=null,financialAssistantMicStream=null,financialAssistantMicContext=null,financialAssistantOutputContext=null,financialAssistantProcessor=null,financialAssistantMicSource=null,financialAssistantNextPlayTime=0,financialAssistantStarting=false;
+function financialAssistantStatus(text){const el=$("financialAssistantStatus");if(el)el.textContent=text}
+function financialAssistantAddMessage(text,who){const box=$("financialAssistantTranscript");if(!box||!text)return;const empty=box.querySelector(".financial-assistant-empty");if(empty)empty.remove();const el=document.createElement("div");el.className="financial-assistant-message "+who;el.textContent=text;box.appendChild(el);box.scrollTop=box.scrollHeight}
+function openFinancialAssistant(){const panel=$("financialAssistantNotice");if(panel){panel.classList.add("open");document.body.style.overflow="";financialAssistantStatus("কথা শুরু করতে নিচের বোতাম চাপুন।")}}
+function closeFinancialAssistant(){stopFinancialAssistant();const panel=$("financialAssistantNotice");if(panel){panel.classList.remove("open");document.body.style.overflow=""}}
+function financialAssistantBase64(bytes){let binary="";const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(binary)}
+function financialAssistantDownsample(float32,inputRate,targetRate){if(inputRate===targetRate)return float32;const ratio=inputRate/targetRate;const length=Math.floor(float32.length/ratio);const result=new Float32Array(length);for(let i=0;i<length;i++){const start=Math.floor(i*ratio),end=Math.min(Math.floor((i+1)*ratio),float32.length);let sum=0;for(let j=start;j<end;j++)sum+=float32[j];result[i]=sum/Math.max(1,end-start)}return result}
+function financialAssistantPcm16(float32){const buffer=new ArrayBuffer(float32.length*2),view=new DataView(buffer);for(let i=0;i<float32.length;i++){const sample=Math.max(-1,Math.min(1,float32[i]));view.setInt16(i*2,sample<0?sample*0x8000:sample*0x7fff,true)}return new Uint8Array(buffer)}
+function financialAssistantPlayAudio(base64){try{const binary=atob(base64),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);const samples=new Int16Array(bytes.buffer,bytes.byteOffset,Math.floor(bytes.byteLength/2));if(!financialAssistantOutputContext)financialAssistantOutputContext=new (window.AudioContext||window.webkitAudioContext)();const audio=financialAssistantOutputContext;const buffer=audio.createBuffer(1,samples.length,24000),channel=buffer.getChannelData(0);for(let i=0;i<samples.length;i++)channel[i]=samples[i]/32768;const source=audio.createBufferSource();source.buffer=buffer;source.connect(audio.destination);const startAt=Math.max(audio.currentTime,financialAssistantNextPlayTime);source.start(startAt);financialAssistantNextPlayTime=startAt+buffer.duration}catch(error){console.warn("Assistant audio playback:",error)}}
+async function startFinancialAssistant(){if(financialAssistantStarting||financialAssistantSocket)return;financialAssistantStarting=true;const start=$("financialAssistantStart");if(start)start.disabled=true;financialAssistantStatus("নিরাপদ AI সংযোগ তৈরি হচ্ছে...");try{
+ if(!navigator.mediaDevices?.getUserMedia)throw new Error("এই ব্রাউজারে মাইক্রোফোন সুবিধা পাওয়া যাচ্ছে না।");
+ const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError||!session?.access_token)throw new Error("লগইন সেশন পাওয়া যায়নি। আবার লগইন করুন।");
+ const response=await fetch(SUPABASE_URL+"/functions/v1/financial-assistant-token",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:"{}"});
+ const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||"AI সংযোগ তৈরি করা যায়নি।");
+ const wsUrl="wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token="+encodeURIComponent(payload.token);
+ const socket=new WebSocket(wsUrl);financialAssistantSocket=socket;
+ socket.onopen=()=>{socket.send(JSON.stringify({setup:{model:"models/"+payload.model,generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Kore"}}}},inputAudioTranscription:{},outputAudioTranscription:{}}}));financialAssistantStatus("AI-এর সঙ্গে সংযোগ হচ্ছে...")};
+ socket.onmessage=async event=>{let data;try{data=JSON.parse(event.data)}catch(e){return}
+  if(data.setupComplete){financialAssistantStatus("সংযুক্ত। এখন স্বাভাবিকভাবে কথা বলুন।");try{financialAssistantMicStream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});financialAssistantMicContext=new (window.AudioContext||window.webkitAudioContext)();await financialAssistantMicContext.resume();financialAssistantOutputContext=financialAssistantOutputContext||new (window.AudioContext||window.webkitAudioContext)();await financialAssistantOutputContext.resume();financialAssistantMicSource=financialAssistantMicContext.createMediaStreamSource(financialAssistantMicStream);financialAssistantProcessor=financialAssistantMicContext.createScriptProcessor(4096,1,1);const mute=financialAssistantMicContext.createGain();mute.gain.value=0;financialAssistantMicSource.connect(financialAssistantProcessor);financialAssistantProcessor.connect(mute);mute.connect(financialAssistantMicContext.destination);financialAssistantProcessor.onaudioprocess=e=>{if(financialAssistantSocket!==socket||socket.readyState!==WebSocket.OPEN)return;const down=financialAssistantDownsample(e.inputBuffer.getChannelData(0),financialAssistantMicContext.sampleRate,16000);const pcm=financialAssistantPcm16(down);socket.send(JSON.stringify({realtimeInput:{audio:{mimeType:"audio/pcm;rate=16000",data:financialAssistantBase64(pcm)}}}))};const stop=$("financialAssistantStop");if(stop)stop.disabled=false;const start=$("financialAssistantStart");if(start){start.disabled=false;start.textContent="🎙️ কথা বলা চলছে"}}
+   catch(error){financialAssistantStatus(error.message||"মাইক্রোফোন চালু করা যায়নি।");stopFinancialAssistant()}}
+  const server=data.serverContent||{};
+  if(server.inputTranscription?.text)financialAssistantAddMessage(server.inputTranscription.text,"user");
+  if(server.outputTranscription?.text)financialAssistantAddMessage(server.outputTranscription.text,"ai");
+  const parts=server.modelTurn?.parts||[];for(const part of parts){const inline=part.inlineData||part.inline_data;if(inline?.data&&String(inline.mimeType||inline.mime_type||"").includes("audio"))financialAssistantPlayAudio(inline.data);if(part.text)financialAssistantAddMessage(part.text,"ai")}
+  if(server.turnComplete)financialAssistantStatus("শুনছি... কথা চালিয়ে যান।");
+ };
+ socket.onerror=()=>{financialAssistantStatus("AI সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।")};
+ socket.onclose=()=>{if(financialAssistantSocket===socket){financialAssistantSocket=null;financialAssistantCleanupAudio();const start=$("financialAssistantStart");if(start){start.disabled=false;start.textContent="🎙️ আবার কথা বলুন"}const stop=$("financialAssistantStop");if(stop)stop.disabled=true;if($("financialAssistantStatus")?.textContent==="শুনছি... কথা চালিয়ে যান।")financialAssistantStatus("সংযোগ বন্ধ হয়েছে। আবার শুরু করতে পারেন।")}};
+ }catch(error){financialAssistantStatus(error.message||"AI সংযোগ তৈরি করা যায়নি।");const start=$("financialAssistantStart");if(start)start.disabled=false}finally{financialAssistantStarting=false}}
+function financialAssistantCleanupAudio(){if(financialAssistantProcessor){financialAssistantProcessor.onaudioprocess=null;try{financialAssistantProcessor.disconnect()}catch(e){}financialAssistantProcessor=null}if(financialAssistantMicSource){try{financialAssistantMicSource.disconnect()}catch(e){}financialAssistantMicSource=null}if(financialAssistantMicStream){financialAssistantMicStream.getTracks().forEach(track=>track.stop());financialAssistantMicStream=null}if(financialAssistantMicContext){financialAssistantMicContext.close().catch(()=>{});financialAssistantMicContext=null}}
+function stopFinancialAssistant(){const socket=financialAssistantSocket;financialAssistantSocket=null;if(socket&&socket.readyState<2){socket.onclose=null;socket.close()}financialAssistantCleanupAudio();if(financialAssistantOutputContext){financialAssistantOutputContext.close().catch(()=>{});financialAssistantOutputContext=null}financialAssistantNextPlayTime=0;const start=$("financialAssistantStart"),stop=$("financialAssistantStop");if(start){start.disabled=false;start.textContent="🎙️ আবার কথা বলুন"}if(stop)stop.disabled=true}
+function sendFinancialAssistantText(event){event.preventDefault();const input=$("financialAssistantText"),textValue=(input?.value||"").trim();if(!textValue)return;if(!financialAssistantSocket||financialAssistantSocket.readyState!==WebSocket.OPEN){financialAssistantStatus("আগে ‘কথা বলা শুরু করুন’ চাপুন।");return}financialAssistantAddMessage(textValue,"user");financialAssistantSocket.send(JSON.stringify({clientContent:{turns:[{role:"user",parts:[{text:textValue}]}],turnComplete:true}}));input.value=""}
+
 function pageShell(title,body){
  $("pageExtra").innerHTML=body;
 }
