@@ -640,7 +640,7 @@ body.app-active #mobileMenuToggle{display:flex!important}
 .app-page-back{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);font-size:25px;font-weight:500;line-height:1;cursor:pointer;box-shadow:none}
 .app-page-back:active{transform:scale(.92);background:color-mix(in srgb,var(--green) 12%,transparent)}
 .app-page-back:disabled{opacity:.42;cursor:default}
-.app-page-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}.app-page-refresh{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--green);font-size:21px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0000000b}.app-page-refresh:active{transform:scale(.92)}.app-page-refresh:disabled{opacity:.55;cursor:wait}.app-page-refresh.refreshing svg{animation:pageRefreshSpin .75s linear infinite}@keyframes pageRefreshSpin{to{transform:rotate(360deg)}}
+.app-page-controls{display:flex;align-items:center;justify-content:flex-start;width:100%}
 @media(max-width:760px){#pageBackControl{margin:0 0 7px}.app-page-back{flex-basis:28px;width:28px;height:28px;font-size:23px}}
 
 
@@ -1981,7 +1981,7 @@ function goBackPage(){
  const previous=appPageHistory.pop();
  showPage(previous,null,{skipHistory:true});
 }
-async function reloadCurrentPage(button){if(!currentUser||!currentFamily||button?.disabled)return;const page=activeAppPage;if(button){button.disabled=true;button.classList.add("refreshing");button.setAttribute("aria-label","রিফ্রেশ হচ্ছে");}try{if(page==="overview"||page==="transactions"||page==="budgets"){await loadData();await showPage(page,null,{skipHistory:true,dataAlreadyLoaded:true});}else{await showPage(page,null,{skipHistory:true});}}catch(error){console.error("Page refresh failed:",error);alert("পেইজ রিফ্রেশ করা যায়নি। আবার চেষ্টা করুন।");}finally{if(button){button.disabled=false;button.classList.remove("refreshing");button.setAttribute("aria-label","এই পেইজ রিফ্রেশ করুন");}}}
+
 async function showPage(page,btn,options={}){
  return await renderAppPage(page,btn,options);
 }
@@ -1997,8 +1997,8 @@ async function renderAppPage(page,btn,options={}){
  $("dashboardContent").classList.toggle("overview-active",page==="overview");
  const backControl=$("pageBackControl");
  if(backControl){
-  backControl.innerHTML='<div class="app-page-controls">'+(page==="overview"?'':'<button type="button" class="app-page-back" onclick="goBackPage()" aria-label="পূর্বের পেইজে ফিরে যান" title="পেছনে যান">‹</button>')+'<button type="button" class="app-page-refresh" onclick="reloadCurrentPage(this)" aria-label="এই পেইজ রিফ্রেশ করুন" title="রিফ্রেশ"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg></button></div>';
-  backControl.style.display="flex";
+  backControl.innerHTML=page==="overview"?"":'<div class="app-page-controls"><button type="button" class="app-page-back" onclick="goBackPage()" aria-label="পূর্বের পেইজে ফিরে যান" title="পেছনে যান">‹</button></div>';
+  backControl.style.display=page==="overview"?"none":"flex";
   const backButton=backControl.querySelector(".app-page-back");
   if(backButton){backButton.disabled=appPageHistory.length===0;backButton.setAttribute("aria-label",appPageHistory.length?"পূর্বের পেইজে ফিরে যান":"এটি প্রথম পেইজ");}
  }
