@@ -1167,6 +1167,18 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 
 /* Larger text for the currently selected default month */
 .overview-period-control select#overviewPeriod{font-size:17px!important;font-weight:750!important}
+
+/* Align custom dropdown arrow neatly inside the right edge */
+#dashboardContent .month-select-wrap{position:relative}
+#dashboardContent .month-select-wrap:after{
+ right:7px!important;top:50%!important;transform:translateY(-50%)!important;
+ width:28px!important;height:28px!important;border-radius:8px!important
+}
+#dashboardContent .month-select-wrap:before{
+ right:18px!important;top:50%!important;transform:translateY(-65%) rotate(45deg)!important;
+ z-index:2
+}
+#dashboardContent .overview-period-control select#overviewPeriod{padding-right:52px!important}
 </style>
 </head>
 <body class="light">
