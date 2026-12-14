@@ -1092,7 +1092,7 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 #dashboardContent .page-shortcut .quick-icon{background:transparent!important;border-radius:0!important}
 #dashboardContent .page-shortcut .quick-icon svg{width:48px;height:48px;display:block}
 \n.quick-amounts{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 14px}.quick-amounts button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:700;min-width:52px;text-align:center}.quick-amounts button:active{background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:var(--green)}.quick-amounts button.clear-amount{color:var(--danger,#d64545);border-color:color-mix(in srgb,var(--danger,#d64545) 40%,var(--line));font-weight:800}#txAmount{width:100%;max-width:none;display:block;box-sizing:border-box}
-.tx-modal-title{text-align:center;margin:0 0 18px;font-size:20px;font-weight:800;line-height:1.4}.tx-modal-heading{position:relative;display:flex;align-items:center;justify-content:center;min-height:42px;margin:0 0 14px}.tx-modal-heading .tx-modal-title{margin:0;text-align:center;width:100%;padding:0 42px}.tx-modal-heading .app-page-back{position:absolute;left:0;top:7px}\n</style>
+.tx-modal-title{text-align:center;margin:0 0 18px;font-size:20px;font-weight:800;line-height:1.4}.tx-modal-shell{width:min(440px,100%);display:flex;flex-direction:column;align-items:stretch}.tx-modal-heading{position:relative;display:flex;align-items:center;justify-content:center;min-height:36px;margin:0 0 9px;padding:0 4px}.tx-modal-heading .tx-modal-title{margin:0;text-align:center;width:100%;padding:0 42px;font-size:18px}.tx-modal-heading .app-page-back{position:absolute;left:0;top:3px}\n</style>
 
 <script>
 (function(){
@@ -1341,8 +1341,9 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
  </div>
 </div>
 
-<div class="modal" id="txModal"><div class="modalbox">
+<div class="modal" id="txModal"><div class="tx-modal-shell">
  <div class="tx-modal-heading"><button type="button" class="app-page-back" onclick="closeTx()" aria-label="পেছনে যান" title="পেছনে যান">‹</button><h3 id="txModalTitle" class="tx-modal-title">নতুন ব্যয় যোগ করুন</h3></div>
+ <div class="modalbox">
  <form id="txForm"><input id="txType" type="hidden" value="expense">
  <label>পরিমাণ (৳)</label><input id="txAmount" type="number" min="1" step="0.01" required><div class="quick-amounts" aria-label="দ্রুত পরিমাণ যোগ করুন"><button type="button" onclick="addQuickAmount(100)">১০০</button><button type="button" onclick="addQuickAmount(500)">৫০০</button><button type="button" onclick="addQuickAmount(1000)">১০০০</button><button type="button" onclick="addQuickAmount(5000)">৫০০০</button><button type="button" class="clear-amount" onclick="clearQuickAmount()">মুছুন</button></div>
  <label>খাত</label><input id="txCategory" placeholder="যেমন: বাজার, বেতন, বাসা ভাড়া" required>
@@ -1350,7 +1351,7 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
  <label>অ্যাকাউন্ট (ঐচ্ছিক)</label><select id="txAccount"><option value="">সাধারণ হিসাব</option></select>
  <label>তারিখ</label><input id="txDate" type="date" required>
  <button class="primary" type="submit">সংরক্ষণ করুন</button><button class="ghost" type="button" style="width:100%;margin-top:9px" onclick="closeTx()">বাতিল</button><div id="txMessage" class="message"></div></form>
- </div></div>
+ </div></div></div>
 
 <script>
 const SUPABASE_URL="https://cfwawizlncxdicjvngfw.supabase.co";
@@ -1906,7 +1907,11 @@ function installAppBackNavigation(){
  window.addEventListener("popstate",function(){
   if(transactionClosePending){transactionClosePending=false;return;}
   const transactionModal=$("txModal");
-  if(transactionModal&&transactionModal.style.display==="flex"){transactionModal.style.display="none";return;}
+  if(transactionModal&&transactionModal.style.display==="flex"){
+   transactionModal.style.display="none";
+   if(activeAppPage!=="overview"){appPageHistory.length=0;showPage("overview",document.querySelector('.side button[data-page="overview"]'),{skipHistory:true,fromPopstate:true});}
+   return;
+  }
   const dashboard=$("dashboardContent");
   if(!dashboard||dashboard.style.display==="none")return;
   if(appPageHistory.length){const previous=appPageHistory.pop();showPage(previous,null,{skipHistory:true,fromPopstate:true});}
@@ -1915,7 +1920,7 @@ function installAppBackNavigation(){
 }
 function goDashboardHome(){if(!document.body.classList.contains("app-active")||!currentUser||!currentFamily)return;appPageHistory=[];showPage("overview",document.querySelector('.side button[data-page="overview"]'),{skipHistory:true})}
 function goBackPage(){
- if(!appPageHistory.length)return;
+ if(!appPageHistory.length){goDashboardHome();return;}
  const previous=appPageHistory.pop();
  showPage(previous,null,{skipHistory:true});
 }
