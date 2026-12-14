@@ -869,6 +869,17 @@ body:not(.app-active) #authView .login-brand-lockup small{
 }
 \n\n/* Decorative Bengali motto below the dashboard header */\n.dashboard-motto{display:flex;justify-content:center;align-items:center;text-align:center;margin:-9px 0 13px;padding:0 8px;color:var(--green);}\n.dashboard-motto span{display:inline-block;font-family:"Noto Serif Bengali","Noto Serif",serif;font-size:clamp(15px,3.5vw,19px);font-weight:700;font-style:italic;letter-spacing:.1px;line-height:1.7;text-shadow:0 2px 12px color-mix(in srgb,var(--green) 20%,transparent);transform:rotate(-1deg);}\n@media(max-width:380px){.dashboard-motto{margin:-9px 0 10px}.dashboard-motto span{font-size:14px;}}\n
 
+
+/* bKash-inspired standalone income/expense shortcuts */
+#dashboardContent .quick-bkash-action{min-height:112px!important;padding:10px 5px 8px!important;gap:8px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;border:1px solid transparent!important;border-radius:16px!important;background:transparent!important;box-shadow:none!important;text-align:center!important}
+#dashboardContent .quick-bkash-action:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--line) 75%,transparent)!important;background:color-mix(in srgb,var(--panel) 55%,transparent)!important;box-shadow:none!important}
+#dashboardContent .quick-bkash-action .quick-icon{display:grid!important;place-items:center!important;width:58px!important;height:58px!important;padding:0!important;border-radius:17px!important;background:transparent!important}
+#dashboardContent .quick-bkash-action .quick-icon svg{display:block;width:58px;height:58px}
+#dashboardContent .quick-bkash-action b{display:block!important;margin:0!important;font-size:14px!important;font-weight:800!important;line-height:1.4!important;text-align:center!important}
+#dashboardContent .quick-bkash-action small{display:none!important}
+@media(max-width:760px){#dashboardContent .quick-menu{grid-template-columns:repeat(4,minmax(0,1fr))}#dashboardContent .quick-bkash-action{min-height:100px!important;padding:7px 2px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important}#dashboardContent .quick-bkash-action .quick-icon{grid-row:auto;width:52px!important;height:52px!important}#dashboardContent .quick-bkash-action .quick-icon svg{width:52px;height:52px}#dashboardContent .quick-bkash-action b{align-self:center!important;font-size:12px!important;text-align:center!important}}
+@media(max-width:380px){#dashboardContent .quick-bkash-action .quick-icon,#dashboardContent .quick-bkash-action .quick-icon svg{width:46px!important;height:46px!important}#dashboardContent .quick-bkash-action b{font-size:11px!important}}
+
 /* Premium smart-finance dashboard refresh — presentation only */
 #app{--finance-ink:#10243a;--finance-emerald:#0aa77b;--finance-mint:#d8fff0}
 #app .content{background:transparent}
@@ -1300,8 +1311,8 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
      </button>
      <div class="overview-block-heading"><div><span class="overview-eyebrow">QUICK ACTIONS</span><h3>দ্রুত কাজ</h3></div><small>প্রয়োজনীয় কাজ এক ট্যাপে</small></div>
      <div class="quick-menu">
-      <button class="quick-tile tile-income" onclick="openTx('income')"><span class="quick-icon">＋</span><b>আয় যোগ করুন</b><small>নতুন আয়ের হিসাব</small></button>
-      <button class="quick-tile tile-expense" onclick="openTx('expense')"><span class="quick-icon">−</span><b>ব্যয় যোগ করুন</b><small>খরচের হিসাব রাখুন</small></button>
+      <button class="quick-tile tile-income quick-bkash-action" onclick="openTx('income')" aria-label="আয় যোগ করুন"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="9" y="17" width="46" height="34" rx="8" fill="#0aa77b"/><path d="M13 23h38a5 5 0 0 1 5 5v4H42a7 7 0 0 0 0 14h14v-1a6 6 0 0 1-6 6H17a8 8 0 0 1-8-8V25a8 8 0 0 1 4-7" fill="#087f65"/><path d="M43 32h13v14H43a7 7 0 0 1 0-14Z" fill="#d8fff0"/><circle cx="44" cy="39" r="2.5" fill="#087f65"/><circle cx="48" cy="12" r="10" fill="#d8fff0"/><path d="M48 6v12M42 12h12" stroke="#087f65" stroke-width="3.5" stroke-linecap="round"/></svg></span><b>আয় যোগ করুন</b></button>
+      <button class="quick-tile tile-expense quick-bkash-action" onclick="openTx('expense')" aria-label="ব্যয় যোগ করুন"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="9" y="17" width="46" height="34" rx="8" fill="#e45b68"/><path d="M13 23h38a5 5 0 0 1 5 5v4H42a7 7 0 0 0 0 14h14v-1a6 6 0 0 1-6 6H17a8 8 0 0 1-8-8V25a8 8 0 0 1 4-7" fill="#c84455"/><path d="M43 32h13v14H43a7 7 0 0 1 0-14Z" fill="#ffe5e8"/><circle cx="44" cy="39" r="2.5" fill="#c84455"/><circle cx="48" cy="12" r="10" fill="#ffe5e8"/><path d="M42 12h12" stroke="#c84455" stroke-width="3.5" stroke-linecap="round"/></svg></span><b>ব্যয় যোগ করুন</b></button>
       <button class="quick-tile tile-history" onclick="showPage('transactions',document.querySelector('[data-page=transactions]'))"><span class="quick-icon">⇄</span><b>লেনদেন</b><small>সব হিসাব একসাথে</small></button>
       <button class="quick-tile tile-budget" onclick="showPage('budgets',document.querySelector('[data-page=budgets]'))"><span class="quick-icon">▦</span><b>বাজেট</b><small>বাজেট বিভাগ</small></button>
      </div>
