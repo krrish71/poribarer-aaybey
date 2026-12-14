@@ -1105,7 +1105,28 @@ body.auth-checking #appLoadingOverlay{
  background-color:var(--bg)!important;
  background-image:none!important;
 }
-\n/* Prevent visible layout shifts while the saved page and its data are restored on reload. */\nbody.app-initializing #app{visibility:hidden!important;}\n</style>
+\n/* Prevent visible layout shifts while the saved page and its data are restored on reload. */\nbody.app-initializing #app{visibility:hidden!important;}\n
+
+/* CSS rules moved back inside the document style block. */
+/* Keep the period label and month/year selector aligned after reload on mobile. */
+html.mobile-device #dashboardContent.overview-active .overview-period-control{
+ min-width:0!important;width:158px!important;max-width:158px!important;
+ flex:0 0 158px!important;align-items:center!important;text-align:center!important;
+}
+html.mobile-device #dashboardContent.overview-active .overview-period-control span{
+ display:block!important;width:100%!important;text-align:center!important;
+}
+html.mobile-device #dashboardContent.overview-active .overview-period-combined{
+ display:flex!important;width:158px!important;max-width:158px!important;
+ box-sizing:border-box!important;justify-content:center!important;
+}
+html.mobile-device #dashboardContent.overview-active .overview-period-month select{
+ width:96px!important;min-width:96px!important;transform:none!important;
+}
+html.mobile-device #dashboardContent.overview-active .overview-period-year select{
+ width:48px!important;min-width:48px!important;transform:none!important;
+}
+</style>
 
 <script>
 (function(){
@@ -2056,23 +2077,3 @@ db.auth.onAuthStateChange((event,session)=>{if(session?.user){setTimeout(()=>ope
 
 </body>
 </html>
-
-
-/* Keep the period label and month/year selector aligned after reload on mobile. */
-html.mobile-device #dashboardContent.overview-active .overview-period-control{
- min-width:0!important;width:158px!important;max-width:158px!important;
- flex:0 0 158px!important;align-items:center!important;text-align:center!important;
-}
-html.mobile-device #dashboardContent.overview-active .overview-period-control span{
- display:block!important;width:100%!important;text-align:center!important;
-}
-html.mobile-device #dashboardContent.overview-active .overview-period-combined{
- display:flex!important;width:158px!important;max-width:158px!important;
- box-sizing:border-box!important;justify-content:center!important;
-}
-html.mobile-device #dashboardContent.overview-active .overview-period-month select{
- width:96px!important;min-width:96px!important;transform:none!important;
-}
-html.mobile-device #dashboardContent.overview-active .overview-period-year select{
- width:48px!important;min-width:48px!important;transform:none!important;
-}
