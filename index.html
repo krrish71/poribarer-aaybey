@@ -1674,14 +1674,24 @@ function showAuth(){document.body.classList.remove("auth-checking","app-active")
 async function brandGoHome(){if(!currentUser){showAuth();return}if(!currentFamily){await loadFamily();return}const homeButton=document.querySelector('.side button[data-page="overview"]');await showPage("overview",homeButton)}
 let appInitPromise=null,appInitUserId=null,appReadyUserId=null;
 async function showApp(user){if(!user)return;document.body.classList.remove("auth-checking");if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;appInitUserId=user.id;const initPromise=(async()=>{currentUser=user;document.body.classList.add("app-active","app-initializing");$("authView").style.display="none";$("app").style.display="block";try{await loadFamily();appReadyUserId=user.id}finally{document.body.classList.remove("app-initializing")}})();appInitPromise=initPromise;try{return await initPromise}finally{if(appInitPromise===initPromise){appInitPromise=null;appInitUserId=null}}}
+async function queryWithTimeout(query,label="তথ্য",timeoutMs=7000){
+ let timer;
+ try{
+  return await Promise.race([
+   query,
+   new Promise(resolve=>{timer=setTimeout(()=>resolve({data:null,error:{message:label+" আনতে বেশি সময় লাগছে। সংরক্ষিত তথ্য দেখানো হচ্ছে।"}}),timeoutMs)})
+  ]);
+ }catch(error){return {data:null,error:{message:error?.message||label+" লোড হয়নি।"}}}
+ finally{if(timer)clearTimeout(timer)}
+}
 async function loadFamily(){ $("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");
-let memberResult=await db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle();
+let memberResult=await queryWithTimeout(db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle(),"পরিবারের সদস্য",7000);
 let member=memberResult.data;
 if(!memberResult.error&&member){await offlineStoreSet("auth:"+currentUser.id+":member",member)}
 if(memberResult.error||!member)member=await offlineStoreGet("auth:"+currentUser.id+":member");
 if(!member){if(memberResult.error){msg("familyMessage","পরিবারের তথ্য অফলাইনে পাওয়া যায়নি। প্রথমবার লগইন ও Sync করতে ইন্টারনেট প্রয়োজন।","error")}else{$("familySetup").classList.remove("hide");$("dashboardContent").classList.add("hide")}return}
 currentMember=member;
-let familyResult=await db.from("families").select("id,name").eq("id",member.family_id).maybeSingle();
+let familyResult=await queryWithTimeout(db.from("families").select("id,name").eq("id",member.family_id).maybeSingle(),"পরিবারের তথ্য",7000);
 let family=familyResult.data;
 if(!familyResult.error&&family)await offlineStoreSet("family:"+member.family_id+":info",family);
 if(familyResult.error||!family)family=await offlineStoreGet("family:"+member.family_id+":info");
@@ -1728,18 +1738,18 @@ async function loadData(){
   renderOverview(currentOverviewPeriod());
   return;
  }
- const {data,error}=await db.from("transactions").select("id,type,amount,category,description,transaction_date,account_id,member_id").eq("family_id",currentFamily.id).order("transaction_date",{ascending:false});
+ const {data,error}=await queryWithTimeout(db.from("transactions").select("id,type,amount,category,description,transaction_date,account_id,member_id").eq("family_id",currentFamily.id).order("transaction_date",{ascending:false}),"লেনদেন",7000);
  if(error){
   const cached=await offlineStoreGet(cacheKey);
   if(cached){transactions=cached;console.warn("লেনদেন অফলাইন ক্যাশ থেকে দেখানো হচ্ছে।")}
   else{msg("txMessage","লেনদেন লোড হয়নি: "+error.message,"error");transactions=[]}
  }else{transactions=data||[];await offlineStoreSet(cacheKey,transactions)}
  await refreshModules();
- const {data:memberRows,error:memberError}=await db.from("family_members").select("id,member_name").eq("family_id",currentFamily.id).order("created_at");
+ const {data:memberRows,error:memberError}=await queryWithTimeout(db.from("family_members").select("id,member_name").eq("family_id",currentFamily.id).order("created_at"),"সদস্যের তালিকা",7000);
  if(!memberError){familyMembers=memberRows||[];await offlineStoreSet("family:"+currentFamily.id+":members",familyMembers)}
  else familyMembers=(await offlineStoreGet("family:"+currentFamily.id+":members"))||[];
  const monthStart=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1));
- const {data:budgetRows,error:budgetError}=await db.from("budgets").select("*").eq("family_id",currentFamily.id).eq("month",monthStart).order("category");
+ const {data:budgetRows,error:budgetError}=await queryWithTimeout(db.from("budgets").select("*").eq("family_id",currentFamily.id).eq("month",monthStart).order("category"),"বাজেট",7000);
  if(!budgetError){budgets=budgetRows||[];await offlineStoreSet("family:"+currentFamily.id+":budgets",budgets)}
  else budgets=(await offlineStoreGet("family:"+currentFamily.id+":budgets"))||[];
  renderOverview($("overviewPeriod")?.value||"month");
@@ -1829,11 +1839,11 @@ async function refreshModules(){
  }
  const tables=["accounts","debts","savings_goals","salary_templates","salary_entries"];
  const requests=await Promise.all([
-  db.from("accounts").select("*").eq("family_id",currentFamily.id).order("created_at"),
-  db.from("debts").select("*").eq("family_id",currentFamily.id).order("created_at",{ascending:false}),
-  db.from("savings_goals").select("*").eq("family_id",currentFamily.id).order("created_at",{ascending:false}),
-  db.from("salary_templates").select("*").eq("family_id",currentFamily.id).eq("active",true),
-  db.from("salary_entries").select("*").eq("family_id",currentFamily.id).order("salary_month",{ascending:false})
+  queryWithTimeout(db.from("accounts").select("*").eq("family_id",currentFamily.id).order("created_at"),"অ্যাকাউন্ট"),
+  queryWithTimeout(db.from("debts").select("*").eq("family_id",currentFamily.id).order("created_at",{ascending:false}),"ধার-দেনা"),
+  queryWithTimeout(db.from("savings_goals").select("*").eq("family_id",currentFamily.id).order("created_at",{ascending:false}),"সঞ্চয়"),
+  queryWithTimeout(db.from("salary_templates").select("*").eq("family_id",currentFamily.id).eq("active",true),"বেতনের সেটিং"),
+  queryWithTimeout(db.from("salary_entries").select("*").eq("family_id",currentFamily.id).order("salary_month",{ascending:false}),"বেতনের হিসাব")
  ]);
  const targets=["accounts","debts","savings","salaryTemplates","salaryEntries"];
  for(let i=0;i<requests.length;i++){
@@ -2098,7 +2108,7 @@ async function renderAppPage(page,btn,options={}){
 
 async function openAuthenticatedApp(user){try{await showApp(user)}catch(error){console.error("Dashboard initialization failed:",error);const message="লগইন হয়েছে, কিন্তু Dashboard লোড হয়নি: "+(error?.message||"অজানা সমস্যা");const target=$("familyMessage")||$("authMessage");if(target)msg(target.id,message,"error");document.body.classList.add("app-active");$("authView").style.display="none";$("app").style.display="block"}}
 db.auth.onAuthStateChange((event,session)=>{if(session?.user){setTimeout(()=>openAuthenticatedApp(session.user),0)}else if(event==="SIGNED_OUT"){setTimeout(async()=>{try{const check=await db.auth.getSession();if(check.data?.session?.user){await openAuthenticatedApp(check.data.session.user);return}appReadyUserId=null;appInitPromise=null;appInitUserId=null;currentUser=null;currentFamily=null;currentMember=null;showAuth()}catch(error){console.warn("Auth state recheck failed:",error)}},350)}});
-(async()=>{try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data?.session?.user)await openAuthenticatedApp(data.session.user);else showAuth()}catch(error){console.error("Startup auth check failed:",error);showAuth();msg("authMessage","লগইন সেশন যাচাই করা যায়নি: "+(error?.message||"ইন্টারনেট সংযোগ পরীক্ষা করুন"),"error")}})();
+(async()=>{let timer;try{const result=await Promise.race([db.auth.getSession(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error("সেশন যাচাই করতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার খুলুন।")),10000)})]);if(result.error)throw result.error;if(result.data?.session?.user)await openAuthenticatedApp(result.data.session.user);else showAuth()}catch(error){console.error("Startup auth check failed:",error);showAuth();msg("authMessage",error?.message||"লগইন সেশন যাচাই করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।","error")}finally{if(timer)clearTimeout(timer)}})();
 </script>
 
 </body>
