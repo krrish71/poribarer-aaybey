@@ -91,8 +91,15 @@ Deno.serve(async (req: Request) => {
     });
     const tokenData = await tokenRes.json();
     if (!tokenRes.ok || !tokenData?.name) {
-      console.error("Gemini token provisioning failed", tokenData);
-      return json({ error: "Gemini সংযোগ তৈরি করা যায়নি। API Key ও Gemini API সক্রিয় আছে কি না যাচাই করুন।" }, 502);
+      const upstream = tokenData?.error || {};
+      const upstreamCode = String(upstream.status || upstream.code || "UNKNOWN").slice(0, 80);
+      const upstreamMessage = String(upstream.message || "Gemini token service returned no token").slice(0, 350);
+      console.error("Gemini token provisioning failed", { httpStatus: tokenRes.status, code: upstreamCode, message: upstreamMessage });
+      let hint = "Gemini সংযোগ ব্যর্থ হয়েছে।";
+      if (tokenRes.status === 401 || tokenRes.status === 403) hint = "Gemini API Key গ্রহণ করা হয়নি বা API অনুমতি নেই।";
+      else if (tokenRes.status === 429) hint = "Gemini API-এর ব্যবহারসীমা বা কোটা শেষ হয়েছে।";
+      else if (tokenRes.status === 400) hint = "Gemini token request-এর মডেল বা কনফিগারেশন গ্রহণ করেনি।";
+      return json({ error: hint + " (" + upstreamCode + "): " + upstreamMessage, diagnostic: { httpStatus: tokenRes.status, code: upstreamCode } }, 502);
     }
     return json({ token: tokenData.name, model: MODEL, expiresAt: tokenData.expireTime || null });
   } catch (error) {
