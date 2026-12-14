@@ -1086,44 +1086,11 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 }
 #financialAssistantAvatar{animation:none!important}
 
-/* Hamburger menu: app pages displayed as icon shortcuts */
-@media(max-width:760px){
- #mainNavigation.side,#mainNavigation.side.mobile-menu-open{
-  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-content:flex-start!important;align-items:stretch!important;gap:9px!important;
- }
- #mainNavigation.side::before{flex:0 0 100%!important;width:100%!important}
- #mainNavigation.side button[data-page]:not([data-page="overview"]):not([data-page="settings"]){
-  display:flex!important;flex:0 0 calc((100% - 18px)/3)!important;width:calc((100% - 18px)/3)!important;max-width:calc((100% - 18px)/3)!important;min-width:0!important;
-  height:91px!important;min-height:91px!important;padding:8px 3px!important;margin:0!important;
-  flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;
-  border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card)!important;
-  text-align:center!important;white-space:normal!important;font-size:12px!important;font-weight:700!important;line-height:1.25!important;
- }
- #mainNavigation.side button[data-page]:not([data-page="overview"]):not([data-page="settings"])::before{
-  display:flex!important;flex:0 0 43px!important;width:43px!important;height:43px!important;
-  align-items:center!important;justify-content:center!important;border-radius:13px!important;
-  font-size:25px!important;line-height:1!important;background:color-mix(in srgb,var(--green) 13%,var(--panel))!important;color:var(--green)!important;
- }
- #mainNavigation.side button[data-page="transactions"]::before{background:#e4f7ef!important;color:#079568!important}
- #mainNavigation.side button[data-page="budgets"]::before{background:#fff3df!important;color:#d58a16!important}
- #mainNavigation.side button[data-page="accounts"]::before{background:#e8efff!important;color:#4775d1!important}
- #mainNavigation.side button[data-page="debts"]::before{background:#ffe9eb!important;color:#d94f61!important}
- #mainNavigation.side button[data-page="savings"]::before{background:#e8f7ed!important;color:#26965c!important}
- #mainNavigation.side button[data-page="salary"]::before{background:#f2eaff!important;color:#8755c7!important}
- #mainNavigation.side button[data-page="reports"]::before{background:#e5f5fb!important;color:#2387a8!important}
- #mainNavigation.side button[data-page="family"]::before{background:#fff0e5!important;color:#c9783b!important}
- #mainNavigation.side button[data-page="overview"],
- #mainNavigation.side button[data-page="settings"],
- #mainNavigation.side button:not([data-page]){
-  flex:0 0 100%!important;width:100%!important;max-width:100%!important;height:46px!important;min-height:46px!important;
-  flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;padding:0 13px!important;
-  border:1px solid transparent!important;background:transparent!important;font-size:15px!important;
- }
- #mainNavigation.side button[data-page="settings"]{margin-top:8px!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-top:8px!important}
- #mainNavigation.side button:not([data-page]){margin-top:0!important}
- #mainNavigation.side button.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 28%,transparent)!important;background:color-mix(in srgb,var(--green) 9%,var(--card))!important}
-}
 
+/* Move app pages from mobile hamburger menu to dashboard shortcuts */
+@media(max-width:760px){#mainNavigation.side button[data-page]:not([data-page="overview"]):not([data-page="settings"]){display:none!important}}
+#dashboardContent .page-shortcut .quick-icon{background:transparent!important;border-radius:0!important}
+#dashboardContent .page-shortcut .quick-icon svg{width:48px;height:48px;display:block}
 </style>
 
 <script>
@@ -1309,14 +1276,6 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
  <div class="layout">
   <nav class="side" id="mainNavigation">
    <button class="active" data-page="overview" onclick="showPage('overview',this)">Overview</button>
-   <button data-page="transactions" onclick="showPage('transactions',this)">লেনদেন</button>
-   <button data-page="budgets" onclick="showPage('budgets',this)">বাজেট</button>
-   <button data-page="accounts" onclick="showPage('accounts',this)">অ্যাকাউন্ট</button>
-   <button data-page="debts" onclick="showPage('debts',this)">ধার-দেনা</button>
-   <button data-page="savings" onclick="showPage('savings',this)">সঞ্চয়</button>
-   <button data-page="salary" onclick="showPage('salary',this)">বেতন</button>
-   <button data-page="reports" onclick="showPage('reports',this)">রিপোর্ট</button>
-   <button data-page="family" onclick="showPage('family',this)">পরিবার</button>
    <button data-page="settings" onclick="showPage('settings',this)">সেটিংস</button>
    <button onclick="logout()">লগআউট</button>
   </nav>
@@ -1361,8 +1320,14 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
      <div class="quick-menu">
       <button class="quick-tile tile-income quick-bkash-action" onclick="openTx('income')" aria-label="আয় যোগ করুন"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="9" y="17" width="46" height="34" rx="8" fill="#0aa77b"/><path d="M13 23h38a5 5 0 0 1 5 5v4H42a7 7 0 0 0 0 14h14v-1a6 6 0 0 1-6 6H17a8 8 0 0 1-8-8V25a8 8 0 0 1 4-7" fill="#087f65"/><path d="M43 32h13v14H43a7 7 0 0 1 0-14Z" fill="#d8fff0"/><circle cx="44" cy="39" r="2.5" fill="#087f65"/><circle cx="48" cy="12" r="10" fill="#d8fff0"/><path d="M48 6v12M42 12h12" stroke="#087f65" stroke-width="3.5" stroke-linecap="round"/></svg></span><b>আয় যোগ করুন</b></button>
       <button class="quick-tile tile-expense quick-bkash-action" onclick="openTx('expense')" aria-label="ব্যয় যোগ করুন"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="9" y="17" width="46" height="34" rx="8" fill="#e45b68"/><path d="M13 23h38a5 5 0 0 1 5 5v4H42a7 7 0 0 0 0 14h14v-1a6 6 0 0 1-6 6H17a8 8 0 0 1-8-8V25a8 8 0 0 1 4-7" fill="#c84455"/><path d="M43 32h13v14H43a7 7 0 0 1 0-14Z" fill="#ffe5e8"/><circle cx="44" cy="39" r="2.5" fill="#c84455"/><circle cx="48" cy="12" r="10" fill="#ffe5e8"/><path d="M42 12h12" stroke="#c84455" stroke-width="3.5" stroke-linecap="round"/></svg></span><b>ব্যয় যোগ করুন</b></button>
-      <button class="quick-tile tile-history" onclick="showPage('transactions',document.querySelector('[data-page=transactions]'))"><span class="quick-icon">⇄</span><b>লেনদেন</b><small>সব হিসাব একসাথে</small></button>
-      <button class="quick-tile tile-budget" onclick="showPage('budgets',document.querySelector('[data-page=budgets]'))"><span class="quick-icon">▦</span><b>বাজেট</b><small>বাজেট বিভাগ</small></button>
+      <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('transactions',document.querySelector('[data-page=transactions]'))" aria-label="লেনদেন"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="13" y="9" width="38" height="46" rx="6" fill="#2387a8"/><path d="M22 22h20M22 31h20M22 40h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><b>লেনদেন</b></button>
+      <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('budgets',document.querySelector('[data-page=budgets]'))" aria-label="বাজেট"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 8 53 20v24L32 56 11 44V20Z" fill="#d58a16"/><path d="M32 20v24M20 27l12 7 12-7" stroke="#fff" stroke-width="3" fill="none"/></svg></span><b>বাজেট</b></button>
+      <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('accounts',document.querySelector('[data-page=accounts]'))" aria-label="অ্যাকাউন্ট"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="8" y="15" width="48" height="34" rx="6" fill="#4775d1"/><path d="M8 25h48M18 39h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span><b>অ্যাকাউন্ট</b></button>
+      <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('debts',document.querySelector('[data-page=debts]'))" aria-label="ধার-দেনা"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 20h34l-8-8m8 8-8 8M50 44H16l8-8m-8 8 8 8" stroke="#d94f61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><b>ধার-দেনা</b></button>
+      <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('savings',document.querySelector('[data-page=savings]'))" aria-label="সঞ্চয়"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 8c-13 0-23 9-23 22 0 12 10 25 23 26 13-1 23-14 23-26C55 17 45 8 32 8Z" fill="#26965c"/><path d="M32 18v26m-9-18c0-5 18-5 18 1s-18 4-18 10 18 6 18 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><b>সঞ্চয়</b></button>
+      <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('salary',document.querySelector('[data-page=salary]'))" aria-label="বেতন"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="13" width="44" height="40" rx="6" fill="#8755c7"/><path d="M10 24h44M22 8v11m20-11v11M22 34h20m-20 9h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><b>বেতন</b></button>
+      <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('reports',document.querySelector('[data-page=reports]'))" aria-label="রিপোর্ট"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="9" width="44" height="46" rx="5" fill="#2387a8"/><path d="M19 44V34h7v10m5 0V24h7v20m5 0V16h7v28" fill="#fff"/></svg></span><b>রিপোর্ট</b></button>
+      <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('family',document.querySelector('[data-page=family]'))" aria-label="পরিবার"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="19" r="9" fill="#c9783b"/><circle cx="15" cy="27" r="7" fill="#c9783b"/><circle cx="49" cy="27" r="7" fill="#c9783b"/><path d="M16 54c0-12 6-19 16-19s16 7 16 19M4 52c0-9 4-15 11-15m45 15c0-9-4-15-11-15" fill="#c9783b"/></svg></span><b>পরিবার</b></button>
      </div>
     <div class="two">
      <div class="section"><h3>সাম্প্রতিক লেনদেন</h3><div id="recentList" class="muted">এখনো কোনো লেনদেন নেই।</div></div>
