@@ -1174,10 +1174,13 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 }
 
 
-.overview-period-selects{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-.overview-period-selects .month-select-wrap{min-width:0}
-.overview-period-selects select{font-size:15px!important;font-weight:750!important;padding-left:9px!important;padding-right:42px!important}
-@media(max-width:480px){.overview-period-control{min-width:0!important;width:min(100%,280px)!important}.overview-period-selects{gap:7px}}
+.overview-period-combined{display:flex;align-items:center;width:100%;min-height:46px;padding:4px 7px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 4px 14px #172b450a;overflow:hidden}
+.overview-period-combined>div{position:relative;min-width:0;flex:1}
+.overview-period-combined select{display:block;width:100%;height:36px;padding:0 27px 0 10px;border:0!important;border-radius:9px;background:transparent!important;color:var(--text);font-size:15px!important;font-weight:750!important;appearance:none;-webkit-appearance:none;outline:none!important;box-shadow:none!important}
+.overview-period-combined>div:after{content:"";position:absolute;right:10px;top:13px;width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.overview-period-divider{height:25px;width:1px;background:var(--line);flex:0 0 1px}
+.overview-period-combined select:disabled{opacity:.5}
+@media(max-width:480px){.overview-period-control{min-width:0!important;width:min(100%,280px)!important}.overview-period-combined{min-height:44px}}
 /* Larger text for the currently selected default month */
 .overview-period-control select#overviewPeriod{font-size:17px!important;font-weight:750!important}
 
@@ -1273,7 +1276,7 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
     <div id="pageBackControl" style="display:none"></div>
 <div id="overviewContent" class="modern-overview">
      <div class="overview-topline">
-      <label class="overview-period-control"><span>হিসাবের সময় নির্বাচন করুন</span><div class="overview-period-selects"><div class="month-select-wrap"><select id="overviewPeriod" aria-label="মাস নির্বাচন করুন" onchange="changeOverviewPeriod(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></div><div class="month-select-wrap"><select id="overviewYear" aria-label="বছর নির্বাচন করুন" onchange="changeOverviewPeriod(document.getElementById('overviewPeriod').value)"></select></div></div></label>
+      <label class="overview-period-control"><span>হিসাবের সময় নির্বাচন করুন</span><div class="overview-period-combined"><div class="overview-period-month"><select id="overviewPeriod" aria-label="মাস নির্বাচন করুন" onchange="changeOverviewPeriod(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></div><span class="overview-period-divider" aria-hidden="true"></span><div class="overview-period-year"><select id="overviewYear" aria-label="বছর নির্বাচন করুন" onchange="changeOverviewPeriod(document.getElementById('overviewPeriod').value)"></select></div></div></label>
      <script>(function(){const month=new Date().getMonth(),period=document.getElementById("overviewPeriod"),year=document.getElementById("overviewYear");if(period)period.value=String(month+1).padStart(2,"0");if(year){const y=new Date().getFullYear();for(let n=y;n>=2026;n--)year.add(new Option(String(n),String(n)));year.value=String(y)}})();</script>
      </div>
      <div class="overview-summary-layout">
