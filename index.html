@@ -1296,6 +1296,10 @@ html.mobile-device #dashboardContent.overview-active .overview-period-year selec
 }
 
 
+/* Prevent pull-to-refresh when the gesture starts on the balance summary card. */
+#dashboardContent .overview-balance-card{
+ overscroll-behavior-y:contain!important;
+}
 /* Disable pull-to-refresh inside the app on every page except Overview. */
 html.app-page-no-refresh,body.app-page-no-refresh{
  overscroll-behavior-y:none!important;
@@ -1798,6 +1802,22 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function addQuickAmount(value){const amountInput=$("txAmount");if(!amountInput)return;const current=Number(amountInput.value)||0;amountInput.value=String(current+Number(value));amountInput.dispatchEvent(new Event("input",{bubbles:true}));amountInput.focus()}
 function clearQuickAmount(){const amountInput=$("txAmount");if(!amountInput)return;amountInput.value="";amountInput.dispatchEvent(new Event("input",{bubbles:true}));amountInput.focus()}
 function setTransactionPageRefreshLock(locked){document.documentElement.classList.toggle("app-page-no-refresh",locked||activeAppPage!=="overview");document.body.classList.toggle("app-page-no-refresh",locked||activeAppPage!=="overview");const modal=$("txModal");if(modal)modal.classList.toggle("transaction-page-no-refresh",locked)}
+function installBalanceCardRefreshGuard(){
+ const card=document.querySelector("#dashboardContent .overview-balance-card");
+ if(!card||card.dataset.refreshGuardInstalled==="1")return;
+ card.dataset.refreshGuardInstalled="1";
+ let startY=null;
+ card.addEventListener("touchstart",event=>{startY=event.touches&&event.touches.length===1?event.touches[0].clientY:null},{passive:true});
+ card.addEventListener("touchmove",event=>{
+  if(startY===null||!event.touches||event.touches.length!==1)return;
+  const currentY=event.touches[0].clientY;
+  const atTop=(document.scrollingElement?.scrollTop||window.scrollY||0)<=0;
+  if(atTop&&currentY>startY+6)event.preventDefault();
+ },{passive:false});
+ card.addEventListener("touchend",()=>{startY=null},{passive:true});
+ card.addEventListener("touchcancel",()=>{startY=null},{passive:true});
+}
+installBalanceCardRefreshGuard();
 async function openTx(type){editingTransactionId=null;$("txForm").reset();$("txDate").value=new Date().toISOString().slice(0,10);if(type)$("txType").value=type;$("txModalTitle").textContent=$("txType").value==="income"?"নতুন আয় যোগ করুন":"নতুন ব্যয় যোগ করুন";await refreshModules();await populateAccountSelect();if($("txModal").style.display!=="flex"){try{history.pushState({poribarerAppBack:true,poribarerModal:"transaction",appPage:activeAppPage},"",location.href)}catch(e){}}$("txModal").style.display="flex";setTransactionPageRefreshLock(true);clearMsg("txMessage")}
 async function editTransaction(id){const x=transactions.find(t=>t.id===id);if(!x)return;editingTransactionId=id;$("txType").value=x.type;$("txModalTitle").textContent=x.type==="income"?"আয়ের তথ্য সম্পাদনা":"ব্যয়ের তথ্য সম্পাদনা";$("txAmount").value=x.amount;$("txCategory").value=x.category;$("txDescription").value=x.description||"";$("txDate").value=x.transaction_date;await populateAccountSelect();$("txAccount").value=x.account_id||"";$("txModal").style.display="flex";setTransactionPageRefreshLock(true);clearMsg("txMessage")}
 async function deleteTransaction(id){const item=transactions.find(x=>x.id===id);if(!item)return;if(!confirm("এই "+(item.type==="income"?"আয়ের":"ব্যয়ের")+" হিসাবটি স্থায়ীভাবে মুছে ফেলবেন?"))return;const result=await writeData("transactions","delete",null,[{column:"id",value:id},{column:"family_id",value:currentFamily.id}]);if(result.error){alert("মুছতে সমস্যা: "+result.error.message);return}if(result.queued)alert("মুছে ফেলার অনুরোধ অফলাইনে রাখা হয়েছে। অনলাইনে এলে Sync হবে।");await loadData();showPage("transactions",document.querySelector('[data-page=transactions]'))}
