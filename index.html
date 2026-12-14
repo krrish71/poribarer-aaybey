@@ -447,8 +447,7 @@ main.auth{align-items:start!important;margin-top:12px!important}
 /* Standard readable typography inside all dashboard cards */
 #app .section,
 #app .metric,
-#app .overview-panel,
-#app .overview-count-card,
+#app .overview-panel,#app .overview-count-card,
 #app .overview-balance-card{font-size:15px}
 #app .section h3,#app .overview-panel h3{font-size:17px!important;line-height:1.4}
 #app .section p,#app .section label,#app .section input,#app .section select,
@@ -897,8 +896,7 @@ body:not(.app-active) #authView .login-brand-lockup small{
 #dashboardContent .overview-comparison{align-items:stretch!important;gap:15px!important}.overview-comparison h3{text-align:left!important;margin:0 0 5px!important}.comparison-row{width:100%;min-width:0}.comparison-label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#e2fff5;font-size:11px;margin-bottom:6px}.comparison-label b{color:#fff;font-size:11px;white-space:nowrap}.comparison-track{height:12px;width:100%;background:#ffffff30;border-radius:20px;overflow:hidden}.comparison-fill{height:100%;min-width:0;border-radius:20px;transition:width .35s ease}.income-fill{background:#a7f3d0}.expense-fill{background:#ffd18a}.comparison-note{font-size:9px;color:#d4f5e8;margin:0;text-align:center}@media(max-width:520px){.overview-comparison{padding-left:9px!important;gap:12px!important}.comparison-label,.comparison-label b{font-size:9px}.comparison-track{height:9px}.comparison-note{font-size:8px}}
  .overview-balance-card:after{right:-72px;top:-130px;width:260px;height:260px;border-color:#ffffff16;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
 #dashboardContent .overview-balance-label{font-size:14px;font-weight:650;color:#d9f8ed}
-#dashboardContent .overview-balance-icon{width:34px;height:34px;border-radius:12px;background:#ffffff1c}
-#dashboardContent .overview-balance-card>strong{font-size:clamp(30px,4.5vw,42px);letter-spacing:-1px;margin:15px 0 22px}
+#dashboardContent .overview-balance-icon{width:34px;height:34px;border-radius:12px;background:#ffffff1c}#dashboardContent .overview-balance-card>strong{font-size:clamp(30px,4.5vw,42px);letter-spacing:-1px;margin:15px 0 22px}
 #dashboardContent .overview-balance-split{gap:30px}
 #dashboardContent .overview-balance-split div{gap:5px}
 #dashboardContent .overview-balance-split small{font-size:12px;color:#c5e8dc}
@@ -991,6 +989,11 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
  width:100%;justify-content:center;align-items:center;text-align:center;gap:clamp(14px,3vw,30px);
 }
 #dashboardContent .overview-balance-split>div{justify-items:center;text-align:center}
+/* Add clearer vertical breathing room between the balance summary lines. */
+#dashboardContent .overview-balance-card>strong{margin:25px 0 32px!important}
+@media(max-width:760px){
+ #dashboardContent .overview-balance-card>strong{margin:20px 0 25px!important}
+}
 @media(max-width:760px){
  #dashboardContent .overview-balance-info{align-items:center;text-align:center}
  #dashboardContent .overview-balance-label{justify-content:center}
@@ -1347,8 +1350,7 @@ Object.assign(translations,{
  "পরিবারের সঙ্গে এক অ্যাকাউন্ট":"One account for the whole family",
  "একই তথ্য একাধিক ডিভাইসে ব্যবহার করুন":"Access the same information across multiple devices",
  "সহজ পরিকল্পনা":"Simple financial planning",
- "মাসের হিসাব দেখুন, খরচ বুঝে সিদ্ধান্ত নিন":"Review your monthly finances and make informed spending decisions"
-});
+ "মাসের হিসাব দেখুন, খরচ বুঝে সিদ্ধান্ত নিন":"Review your monthly finances and make informed spending decisions"});
 
 function translateText(root=document.body){
  const reverse=Object.fromEntries(Object.entries(translations).map(([bn,en])=>[en,bn]));
