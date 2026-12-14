@@ -8,6 +8,19 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="manifest" href="./manifest.json">
 <title>Poribarer aaybey</title>
+<script>
+/* Safety fallback: never leave the user trapped on the startup spinner. */
+window.setTimeout(function(){
+ const body=document.body,auth=document.getElementById("authView"),app=document.getElementById("app");
+ if(body&&body.classList.contains("auth-checking")){
+  body.classList.remove("auth-checking");
+  if(auth)auth.style.display="grid";
+  if(app)app.style.display="none";
+  const message=document.getElementById("authMessage");
+  if(message){message.textContent="অ্যাপ চালু হতে সমস্যা হচ্ছে। ইন্টারনেট সংযোগ পরীক্ষা করে পেইজটি আবার খুলুন।";message.className="message error";message.style.display="block";}
+ }
+},15000);
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0b1220;--panel:#111c2e;--card:#17243a;--text:#f5f7fb;--muted:#9aa9bd;--line:#26364d;--green:#35d39a;--blue:#7898ff;--red:#ff7b86}
