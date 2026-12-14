@@ -976,6 +976,26 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
  #dashboardContent .overview-balance-card>strong{font-size:20px}
 }
 
+
+
+/* Center the balance amount and income/expense figures beneath the balance label */
+#dashboardContent .overview-balance-info{
+ display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+#dashboardContent .overview-balance-label{justify-content:center;width:100%;text-align:center}
+#dashboardContent .overview-balance-card>strong{
+ width:100%;text-align:center;display:block;margin-left:auto;margin-right:auto;
+}
+#dashboardContent .overview-balance-split{
+ width:100%;justify-content:center;align-items:center;text-align:center;gap:clamp(14px,3vw,30px);
+}
+#dashboardContent .overview-balance-split>div{justify-items:center;text-align:center}
+@media(max-width:760px){
+ #dashboardContent .overview-balance-info{align-items:center;text-align:center}
+ #dashboardContent .overview-balance-label{justify-content:center}
+ #dashboardContent .overview-balance-split{justify-content:center;gap:12px}
+}
+
 </style>
 
 <script>
