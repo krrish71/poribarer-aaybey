@@ -1454,45 +1454,7 @@ try{if(mode==="signup"){const {data,error}=await db.auth.signUp({email,password}
 catch(err){msg("authMessage",err.message||"লগইন করা যায়নি। আবার চেষ্টা করুন।","error")}finally{$("submitBtn").disabled=false;$("submitBtn").textContent=mode==="login"?"Sign In →":"Create Account →"}});
 async function googleLogin(){clearMsg("authMessage");const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg("authMessage",error.message,"error")}
 async function resetPassword(){const email=$("email").value.trim();if(!email){msg("authMessage","আগে Email Address লিখুন।","error");return}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)msg("authMessage",error.message,"error");else msg("authMessage","পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে।","ok")}
-const APP_EXIT_LOGOUT_KEY="poribarer-exit-timestamp";
-const APP_EXIT_LOGOUT_DELAY=5000;
-let appExitLogoutTimer=null,appExitLogoutRunning=false;
-function markAppExit(){
- if(!currentUser||appExitLogoutRunning)return;
- try{localStorage.setItem(APP_EXIT_LOGOUT_KEY,String(Date.now()))}catch(e){}
- if(appExitLogoutTimer)clearTimeout(appExitLogoutTimer);
- appExitLogoutTimer=setTimeout(()=>{if(document.visibilityState==="hidden")performExitLogout()},APP_EXIT_LOGOUT_DELAY);
-}
-async function performExitLogout(){
- if(!currentUser||appExitLogoutRunning)return;
- appExitLogoutRunning=true;
- if(appExitLogoutTimer){clearTimeout(appExitLogoutTimer);appExitLogoutTimer=null}
- try{localStorage.removeItem(APP_EXIT_LOGOUT_KEY)}catch(e){}
- try{await db.auth.signOut()}catch(e){}
- currentUser=null;currentFamily=null;currentMember=null;appReadyUserId=null;appInitUserId=null;
- showAuth();appExitLogoutRunning=false;
-}
-function checkAppExitLogout(){
- let exitedAt=0;
- try{exitedAt=Number(localStorage.getItem(APP_EXIT_LOGOUT_KEY)||0)}catch(e){}
- if(exitedAt&&Date.now()-exitedAt>=APP_EXIT_LOGOUT_DELAY){performExitLogout();return}
- if(exitedAt&&currentUser){
-  if(appExitLogoutTimer)clearTimeout(appExitLogoutTimer);
-  appExitLogoutTimer=setTimeout(()=>{if(document.visibilityState==="hidden")performExitLogout()},Math.max(0,APP_EXIT_LOGOUT_DELAY-(Date.now()-exitedAt)));
- }
-}
-document.addEventListener("visibilitychange",()=>{
- if(document.visibilityState==="hidden")markAppExit();
- else{
-  if(appExitLogoutTimer){clearTimeout(appExitLogoutTimer);appExitLogoutTimer=null}
-  checkAppExitLogout();
-  try{localStorage.removeItem(APP_EXIT_LOGOUT_KEY)}catch(e){}
- }
-});
-window.addEventListener("pagehide",markAppExit);
-window.addEventListener("pageshow",checkAppExitLogout);
-checkAppExitLogout();
-async function logout(){try{localStorage.removeItem(APP_EXIT_LOGOUT_KEY)}catch(e){}if(appExitLogoutTimer)clearTimeout(appExitLogoutTimer);await db.auth.signOut();currentUser=null;currentFamily=null;currentMember=null;showAuth()}
+async function logout(){await db.auth.signOut();currentUser=null;currentFamily=null;currentMember=null;appReadyUserId=null;appInitUserId=null;showAuth()}
 function showAuth(){document.body.classList.remove("auth-checking","app-active");closeMobileMenu();$("authView").style.display="grid";$("app").style.display="none"}
 async function brandGoHome(){if(!currentUser){showAuth();return}if(!currentFamily){await loadFamily();return}const homeButton=document.querySelector('.side button[data-page="overview"]');await showPage("overview",homeButton)}
 let appInitPromise=null,appInitUserId=null,appReadyUserId=null;
