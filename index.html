@@ -1092,7 +1092,7 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 #dashboardContent .page-shortcut .quick-icon{background:transparent!important;border-radius:0!important}
 #dashboardContent .page-shortcut .quick-icon svg{width:48px;height:48px;display:block}
 \n.quick-amounts{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 14px}.quick-amounts button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:700;min-width:52px;text-align:center}.quick-amounts button:active{background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:var(--green)}.quick-amounts button.clear-amount{color:var(--danger,#d64545);border-color:color-mix(in srgb,var(--danger,#d64545) 40%,var(--line));font-weight:800}#txAmount{width:68%;max-width:250px}
-.tx-modal-title{text-align:center;margin:0 0 18px;font-size:20px;font-weight:800;line-height:1.4}\n</style>
+.tx-modal-title{text-align:center;margin:0 0 18px;font-size:20px;font-weight:800;line-height:1.4}.tx-modal-heading{position:relative;display:flex;align-items:center;justify-content:center;min-height:42px;margin:0 0 14px}.tx-modal-heading .tx-modal-title{margin:0;text-align:center;width:100%;padding:0 42px}.tx-modal-back{position:absolute;left:0;top:50%;transform:translateY(-50%);width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.tx-modal-back:active{background:var(--line)}\n</style>
 
 <script>
 (function(){
@@ -1342,7 +1342,7 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 </div>
 
 <div class="modal" id="txModal"><div class="modalbox">
- <h3 id="txModalTitle" class="tx-modal-title">নতুন ব্যয় যোগ করুন</h3>
+ <div class="tx-modal-heading"><button type="button" class="tx-modal-back" onclick="closeTx()" aria-label="পেছনে যান" title="পেছনে যান">‹</button><h3 id="txModalTitle" class="tx-modal-title">নতুন ব্যয় যোগ করুন</h3></div>
  <form id="txForm"><input id="txType" type="hidden" value="expense">
  <label>পরিমাণ (৳)</label><input id="txAmount" type="number" min="1" step="0.01" required><div class="quick-amounts" aria-label="দ্রুত পরিমাণ যোগ করুন"><button type="button" onclick="addQuickAmount(100)">১০০</button><button type="button" onclick="addQuickAmount(500)">৫০০</button><button type="button" onclick="addQuickAmount(1000)">১০০০</button><button type="button" onclick="addQuickAmount(5000)">৫০০০</button><button type="button" onclick="addQuickAmount(10000)">১০০০০</button><button type="button" onclick="addQuickAmount(20000)">২০০০০</button><button type="button" class="clear-amount" onclick="clearQuickAmount()">মুছুন</button></div>
  <label>খাত</label><input id="txCategory" placeholder="যেমন: বাজার, বেতন, বাসা ভাড়া" required>
