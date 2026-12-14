@@ -1962,9 +1962,7 @@ function goBackPage(){
  showPage(previous,null,{skipHistory:true});
 }
 async function showPage(page,btn,options={}){
- const overlay=$("appLoadingOverlay");if(overlay)overlay.classList.add("is-visible");
- try{return await renderAppPage(page,btn,options)}
- finally{if(overlay)overlay.classList.remove("is-visible")}
+ return await renderAppPage(page,btn,options);
 }
 async function renderAppPage(page,btn,options={}){
  const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];
