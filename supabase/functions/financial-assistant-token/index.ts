@@ -79,13 +79,13 @@ Deno.serve(async (req: Request) => {
         newSessionExpireTime: new Date(now + 60 * 1000).toISOString(),
         bidiGenerateContentSetup: {
           model: "models/" + MODEL,
-          config: {
+          generationConfig: {
             responseModalities: ["AUDIO"],
-            inputAudioTranscription: {},
-            outputAudioTranscription: {},
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
-            systemInstruction: { parts: [{ text: systemInstruction }] }
-          }
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+          },
+          inputAudioTranscription: {},
+          outputAudioTranscription: {},
+          systemInstruction: { parts: [{ text: systemInstruction }] }
         }
       })
     });
