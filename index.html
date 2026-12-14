@@ -1661,6 +1661,7 @@ async function restoreBackup(input){
   alert("ব্যাকআপের তথ্য পুনরুদ্ধার সম্পন্ন হয়েছে।");
  }catch(err){alert("রিস্টোর করা যায়নি: "+(err.message||String(err)))}finally{input.value=""}
 }
+(function(){
 let financialAssistantMouthAnalyser=null,financialAssistantMouthFrame=null,financialAssistantSocket=null,financialAssistantMicStream=null,financialAssistantMicContext=null,financialAssistantOutputContext=null,financialAssistantProcessor=null,financialAssistantMicSource=null,financialAssistantNextPlayTime=0,financialAssistantStarting=false,financialAssistantSetupTimer=null,financialAssistantSessionHandle=null,financialAssistantReconnectTimer=null,financialAssistantReconnectAttempts=0,financialAssistantUserStopped=false,financialAssistantFatalError=false,financialAssistantGoAwayTimer=null;
 function financialAssistantStatus(text){const el=$("financialAssistantStatus");if(el)el.textContent=text}
 function financialAssistantAddMessage(text,who){const box=$("financialAssistantTranscript");if(!box||!text)return;const empty=box.querySelector(".financial-assistant-empty");if(empty)empty.remove();const el=document.createElement("div");el.className="financial-assistant-message "+who;el.textContent=text;box.appendChild(el);box.scrollTop=box.scrollHeight}
@@ -1701,6 +1702,14 @@ async function startFinancialAssistant(isReconnect=false){if(financialAssistantS
 function financialAssistantCleanupAudio(){if(financialAssistantProcessor){financialAssistantProcessor.onaudioprocess=null;try{financialAssistantProcessor.disconnect()}catch(e){}financialAssistantProcessor=null}if(financialAssistantMicSource){try{financialAssistantMicSource.disconnect()}catch(e){}financialAssistantMicSource=null}if(financialAssistantMicStream){financialAssistantMicStream.getTracks().forEach(track=>track.stop());financialAssistantMicStream=null}if(financialAssistantMicContext){financialAssistantMicContext.close().catch(()=>{});financialAssistantMicContext=null}}
 function stopFinancialAssistant(){const avatar=$("financialAssistantAvatar");if(avatar)avatar.classList.remove("speaking");if(financialAssistantMouthFrame)cancelAnimationFrame(financialAssistantMouthFrame);financialAssistantMouthFrame=null;financialAssistantMouthAnalyser=null;financialAssistantUserStopped=true;financialAssistantSessionHandle=null;clearTimeout(financialAssistantReconnectTimer);financialAssistantReconnectTimer=null;clearTimeout(financialAssistantGoAwayTimer);clearTimeout(financialAssistantSetupTimer);const socket=financialAssistantSocket;financialAssistantSocket=null;if(socket&&socket.readyState<2){socket.onclose=null;socket.close()}financialAssistantCleanupAudio();if(financialAssistantOutputContext){financialAssistantOutputContext.close().catch(()=>{});financialAssistantOutputContext=null}financialAssistantNextPlayTime=0;const start=$("financialAssistantStart"),stop=$("financialAssistantStop");if(start){start.disabled=false;start.textContent="🎙️ আবার কথা বলুন"}if(stop)stop.disabled=true}
 function sendFinancialAssistantText(event){event.preventDefault();const input=$("financialAssistantText"),textValue=(input?.value||"").trim();if(!textValue)return;if(!financialAssistantSocket||financialAssistantSocket.readyState!==WebSocket.OPEN){financialAssistantStatus("আগে ‘কথা বলা শুরু করুন’ চাপুন।");return}financialAssistantAddMessage(textValue,"user");financialAssistantSocket.send(JSON.stringify({clientContent:{turns:[{role:"user",parts:[{text:textValue}]}],turnComplete:true}}));input.value=""}
+
+
+window.openFinancialAssistant=openFinancialAssistant;
+window.closeFinancialAssistant=closeFinancialAssistant;
+window.startFinancialAssistant=startFinancialAssistant;
+window.stopFinancialAssistant=stopFinancialAssistant;
+window.sendFinancialAssistantText=sendFinancialAssistantText;
+})();
 
 function pageShell(title,body){
  $("pageExtra").innerHTML=body;
