@@ -1981,7 +1981,7 @@ function goBackPage(){
  const previous=appPageHistory.pop();
  showPage(previous,null,{skipHistory:true});
 }
-async function reloadCurrentPage(button){if(!currentUser||!currentFamily||button?.disabled)return;const page=activeAppPage;if(button){button.disabled=true;button.classList.add("refreshing");button.setAttribute("aria-label","রিফ্রেশ হচ্ছে");}try{if(page==="overview"||page==="transactions"){await loadData();await showPage(page,null,{skipHistory:true,dataAlreadyLoaded:true});}else{await showPage(page,null,{skipHistory:true});}}catch(error){console.error("Page refresh failed:",error);alert("পেইজ রিফ্রেশ করা যায়নি। আবার চেষ্টা করুন।");}finally{if(button){button.disabled=false;button.classList.remove("refreshing");button.setAttribute("aria-label","এই পেইজ রিফ্রেশ করুন");}}}
+async function reloadCurrentPage(button){if(!currentUser||!currentFamily||button?.disabled)return;const page=activeAppPage;if(button){button.disabled=true;button.classList.add("refreshing");button.setAttribute("aria-label","রিফ্রেশ হচ্ছে");}try{if(page==="overview"||page==="transactions"||page==="budgets"){await loadData();await showPage(page,null,{skipHistory:true,dataAlreadyLoaded:true});}else{await showPage(page,null,{skipHistory:true});}}catch(error){console.error("Page refresh failed:",error);alert("পেইজ রিফ্রেশ করা যায়নি। আবার চেষ্টা করুন।");}finally{if(button){button.disabled=false;button.classList.remove("refreshing");button.setAttribute("aria-label","এই পেইজ রিফ্রেশ করুন");}}}
 async function showPage(page,btn,options={}){
  return await renderAppPage(page,btn,options);
 }
@@ -2016,10 +2016,21 @@ async function renderAppPage(page,btn,options={}){
  if(page==="transactions"){pageShell("লেনদেন",renderTransactions());return}
  await refreshModules();
  if(page==="budgets"){
-  const month=new Date().toISOString().slice(0,7)+"-01";
-  const {data:rows}=await db.from("budgets").select("*").eq("family_id",currentFamily.id).order("month",{ascending:false});
-  const list=rows||[];
-  pageShell("বাজেট",'<h3>মাসিক বাজেট তৈরি করুন</h3><div class="formrow">'+formField("খরচের খাত","budgetCategory") +formField("মাসিক সীমা (৳)","budgetLimit","number")+'</div>'+formField("মাস","budgetMonth","month")+'<button class="primary" onclick="addBudget()">বাজেট সংরক্ষণ</button><hr><h3>আপনার বাজেট</h3>'+(list.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.month)+'</small></span><b>'+money(x.monthly_limit)+' <button class="linkbtn" onclick="removeRow(\'budgets\',\''+x.id+'\')">মুছুন</button></b></div>').join("")||'<p class="muted">এখনো বাজেট তৈরি হয়নি।</p>'));
+  const month=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1));
+  let list=[];
+  if(navigator.onLine){
+   const {data:rows,error}=await db.from("budgets").select("*").eq("family_id",currentFamily.id).order("month",{ascending:false});
+   if(!error){list=rows||[];await offlineStoreSet("family:"+currentFamily.id+":budgets",list);}
+   else list=(await offlineStoreGet("family:"+currentFamily.id+":budgets"))||budgets||[];
+  }else list=(await offlineStoreGet("family:"+currentFamily.id+":budgets"))||budgets||[];
+  const cards=list.map(x=>{
+   const spent=transactions.filter(t=>t.type==="expense"&&t.category===x.category&&String(t.transaction_date||"").slice(0,7)===String(x.month||"").slice(0,7)).reduce((sum,t)=>sum+Number(t.amount||0),0);
+   const limit=Number(x.monthly_limit)||0,remaining=limit-spent,percent=limit>0?Math.round(spent/limit*100):0,bar=Math.min(100,Math.max(0,percent));
+   const status=percent>=100?"সীমা অতিক্রম হয়েছে":percent>=80?"সতর্কতা: বাজেটের ৮০% বা বেশি খরচ হয়েছে":"বাজেটের মধ্যে আছেন";
+   const statusColor=percent>=100?"var(--red)":percent>=80?"#d98b16":"var(--green)";
+   return '<section class="section" style="margin:12px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.month)+'</small></div><button class="linkbtn" onclick="removeRow(\'budgets\',\''+x.id+'\')">মুছুন</button></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:13px;font-size:13px"><span>বাজেট: <b>'+money(limit)+'</b></span><span>খরচ: <b>'+money(spent)+'</b></span></div><div style="height:9px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:9px 0"><div style="height:100%;width:'+bar+'%;background:'+statusColor+';border-radius:20px"></div></div><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span style="color:'+statusColor+';font-weight:700">'+status+' ('+percent+'%)</span><b style="color:'+(remaining<0?"var(--red)":"var(--green)")+'">'+(remaining>=0?"অবশিষ্ট: ":"বেশি খরচ: ")+money(Math.abs(remaining))+'</b></div></section>';
+  }).join("");
+  pageShell("বাজেট",'<h3>মাসিক বাজেট তৈরি করুন</h3><p class="muted">প্রতি মাসে খরচের খাত অনুযায়ী সর্বোচ্চ কত টাকা ব্যয় করবেন তা নির্ধারণ করুন।</p><div class="formrow">'+formField("খরচের খাত","budgetCategory") +formField("মাসিক সীমা (৳)","budgetLimit","number")+'</div>'+formField("মাস","budgetMonth","month")+'<button class="primary" onclick="addBudget()">বাজেট সংরক্ষণ</button><hr><h3>আপনার বাজেট ও খরচের হিসাব</h3>'+ (cards||'<p class="muted">এখনো বাজেট তৈরি হয়নি। খরচের সীমা যোগ করলে এখানে খরচ ও অবশিষ্ট টাকা দেখা যাবে।</p>'));
   $("budgetMonth").value=month;return
  }
  if(page==="accounts"){pageShell("অ্যাকাউন্ট",'<h3>নতুন অ্যাকাউন্ট</h3>'+formField("অ্যাকাউন্টের নাম","accountName","text","যেমন: নগদ, ব্যাংক, বিকাশ")+'<label>ধরন</label><select id="accountType"><option>Cash</option><option>Bank</option><option>Mobile Banking</option><option>Other</option></select>'+formField("প্রারম্ভিক ব্যালেন্স (৳)","accountBalance","number")+'<button class="primary" onclick="addAccount()">অ্যাকাউন্ট যোগ করুন</button><hr><h3>আপনার অ্যাকাউন্ট</h3>'+(accounts.map(x=>'<div class="rowitem"><span><b>'+esc(x.account_name)+'</b><br><small class="muted">'+esc(x.account_type)+'</small></span><b>'+money(x.opening_balance)+' <button class="linkbtn" onclick="removeRow(\'accounts\',\''+x.id+'\')">মুছুন</button></b></div>').join("")||'<p class="muted">কোনো অ্যাকাউন্ট নেই।</p>'));return}
