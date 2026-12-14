@@ -1688,7 +1688,7 @@ async function startFinancialAssistant(){if(financialAssistantStarting||financia
  const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError||!session?.access_token)throw new Error("লগইন সেশন পাওয়া যায়নি। আবার লগইন করুন।");
  const response=await fetch(SUPABASE_URL+"/functions/v1/financial-assistant-token",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:"{}"});
  const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||"AI সংযোগ তৈরি করা যায়নি।");
- const wsUrl="wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token="+encodeURIComponent(payload.token);
+ const wsUrl="wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token="+encodeURIComponent(payload.token);
  const socket=new WebSocket(wsUrl);financialAssistantSocket=socket;
  socket.onopen=()=>{socket.send(JSON.stringify({setup:{model:"models/"+payload.model,generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Kore"}}}},inputAudioTranscription:{},outputAudioTranscription:{}}}));financialAssistantStatus("AI-এর সঙ্গে সংযোগ হচ্ছে...")};
  socket.onmessage=async event=>{let data;try{data=JSON.parse(event.data)}catch(e){return}
