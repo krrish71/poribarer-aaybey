@@ -1493,7 +1493,27 @@ function renderOverview(period){
  const range=overviewRange(period),inRange=transactions.filter(x=>x.transaction_date&&(!range.start||x.transaction_date>=range.start)&&(!range.end||x.transaction_date<range.end));
  const incomeRows=inRange.filter(x=>x.type==="income"),expenseRows=inRange.filter(x=>x.type==="expense");
  const income=incomeRows.reduce((sum,x)=>sum+Number(x.amount||0),0),expense=expenseRows.reduce((sum,x)=>sum+Number(x.amount||0),0),net=income-expense;
- $("incomeTotal").textContent=money(income);$("expenseTotal").textContent=money(expense);$("balanceTotal").textContent=money(net);$("txCount").textContent=inRange.length.toLocaleString("en-BD");const remainingPercent=income>0?Math.max(0,Math.min(100,net/income*100)):0;$("balanceGaugeArc").setAttribute("stroke-dasharray","100");$("balanceGaugeArc").setAttribute("stroke-dashoffset",String(100-remainingPercent));$("balanceGaugeNeedle").setAttribute("transform","rotate("+(-90+remainingPercent*1.8)+" 50 68)");$("balanceGaugePercent").textContent=Math.round(remainingPercent).toLocaleString("bn-BD")+"%";$("gaugeIncomeValue").textContent=money(income);$("gaugeExpenseValue").textContent=money(expense);
+ $("incomeTotal").textContent=money(income);
+  $("expenseTotal").textContent=money(expense);
+  $("balanceTotal").textContent=money(net);
+  $("txCount").textContent=inRange.length.toLocaleString("en-BD");
+  // Recalculate the gauge from the same totals shown on the balance card.
+  const safeIncome=Number.isFinite(income)?income:0;
+  const safeExpense=Number.isFinite(expense)?expense:0;
+  const remainingAmount=Math.max(0,safeIncome-safeExpense);
+  const remainingPercent=safeIncome>0?Math.max(0,Math.min(100,(remainingAmount/safeIncome)*100)):0;
+  const gaugeArc=$("balanceGaugeArc"),gaugeNeedle=$("balanceGaugeNeedle"),gaugePercent=$("balanceGaugePercent");
+  if(gaugeArc){
+   gaugeArc.setAttribute("pathLength","100");
+   gaugeArc.setAttribute("stroke-dasharray","100");
+   gaugeArc.setAttribute("stroke-dashoffset",String(100-remainingPercent));
+   gaugeArc.style.strokeDasharray="100";
+   gaugeArc.style.strokeDashoffset=String(100-remainingPercent);
+  }
+  if(gaugeNeedle)gaugeNeedle.setAttribute("transform","rotate("+(-90+remainingPercent*1.8)+" 50 68)");
+  if(gaugePercent)gaugePercent.textContent=Math.round(remainingPercent).toLocaleString("bn-BD")+"%";
+  if($("gaugeIncomeValue"))$("gaugeIncomeValue").textContent=money(safeIncome);
+  if($("gaugeExpenseValue"))$("gaugeExpenseValue").textContent=money(safeExpense);
  const summaryTitle=$("overviewSummaryTitle");if(summaryTitle)summaryTitle.textContent="";
  const recent=inRange.slice(0,7);
  $("recentList").innerHTML=recent.length?recent.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.transaction_date||"")+(x.description?" · "+esc(x.description):"")+'</small></span><b class="'+(x.type==="income"?"positive":"negative")+'">'+(x.type==="income"?"+":"−")+money(x.amount)+'</b></div>').join(""):'<p class="muted">এই সময়সীমায় কোনো লেনদেন নেই।</p>';
