@@ -1300,6 +1300,10 @@ html.mobile-device #dashboardContent.overview-active .overview-period-year selec
 html.app-page-no-refresh,body.app-page-no-refresh{
  overscroll-behavior-y:none!important;
 }
+#txModal.transaction-page-no-refresh{
+ overscroll-behavior-y:none!important;
+ touch-action:pan-y!important;
+}
 </style>
 </head>
 <body class="light auth-checking">
@@ -1793,12 +1797,13 @@ function money(n){return "৳ "+Number(n||0).toLocaleString("en-BD",{maximumFrac
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function addQuickAmount(value){const amountInput=$("txAmount");if(!amountInput)return;const current=Number(amountInput.value)||0;amountInput.value=String(current+Number(value));amountInput.dispatchEvent(new Event("input",{bubbles:true}));amountInput.focus()}
 function clearQuickAmount(){const amountInput=$("txAmount");if(!amountInput)return;amountInput.value="";amountInput.dispatchEvent(new Event("input",{bubbles:true}));amountInput.focus()}
-async function openTx(type){editingTransactionId=null;$("txForm").reset();$("txDate").value=new Date().toISOString().slice(0,10);if(type)$("txType").value=type;$("txModalTitle").textContent=$("txType").value==="income"?"নতুন আয় যোগ করুন":"নতুন ব্যয় যোগ করুন";await refreshModules();await populateAccountSelect();if($("txModal").style.display!=="flex"){try{history.pushState({poribarerAppBack:true,poribarerModal:"transaction",appPage:activeAppPage},"",location.href)}catch(e){}}$("txModal").style.display="flex";clearMsg("txMessage")}
-async function editTransaction(id){const x=transactions.find(t=>t.id===id);if(!x)return;editingTransactionId=id;$("txType").value=x.type;$("txModalTitle").textContent=x.type==="income"?"আয়ের তথ্য সম্পাদনা":"ব্যয়ের তথ্য সম্পাদনা";$("txAmount").value=x.amount;$("txCategory").value=x.category;$("txDescription").value=x.description||"";$("txDate").value=x.transaction_date;await populateAccountSelect();$("txAccount").value=x.account_id||"";$("txModal").style.display="flex";clearMsg("txMessage")}
+function setTransactionPageRefreshLock(locked){document.documentElement.classList.toggle("app-page-no-refresh",locked||activeAppPage!=="overview");document.body.classList.toggle("app-page-no-refresh",locked||activeAppPage!=="overview");const modal=$("txModal");if(modal)modal.classList.toggle("transaction-page-no-refresh",locked)}
+async function openTx(type){editingTransactionId=null;$("txForm").reset();$("txDate").value=new Date().toISOString().slice(0,10);if(type)$("txType").value=type;$("txModalTitle").textContent=$("txType").value==="income"?"নতুন আয় যোগ করুন":"নতুন ব্যয় যোগ করুন";await refreshModules();await populateAccountSelect();if($("txModal").style.display!=="flex"){try{history.pushState({poribarerAppBack:true,poribarerModal:"transaction",appPage:activeAppPage},"",location.href)}catch(e){}}$("txModal").style.display="flex";setTransactionPageRefreshLock(true);clearMsg("txMessage")}
+async function editTransaction(id){const x=transactions.find(t=>t.id===id);if(!x)return;editingTransactionId=id;$("txType").value=x.type;$("txModalTitle").textContent=x.type==="income"?"আয়ের তথ্য সম্পাদনা":"ব্যয়ের তথ্য সম্পাদনা";$("txAmount").value=x.amount;$("txCategory").value=x.category;$("txDescription").value=x.description||"";$("txDate").value=x.transaction_date;await populateAccountSelect();$("txAccount").value=x.account_id||"";$("txModal").style.display="flex";setTransactionPageRefreshLock(true);clearMsg("txMessage")}
 async function deleteTransaction(id){const item=transactions.find(x=>x.id===id);if(!item)return;if(!confirm("এই "+(item.type==="income"?"আয়ের":"ব্যয়ের")+" হিসাবটি স্থায়ীভাবে মুছে ফেলবেন?"))return;const result=await writeData("transactions","delete",null,[{column:"id",value:id},{column:"family_id",value:currentFamily.id}]);if(result.error){alert("মুছতে সমস্যা: "+result.error.message);return}if(result.queued)alert("মুছে ফেলার অনুরোধ অফলাইনে রাখা হয়েছে। অনলাইনে এলে Sync হবে।");await loadData();showPage("transactions",document.querySelector('[data-page=transactions]'))}
 async function populateAccountSelect(){const s=$("txAccount");if(!s)return;s.innerHTML='<option value="">সাধারণ হিসাব</option>'+accounts.map(a=>'<option value="'+a.id+'">'+esc(a.account_name)+'</option>').join("")}
 let transactionClosePending=false;
-function closeTx(){const modal=$("txModal");if(!modal)return;const shouldRestoreHistory=modal.style.display==="flex"&&history.state?.poribarerModal==="transaction";modal.style.display="none";if(shouldRestoreHistory){transactionClosePending=true;history.back()}if(activeAppPage!=="overview")goDashboardHome()}
+function closeTx(){const modal=$("txModal");if(!modal)return;const shouldRestoreHistory=modal.style.display==="flex"&&history.state?.poribarerModal==="transaction";modal.style.display="none";setTransactionPageRefreshLock(false);if(shouldRestoreHistory){transactionClosePending=true;history.back()}if(activeAppPage!=="overview")goDashboardHome()}
 $("txForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentFamily||!currentMember)return;const payload={family_id:currentFamily.id,member_id:currentMember.id,type:$("txType").value,amount:Number($("txAmount").value),category:$("txCategory").value.trim(),description:$("txDescription").value.trim(),transaction_date:$("txDate").value,account_id:$("txAccount").value||null};
 let result;if(editingTransactionId)result=await writeData("transactions","update",payload,[{column:"id",value:editingTransactionId},{column:"family_id",value:currentFamily.id}]);else{payload.id=makeLocalId();result=await writeData("transactions","insert",payload)}if(result.error){msg("txMessage","সংরক্ষণ হয়নি: "+result.error.message,"error");return}if(result.queued)msg("txMessage","অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।","ok");closeTx();editingTransactionId=null;$("txForm").reset();await loadData()});
 
@@ -1992,6 +1997,7 @@ function installAppBackNavigation(){
   const transactionModal=$("txModal");
   if(transactionModal&&transactionModal.style.display==="flex"){
    transactionModal.style.display="none";
+   setTransactionPageRefreshLock(false);
    if(activeAppPage!=="overview"){appPageHistory.length=0;showPage("overview",document.querySelector('.side button[data-page="overview"]'),{skipHistory:true,fromPopstate:true});}
    return;
   }
