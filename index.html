@@ -998,6 +998,21 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
  #dashboardContent .overview-balance-split{justify-content:center;gap:12px}
 }
 
+
+/* Financial assistant entry point */
+.financial-assistant-launch{width:100%;min-height:62px;margin:14px 0 20px;padding:13px 16px;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid color-mix(in srgb,var(--green) 38%,var(--line));border-radius:16px;background:linear-gradient(105deg,color-mix(in srgb,var(--green) 15%,var(--panel)),var(--panel));color:var(--text);font-size:14px;font-weight:750;line-height:1.5;box-shadow:0 7px 22px #00000010;transition:transform .16s,border-color .16s,box-shadow .16s}
+.financial-assistant-launch:hover{transform:translateY(-1px);border-color:var(--green);box-shadow:0 9px 24px #00000018}
+.financial-assistant-launch:active{transform:scale(.99)}
+.financial-assistant-mark{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--green) 18%,var(--card));color:var(--green);font-size:22px}
+.financial-assistant-arrow{margin-left:auto;font-size:25px;color:var(--green);line-height:1}
+.financial-assistant-notice{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:#0009}
+.financial-assistant-notice.open{display:flex}
+.financial-assistant-notice-card{width:min(420px,100%);padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 20px 60px #0005}
+.financial-assistant-notice-card h3{margin:0 0 9px;font-size:18px}
+.financial-assistant-notice-card p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
+.financial-assistant-notice-card button{margin-top:17px;width:100%;padding:11px;border:0;border-radius:10px;background:var(--green);color:#062319;font-weight:750}
+@media(max-width:760px){.financial-assistant-launch{min-height:58px;margin:12px 0 17px;padding:11px 12px;font-size:13px;gap:10px}.financial-assistant-mark{width:34px;height:34px;flex-basis:34px}}
+
 </style>
 
 <script>
@@ -1059,6 +1074,14 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
  </section>
 </main>
 
+<div id="financialAssistantNotice" class="financial-assistant-notice" role="dialog" aria-modal="true" aria-labelledby="financialAssistantTitle" onclick="if(event.target===this)closeFinancialAssistant()">
+ <div class="financial-assistant-notice-card">
+  <h3 id="financialAssistantTitle">AI আর্থিক সহকারী</h3>
+  <p>আয়-ব্যয়, বাজেট, সঞ্চয়, ব্যাংক, ঋণ, বিনিয়োগ ও ব্যক্তিগত আর্থিক পরিকল্পনা নিয়ে কথা বলার সুবিধাটি তৈরি করা হচ্ছে। পরিবারের হিসাব বিশ্লেষণের নিরাপদ সংযোগ সম্পন্ন হলে এখানে ভয়েসে কথা বলতে পারবেন।</p>
+  <button type="button" onclick="closeFinancialAssistant()">ঠিক আছে</button>
+ </div>
+</div>
+
 <div id="app">
  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" onclick="closeMobileMenu()" aria-hidden="true"></div>
  <div class="layout">
@@ -1108,6 +1131,11 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
        
       </div>
      </div>
+     <button type="button" class="financial-assistant-launch" onclick="openFinancialAssistant()" aria-label="আয়-ব্যয় সংক্রান্ত যেকোনো পরামর্শের জন্য ট্যাপ করুন">
+      <span class="financial-assistant-mark" aria-hidden="true">✦</span>
+      <span>আয়-ব্যয় সংক্রান্ত যেকোনো পরামর্শের জন্য ট্যাপ করুন</span>
+      <span class="financial-assistant-arrow" aria-hidden="true">›</span>
+     </button>
      <div class="overview-block-heading"><div><span class="overview-eyebrow">QUICK ACTIONS</span><h3>দ্রুত কাজ</h3></div><small>প্রয়োজনীয় কাজ এক ট্যাপে</small></div>
      <div class="quick-menu">
       <button class="quick-tile tile-income" onclick="openTx('income')"><span class="quick-icon">＋</span><b>আয় যোগ করুন</b><small>নতুন আয়ের হিসাব</small></button>
@@ -1617,6 +1645,8 @@ async function restoreBackup(input){
   alert("ব্যাকআপের তথ্য পুনরুদ্ধার সম্পন্ন হয়েছে।");
  }catch(err){alert("রিস্টোর করা যায়নি: "+(err.message||String(err)))}finally{input.value=""}
 }
+function openFinancialAssistant(){const panel=$("financialAssistantNotice");if(panel){panel.classList.add("open");document.body.style.overflow="hidden"}}
+function closeFinancialAssistant(){const panel=$("financialAssistantNotice");if(panel){panel.classList.remove("open");document.body.style.overflow=""}}
 function pageShell(title,body){
  $("pageExtra").innerHTML=body;
 }
