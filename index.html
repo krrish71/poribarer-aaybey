@@ -1288,7 +1288,7 @@ function updateConnectionStatus(){}
 function showOnlineToast(){const toast=$("onlineToast");if(!toast)return;toast.classList.add("show");clearTimeout(onlineToastTimer);onlineToastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
 window.addEventListener("online",()=>{showOnlineToast();setTimeout(syncPendingWrites,700)});
 if("serviceWorker" in navigator && location.protocol!=="file:"){
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("Offline app shell unavailable:",error)));
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(error=>console.warn("Offline app shell unavailable:",error)));
 }
 let currentUser=null,currentFamily=null,currentMember=null,transactions=[],budgets=[],accounts=[],debts=[],savings=[],salaryTemplates=[],salaryEntries=[],familyMembers=[],editingTransactionId=null,mode="login";
 const $=id=>document.getElementById(id);
