@@ -1224,6 +1224,43 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
   background:transparent!important;
   box-shadow:none!important;
 }
+
+/* Make income/expense entry a dedicated page, matching the Transactions page */
+#txModal{
+ background:var(--bg)!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ overflow-y:auto!important;
+ padding:0!important;
+}
+#txModal .tx-modal-shell{
+ width:min(100%,var(--content-width,1160px))!important;
+ min-height:100vh;
+ padding:22px 28px 36px!important;
+ margin:0 auto;
+}
+#txModal .tx-modal-heading{
+ justify-content:center;
+ min-height:42px;
+ margin:0 0 14px;
+}
+#txModal .tx-modal-heading .app-page-back{left:0;top:4px}
+#txModal .modalbox{
+ width:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ overflow:visible!important;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:22px;
+}
+@media(max-width:760px){
+ #txModal .tx-modal-shell{padding:15px 13px 28px!important}
+ #txModal .tx-modal-heading{margin-bottom:12px}
+ #txModal .modalbox{padding:18px 15px;border-radius:14px}
+}
+
 </style>
 </head>
 <body class="light">
