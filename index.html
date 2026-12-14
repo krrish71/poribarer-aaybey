@@ -100,6 +100,7 @@ input,select{font-size:14px;padding:10px 12px;min-height:40px;border-radius:9px}
 }
 
 
+.transactions-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.transactions-toolbar h3{margin:0}.transaction-group{margin-bottom:14px}.transaction-group h3{display:flex;align-items:center;gap:7px}.income-group h3{color:var(--green)}.expense-group h3{color:var(--red)}
 /* Consistent, polished alignment */
 :root{--content-width:1160px}
 html{scroll-behavior:smooth}
@@ -1799,7 +1800,13 @@ async function refreshModules(){
  }
 }
 function formField(label,id,type="text",placeholder=""){return '<label>'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+placeholder+'" required>'}
-function renderTransactions(){return '<h3>সব লেনদেন</h3><button class="primary" style="width:auto;margin:0 0 12px" onclick="openTx()">＋ নতুন লেনদেন</button>'+(transactions.length?transactions.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.transaction_date)+' · '+(x.type==="income"?"আয়":"ব্যয়")+'</small></span><span style="text-align:right;min-width:110px"><b class="'+(x.type==="income"?"positive":"negative")+'">'+(x.type==="income"?"+":"−")+money(x.amount)+'</b><span class="tx-actions"><button class="tx-edit" onclick="editTransaction(\''+x.id+'\')">সম্পাদনা</button><button class="tx-delete" onclick="deleteTransaction(\''+x.id+'\')">মুছুন</button></span></span></div>').join(''):'<p class="muted">এখনো কোনো লেনদেন নেই।</p>')}
+function renderTransactions(){
+ const renderGroup=(type,title,emptyText)=>{
+  const rows=transactions.filter(x=>x.type===type);
+  return '<section class="section transaction-group '+(type==="income"?"income-group":"expense-group")+'"><h3>'+title+' <small class="muted">('+rows.length+')</small></h3>'+(rows.length?rows.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.transaction_date)+'</small></span><span style="text-align:right;min-width:110px"><b class="'+(type==="income"?"positive":"negative")+'">'+(type==="income"?"+":"−")+money(x.amount)+'</b><span class="tx-actions"><button class="tx-edit" onclick="editTransaction(&quot;'+x.id+'&quot;)">সম্পাদনা</button><button class="tx-delete" onclick="deleteTransaction(&quot;'+x.id+'&quot;)">মুছুন</button></span></span></div>').join(''):'<p class="muted">'+emptyText+'</p>')+'</section>';
+ };
+ return '<div class="transactions-toolbar"><h3>লেনদেন</h3><button class="primary" style="width:auto;margin:0" onclick="openTx()">＋ নতুন লেনদেন</button></div>'+renderGroup("income","আয়","এখনো কোনো আয়ের লেনদেন নেই।")+renderGroup("expense","ব্যয়","এখনো কোনো ব্যয়ের লেনদেন নেই।");
+}
 async function addBudget(){const category=$("budgetCategory").value.trim(),limit=Number($("budgetLimit").value),month=$("budgetMonth").value;if(!category||limit<=0)return;const result=await writeData("budgets","insert",{id:makeLocalId(),family_id:currentFamily.id,category,monthly_limit:limit,month});if(result.error){alert("বাজেট সংরক্ষণ হয়নি: "+result.error.message);return}if(result.queued)alert("অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।");await loadData();showPage("budgets",document.querySelector('[data-page="budgets"]'))}
 async function addAccount(){const name=$("accountName").value.trim(),type=$("accountType").value,balance=Number($("accountBalance").value||0);const result=await writeData("accounts","insert",{id:makeLocalId(),family_id:currentFamily.id,account_name:name,account_type:type,opening_balance:balance});if(result.error){alert("অ্যাকাউন্ট যোগ হয়নি: "+result.error.message);return}if(result.queued)alert("অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।");await loadData();showPage("accounts",document.querySelector('[data-page="accounts"]'))}
 async function removeRow(table,id){if(!confirm("নিশ্চিতভাবে মুছে ফেলবেন?"))return;const result=await writeData(table,"delete",null,[{column:"id",value:id},{column:"family_id",value:currentFamily.id}]);if(result.error){alert("মুছতে সমস্যা: "+result.error.message);return}if(result.queued)alert("মুছে ফেলার অনুরোধ অফলাইনে রাখা হয়েছে। অনলাইনে এলে Sync হবে।");const page=table==="budgets"?"budgets":table==="accounts"?"accounts":table==="debts"?"debts":"savings";await loadData();showPage(page,document.querySelector('[data-page="'+page+'"]'))}
