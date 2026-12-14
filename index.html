@@ -1104,7 +1104,7 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
          <div><small><i class="overview-dot expense-dot"></i>মোট ব্যয়</small><b id="expenseTotal">৳ ০</b></div>
         </div>
        </div>
-       <div class="overview-speedometer overview-comparison"><h3>আয় ও ব্যয়ের তুলনা</h3><div class="comparison-row"><div class="comparison-label"><span>মোট আয়</span><b id="gaugeIncomeValue">৳ ০</b></div><div class="comparison-track"><div id="incomeCompareBar" class="comparison-fill income-fill" style="width:0%"></div></div></div><div class="comparison-row"><div class="comparison-label"><span>মোট ব্যয়</span><b id="gaugeExpenseValue">৳ ০</b></div><div class="comparison-track"><div id="expenseCompareBar" class="comparison-fill expense-fill" style="width:0%"></div></div></div><p class="comparison-note">নির্বাচিত সময়ের মোট আয়ের বিপরীতে ব্যয়</p></div>
+       <div class="overview-speedometer overview-comparison"><h3>আয় ও ব্যয়ের তুলনা</h3><div id="incomeExpenseChart" class="income-expense-chart"><p class="comparison-note">হিসাব লোড হচ্ছে...</p></div></div>
       </div>
      </div>
      <div class="overview-block-heading"><div><span class="overview-eyebrow">QUICK ACTIONS</span><h3>দ্রুত কাজ</h3></div><small>প্রয়োজনীয় কাজ এক ট্যাপে</small></div>
@@ -1498,14 +1498,14 @@ function renderOverview(period){
   $("expenseTotal").textContent=money(expense);
   $("balanceTotal").textContent=money(net);
   $("txCount").textContent=inRange.length.toLocaleString("en-BD");
-  // Compare income and expense using simple data-driven horizontal bars.
+  // Build the comparison chart as fresh HTML on every overview render.
   const safeIncome=Number.isFinite(income)?Math.max(0,income):0;
   const safeExpense=Number.isFinite(expense)?Math.max(0,expense):0;
   const compareMax=Math.max(safeIncome,safeExpense,1);
-  if($("gaugeIncomeValue"))$("gaugeIncomeValue").textContent=money(safeIncome);
-  if($("gaugeExpenseValue"))$("gaugeExpenseValue").textContent=money(safeExpense);
-  if($("incomeCompareBar"))$("incomeCompareBar").style.width=(safeIncome/compareMax*100)+"%";
-  if($("expenseCompareBar"))$("expenseCompareBar").style.width=(safeExpense/compareMax*100)+"%";
+  const incomeWidth=safeIncome/compareMax*100;
+  const expenseWidth=safeExpense/compareMax*100;
+  const chart=$("incomeExpenseChart");
+  if(chart)chart.innerHTML='<div class="comparison-row"><div class="comparison-label"><span>মোট আয়</span><b>'+money(safeIncome)+'</b></div><div class="comparison-track"><div class="comparison-fill income-fill" style="width:'+incomeWidth+'%"></div></div></div><div class="comparison-row"><div class="comparison-label"><span>মোট ব্যয়</span><b>'+money(safeExpense)+'</b></div><div class="comparison-track"><div class="comparison-fill expense-fill" style="width:'+expenseWidth+'%"></div></div></div><p class="comparison-note">নির্বাচিত সময়ের মোট আয়ের বিপরীতে ব্যয়</p>';
  const summaryTitle=$("overviewSummaryTitle");if(summaryTitle)summaryTitle.textContent="";
  const recent=inRange.slice(0,7);
  $("recentList").innerHTML=recent.length?recent.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.transaction_date||"")+(x.description?" · "+esc(x.description):"")+'</small></span><b class="'+(x.type==="income"?"positive":"negative")+'">'+(x.type==="income"?"+":"−")+money(x.amount)+'</b></div>').join(""):'<p class="muted">এই সময়সীমায় কোনো লেনদেন নেই।</p>';
