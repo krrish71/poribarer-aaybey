@@ -1274,6 +1274,11 @@ body.auth-checking #appLoadingOverlay{
  #txModal .modalbox{padding:18px 15px;border-radius:14px}
 }
 
+
+/* Disable pull-to-refresh inside the app on every page except Overview. */
+html.app-page-no-refresh,body.app-page-no-refresh{
+ overscroll-behavior-y:none!important;
+}
 </style>
 </head>
 <body class="light auth-checking">
@@ -1994,6 +1999,8 @@ async function renderAppPage(page,btn,options={}){
   try{history.pushState({poribarerAppBack:true,appPage:page},"",location.pathname+location.search+(page==="overview"?"":"#"+page))}catch(e){}
  }
  activeAppPage=page;
+ document.documentElement.classList.toggle("app-page-no-refresh",page!=="overview");
+ document.body.classList.toggle("app-page-no-refresh",page!=="overview");
  $("dashboardContent").classList.toggle("overview-active",page==="overview");
  const backControl=$("pageBackControl");
  if(backControl){
