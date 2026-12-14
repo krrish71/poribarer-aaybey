@@ -1089,6 +1089,52 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
  applyMobileLayout();
  document.addEventListener("DOMContentLoaded",applyMobileLayout,{once:true});
 })();</script>
+<style>
+
+/* Center and enlarge the income balance summary */
+#dashboardContent .overview-balance-card{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ text-align:center!important;
+}
+#dashboardContent .overview-balance-info{
+ width:100%!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ text-align:center!important;
+}
+#dashboardContent .overview-balance-label{
+ justify-content:center!important;
+ font-size:18px!important;
+}
+#dashboardContent .overview-balance-info>strong{
+ display:block!important;
+ width:100%;
+ text-align:center!important;
+ font-size:clamp(36px,6vw,48px)!important;
+ line-height:1.18!important;
+ margin:14px 0 20px!important;
+}
+#dashboardContent .overview-balance-split{
+ width:100%;
+ justify-content:center!important;
+ gap:clamp(28px,8vw,70px)!important;
+ text-align:center!important;
+}
+#dashboardContent .overview-balance-split div{
+ justify-items:center!important;
+}
+#dashboardContent .overview-balance-split small{
+ justify-content:center!important;
+ font-size:15px!important;
+}
+#dashboardContent .overview-balance-split b{
+ font-size:21px!important;
+}
+
+</style>
 </head>
 <body class="light">
 <div id="appLoadingOverlay" aria-live="polite" aria-label="পেইজ লোড হচ্ছে"><div class="app-loading-content"><div class="app-loading-mark"><img src="./icon.svg" alt=""></div><span class="app-loading-label">লোড হচ্ছে...</span><div class="app-loading-track" aria-hidden="true"><i></i></div></div></div>
