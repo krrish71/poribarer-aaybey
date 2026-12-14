@@ -1174,6 +1174,10 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 }
 
 
+.overview-period-selects{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.overview-period-selects .month-select-wrap{min-width:0}
+.overview-period-selects select{font-size:15px!important;font-weight:750!important;padding-left:9px!important;padding-right:42px!important}
+@media(max-width:480px){.overview-period-control{min-width:0!important;width:min(100%,280px)!important}.overview-period-selects{gap:7px}}
 /* Larger text for the currently selected default month */
 .overview-period-control select#overviewPeriod{font-size:17px!important;font-weight:750!important}
 
@@ -1269,8 +1273,8 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
     <div id="pageBackControl" style="display:none"></div>
 <div id="overviewContent" class="modern-overview">
      <div class="overview-topline">
-      <label class="overview-period-control"><span>পূর্বের আয়-ব্যয়ের হিসাব দেখতে মাস নির্বাচন করুন</span><div class="month-select-wrap"><select id="overviewPeriod" aria-label="পূর্বের আয়-ব্যয়ের হিসাব দেখতে মাস নির্বাচন করুন" onchange="changeOverviewPeriod(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></div></label>
-     <script>(function(){const month=new Date().getMonth(),period=document.getElementById("overviewPeriod");if(period)period.value=String(month+1).padStart(2,"0")})();</script>
+      <label class="overview-period-control"><span>হিসাবের সময় নির্বাচন করুন</span><div class="overview-period-selects"><div class="month-select-wrap"><select id="overviewPeriod" aria-label="মাস নির্বাচন করুন" onchange="changeOverviewPeriod(this.value)"><option value="01">জানুয়ারি</option><option value="02">ফেব্রুয়ারি</option><option value="03">মার্চ</option><option value="04">এপ্রিল</option><option value="05">মে</option><option value="06">জুন</option><option value="07">জুলাই</option><option value="08">আগস্ট</option><option value="09">সেপ্টেম্বর</option><option value="10">অক্টোবর</option><option value="11">নভেম্বর</option><option value="12">ডিসেম্বর</option><option value="all">সব সময়</option></select></div><div class="month-select-wrap"><select id="overviewYear" aria-label="বছর নির্বাচন করুন" onchange="changeOverviewPeriod(document.getElementById('overviewPeriod').value)"></select></div></div></label>
+     <script>(function(){const month=new Date().getMonth(),period=document.getElementById("overviewPeriod"),year=document.getElementById("overviewYear");if(period)period.value=String(month+1).padStart(2,"0");if(year){const y=new Date().getFullYear();for(let n=y;n>=2026;n--)year.add(new Option(String(n),String(n)));year.value=String(y)}})();</script>
      </div>
      <div class="overview-summary-layout">
       <div class="overview-balance-card">
@@ -1579,13 +1583,12 @@ const {data:member,error:memberError}=await db.from("family_members").insert({fa
 if(memberError){msg("familyMessage","পরিবার তৈরি হয়েছে, কিন্তু সদস্য যুক্ত হয়নি: "+memberError.message,"error");return}
 currentFamily=family;currentMember=member;$("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");await loadData()}
 function localDateString(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return y+"-"+m+"-"+d}
-function overviewRange(period){
- const now=new Date(),y=now.getFullYear();
+function overviewRange(period,year){
  if(period==="all")return {start:null,end:null,label:"সব সময়"};
- const month=Number(period)||now.getMonth()+1;
+ const now=new Date(),y=Number(year)||now.getFullYear(),month=Number(period)||now.getMonth()+1;
  const start=y+"-"+String(month).padStart(2,"0")+"-01";
  const end=month===12?(y+1)+"-01-01":y+"-"+String(month+1).padStart(2,"0")+"-01";
- return {start,end,label:["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"][month-1]};
+ return {start,end,label:["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"][month-1]+" "+y};
 }
 async function loadData(){
  const cacheKey="family:"+currentFamily.id+":transactions";
@@ -1627,14 +1630,24 @@ function changeOverviewPeriod(period){
 }
 function renderOverview(period){
  if(!currentFamily)return;
- const selector=$("overviewPeriod");
+ const selector=$("overviewPeriod"),yearSelector=$("overviewYear");
  period=period||currentOverviewPeriod();
  if(selector){
   selector.value=period;
   selector.dataset.defaultMonthApplied="1";
   selector.style.visibility="visible";
  }
- const range=overviewRange(period),inRange=transactions.filter(x=>x.transaction_date&&(!range.start||x.transaction_date>=range.start)&&(!range.end||x.transaction_date<range.end));
+ if(yearSelector){
+  const nowYear=new Date().getFullYear(),years=transactions.map(x=>Number(String(x.transaction_date||"").slice(0,4))).filter(y=>Number.isInteger(y)&&y>=1900&&y<=nowYear+1);
+  const firstYear=Math.min(nowYear,...years),selectedYear=Number(yearSelector.value)||nowYear;
+  yearSelector.innerHTML="";
+  for(let y=nowYear;y>=firstYear;y--)yearSelector.add(new Option(String(y),String(y)));
+  if(!Array.from(yearSelector.options).some(o=>Number(o.value)===selectedYear))yearSelector.add(new Option(String(selectedYear),String(selectedYear)));
+  yearSelector.value=String(selectedYear);
+  yearSelector.disabled=period==="all";
+  yearSelector.style.opacity=period==="all"?"0.55":"1";
+ }
+ const range=overviewRange(period,yearSelector?.value),inRange=transactions.filter(x=>x.transaction_date&&(!range.start||x.transaction_date>=range.start)&&(!range.end||x.transaction_date<range.end));
  const incomeRows=inRange.filter(x=>x.type==="income"),expenseRows=inRange.filter(x=>x.type==="expense");
  const income=incomeRows.reduce((sum,x)=>sum+Number(x.amount||0),0),expense=expenseRows.reduce((sum,x)=>sum+Number(x.amount||0),0),net=income-expense;
  $("incomeTotal").textContent=money(income);
