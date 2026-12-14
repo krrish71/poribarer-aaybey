@@ -1103,7 +1103,7 @@ body.auth-checking #appLoadingOverlay{
  background-color:var(--bg)!important;
  background-image:none!important;
 }
-</style>
+\n/* Prevent visible layout shifts while the saved page and its data are restored on reload. */\nbody.app-initializing #app{visibility:hidden!important;}\n</style>
 
 <script>
 (function(){
@@ -1641,7 +1641,7 @@ async function logout(){await db.auth.signOut();currentUser=null;currentFamily=n
 function showAuth(){document.body.classList.remove("auth-checking","app-active");closeMobileMenu();$("authView").style.display="grid";$("app").style.display="none"}
 async function brandGoHome(){if(!currentUser){showAuth();return}if(!currentFamily){await loadFamily();return}const homeButton=document.querySelector('.side button[data-page="overview"]');await showPage("overview",homeButton)}
 let appInitPromise=null,appInitUserId=null,appReadyUserId=null;
-async function showApp(user){if(!user)return;document.body.classList.remove("auth-checking");if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;appInitUserId=user.id;const initPromise=(async()=>{currentUser=user;document.body.classList.add("app-active");$("authView").style.display="none";$("app").style.display="block";await loadFamily();appReadyUserId=user.id})();appInitPromise=initPromise;try{return await initPromise}finally{if(appInitPromise===initPromise){appInitPromise=null;appInitUserId=null}}}
+async function showApp(user){if(!user)return;document.body.classList.remove("auth-checking");if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;appInitUserId=user.id;const initPromise=(async()=>{currentUser=user;document.body.classList.add("app-active","app-initializing");$("authView").style.display="none";$("app").style.display="block";try{await loadFamily();appReadyUserId=user.id}finally{document.body.classList.remove("app-initializing")}})();appInitPromise=initPromise;try{return await initPromise}finally{if(appInitPromise===initPromise){appInitPromise=null;appInitUserId=null}}}
 async function loadFamily(){ $("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");
 let memberResult=await db.from("family_members").select("id,family_id,member_name,role").eq("user_id",currentUser.id).limit(1).maybeSingle();
 let member=memberResult.data;
