@@ -1065,6 +1065,15 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
 .financial-assistant-avatar .avatar-caption,.financial-assistant-status,.financial-assistant-transcript,.financial-assistant-controls,.financial-assistant-textform,.financial-assistant-foot{display:none!important}
 @media(max-width:760px){.financial-assistant-avatar{width:min(88vw,420px)!important;height:min(88vw,420px)!important;max-height:72vh}}
 
+
+/* Static AI portrait: remove fake lip overlay and audio-reactive ring */
+#financialAssistantAvatar .avatar-mouth{display:none!important}
+#financialAssistantAvatar.speaking .avatar-mouth{display:none!important}
+#financialAssistantAvatar.speaking{
+ box-shadow:0 0 0 8px #ffffff12,0 22px 70px #0009!important;
+ animation:none!important
+}
+#financialAssistantAvatar{animation:none!important}
 </style>
 
 <script>
