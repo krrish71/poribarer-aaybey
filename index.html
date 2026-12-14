@@ -1114,9 +1114,12 @@ body.light #dashboardContent .overview-balance-card{color:#fff}
  flex-direction:column!important;align-items:center!important;text-align:center!important;
 }
 #dashboardContent .overview-balance-label{
- justify-content:center!important;width:100%;font-size:16px!important;
- font-weight:800;color:var(--green)!important;letter-spacing:.1px;
+ justify-content:center!important;width:100%;font-size:20px!important;
+ font-weight:800;color:var(--green)!important;letter-spacing:.1px;line-height:1.35;
  text-shadow:0 1px 10px color-mix(in srgb,var(--green) 18%,transparent);
+}
+@media(max-width:420px){
+ #dashboardContent .overview-balance-label{font-size:18px!important}
 }
 #dashboardContent .overview-balance-icon{
  width:34px;height:34px;border-radius:12px;
