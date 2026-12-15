@@ -1139,6 +1139,37 @@ html.mobile-device #dashboardContent.overview-active .overview-period-month sele
 html.mobile-device #dashboardContent.overview-active .overview-period-year select{
  width:48px!important;min-width:48px!important;transform:none!important;
 }
+
+/* Stable centered period selector on mobile: prevent right drift on login/reload. */
+@media(max-width:760px){
+ #dashboardContent.overview-active .overview-topline{
+  width:100%!important;min-width:0!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:9px!important;padding-left:0!important;padding-right:0!important;
+ }
+ #dashboardContent.overview-active .overview-topline:before{
+  display:block!important;width:100%!important;
+  margin:0!important;text-align:center!important;
+ }
+ #dashboardContent.overview-active .overview-period-control,
+ html.mobile-device #dashboardContent.overview-active .overview-period-control{
+  display:flex!important;flex:0 1 auto!important;
+  width:min(100%,280px)!important;max-width:280px!important;min-width:0!important;
+  align-items:center!important;justify-content:center!important;
+  margin:0 auto!important;text-align:center!important;
+ }
+ #dashboardContent.overview-active .overview-period-control>span{
+  width:100%!important;text-align:center!important;
+ }
+ #dashboardContent.overview-active .overview-period-combined,
+ html.mobile-device #dashboardContent.overview-active .overview-period-combined{
+  display:flex!important;width:158px!important;max-width:100%!important;
+  min-width:158px!important;margin:0 auto!important;
+  box-sizing:border-box!important;justify-content:center!important;
+ }
+}
+
 </style>
 
 <script>
