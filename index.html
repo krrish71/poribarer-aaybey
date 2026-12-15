@@ -2191,9 +2191,32 @@ let activeAppPage="overview";
 const appPageHistory=[];
 let appBackTrapReady=false;
 const appPageTitles={overview:"Overview",transactions:"লেনদেন",budgets:"বাজেট",accounts:"সদস্যভিত্তিক হিসাব",debts:"ধার-দেনা",savings:"সঞ্চয়",salary:"বেতন",reports:"রিপোর্ট",family:"পরিবার",settings:"সেটিংস"};
+let nativeBackListenerReady=false;
+function handleNativeAppBack(){
+ const transactionModal=$("txModal");
+ if(transactionModal&&transactionModal.style.display==="flex"){
+  transactionModal.style.display="none";
+  setTransactionPageRefreshLock(false);
+  return;
+ }
+ if(appPageHistory.length){history.back();return;}
+ if(activeAppPage!=="overview"){goDashboardHome();return;}
+ if(window.confirm("অ্যাপ থেকে বের হতে চান?")){
+  const appPlugin=window.Capacitor?.Plugins?.App;
+  if(appPlugin?.exitApp){appPlugin.exitApp();}
+ }
+}
+function installNativeBackButton(){
+ if(nativeBackListenerReady)return;
+ const appPlugin=window.Capacitor?.Plugins?.App;
+ if(!appPlugin?.addListener)return;
+ nativeBackListenerReady=true;
+ appPlugin.addListener("backButton",handleNativeAppBack).catch(error=>{nativeBackListenerReady=false;console.warn("Native back listener unavailable",error)});
+}
 function installAppBackNavigation(){
  if(appBackTrapReady)return;
  appBackTrapReady=true;
+ installNativeBackButton();
  try{history.pushState({poribarerAppBack:true,appPage:activeAppPage},"",location.href)}catch(e){}
  window.addEventListener("popstate",function(){
   if(transactionClosePending){transactionClosePending=false;return;}
