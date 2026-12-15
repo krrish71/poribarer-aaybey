@@ -54,16 +54,16 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Poribarer-aaybey.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/aaybey.apk
 
       - name: Publish APK on GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-v1.0.${{ github.run_number }}
-          name: Poribarer aaybey Android v1.0.${{ github.run_number }}
+          name: aaybey Android v1.0.${{ github.run_number }}
           body: |
-            Installable Android APK for Poribarer aaybey.
+            Installable Android APK for aaybey.
             This build connects to the existing Supabase backend.
             Install the APK on Android. If prompted, allow installation from this source.
-          files: android/app/build/outputs/apk/debug/Poribarer-aaybey.apk
+          files: android/app/build/outputs/apk/debug/aaybey.apk
           make_latest: true
