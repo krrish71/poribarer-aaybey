@@ -2038,7 +2038,9 @@ window.sendFinancialAssistantText=sendFinancialAssistantText;
 })();
 
 function pageShell(title,body){
- $("pageExtra").innerHTML=body;
+ const pageExtra=$("pageExtra");
+ pageExtra.innerHTML=body;
+ pageExtra.style.display="block";
 }
 function renderSettingsPage(){
  const cards=[["dark","Midnight","গাঢ় নীল","#0b1220","#35d39a"],["light","Light","পরিষ্কার ও উজ্জ্বল","#f3f6fb","#079b6b"],["ocean","Ocean","সমুদ্রের নীল","#071a2b","#43d9c1"],["forest","Forest","প্রাকৃতিক সবুজ","#101d18","#8bd66b"],["sunset","Sunset","উষ্ণ বেগুনি-কমলা","#241727","#ffb36b"],["rose","Rose","সফট রোজ","#251923","#ff9fc5"]];
@@ -2132,7 +2134,8 @@ async function renderAppPage(page,btn,options={}){
  if(window.matchMedia("(max-width:760px)").matches||document.documentElement.classList.contains("mobile-device"))closeMobileMenu();
  document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.remove("active"));
  const activeButton=btn||document.querySelector('.side button[data-page="'+page+'"]');if(activeButton)activeButton.classList.add("active");
- $("overviewContent").style.display=page==="overview"?"":"none";$("pageExtra").style.display=page==="overview"?"none":"block";
+ $("overviewContent").style.display=page==="overview"?"":"none";$("pageExtra").style.display="none";
+ if(page==="overview")$("pageExtra").innerHTML="";
  if(page==="overview"){
   const periodSelector=$("overviewPeriod");
   if(periodSelector){periodSelector.value=currentOverviewPeriod();periodSelector.style.visibility="visible"}
