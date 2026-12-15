@@ -1465,7 +1465,15 @@ function getExpiredBackgroundExit(){
   return false;
  }catch(error){return false}
 }
-let forceLoginAfterBackgroundExit=getExpiredBackgroundExit();
+function getBackgroundExitOnStartup(){
+ try{
+  const raw=localStorage.getItem(APP_BACKGROUND_LOGOUT_KEY);
+  if(!raw)return false;
+  localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY);
+  return true;
+ }catch(error){return false}
+}
+let forceLoginAfterBackgroundExit=getBackgroundExitOnStartup();
 async function signOutForBackgroundExit(){
  if(appBackgroundLogoutTimer){clearTimeout(appBackgroundLogoutTimer);appBackgroundLogoutTimer=null}
  try{localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY)}catch(error){}
