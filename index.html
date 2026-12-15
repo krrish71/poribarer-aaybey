@@ -1348,6 +1348,21 @@ html.app-page-no-refresh,body.app-page-no-refresh{
  overscroll-behavior-y:none!important;
  touch-action:pan-y!important;
 }
+
+/* Keep the year text centered inside the month/year selector after auth and reload. */
+#dashboardContent.overview-active .overview-period-combined{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#dashboardContent.overview-active .overview-period-year{
+ display:flex!important;flex:0 0 52px!important;width:52px!important;min-width:52px!important;
+ align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;
+}
+#dashboardContent.overview-active .overview-period-year select#overviewYear{
+ display:block!important;box-sizing:border-box!important;
+ width:52px!important;min-width:52px!important;max-width:52px!important;
+ margin:0!important;padding:0!important;transform:none!important;
+ text-align:center!important;text-align-last:center!important;direction:ltr!important;
+}
 </style>
 </head>
 <body class="light auth-checking">
