@@ -1758,7 +1758,7 @@ let family=familyResult.data;
 if(!familyResult.error&&family)await offlineStoreSet("family:"+member.family_id+":info",family);
 if(familyResult.error||!family)family=await offlineStoreGet("family:"+member.family_id+":info");
 if(!family){msg("familyMessage","পরিবারের তথ্য অফলাইনে পাওয়া যায়নি। একবার অনলাইনে Sync করুন।","error");return}
-currentFamily=family;await loadData();appPageHistory.length=0;activeAppPage="overview";persistCurrentPage("overview");document.querySelectorAll(".side button[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page==="overview"));
+currentFamily=family;await loadData();appPageHistory.length=0;await showPage("overview",document.querySelector('.side button[data-page="overview"]'),{skipHistory:true,dataAlreadyLoaded:true});
 }
 async function createFamily(){const name=$("familyName").value.trim();if(!name){msg("familyMessage","পরিবারের নাম লিখুন।","error");return}
 const {data:family,error}=await db.from("families").insert({name,created_by:currentUser.id}).select("id,name").single();
