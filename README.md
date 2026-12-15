@@ -1,27 +1,28 @@
 # Poribarer Aaybey
 
-**পরিবারের আয়-ব্যয়ের হিসাব রাখার ওয়েব অ্যাপ।**
+**পরিবারের আয়-ব্যয়ের হিসাব রাখার Android অ্যাপ।**
 
-## ডাউনলোড
+## 📲 সরাসরি Android অ্যাপ ডাউনলোড
 
-- **[Download ZIP — সর্বশেষ সংস্করণ](https://github.com/krrish71/poribarer-aaybey/archive/refs/heads/main.zip)**
-- [স্থিতিশীল ব্যাকআপ ZIP](https://github.com/krrish71/poribarer-aaybey/archive/refs/heads/backup/stable-before-hosting-change.zip)
+**[Poribarer aaybey ডাউনলোড করুন (APK)](https://github.com/krrish71/poribarer-aaybey/releases/latest/download/app-debug.apk)**
+
+এই লিংকটি সরাসরি APK ফাইল ডাউনলোড করবে। অন্য কাউকে এই লিংক পাঠালেই সে Android ফোনে অ্যাপটি ডাউনলোড করতে পারবে।
+
+### ইনস্টল করার নিয়ম
+1. Android ফোনে উপরের ডাউনলোড লিংকে চাপ দিন।
+2. ডাউনলোড শেষ হলে APK ফাইলটি খুলুন।
+3. ফোন অনুমতি চাইলে এই উৎস থেকে অ্যাপ ইনস্টল করার অনুমতি দিন।
+4. Install চাপুন, তারপর অ্যাপ খুলে নিজের Email/Password অথবা Google দিয়ে প্রবেশ করুন।
+
+> **নোট:** Android নিরাপত্তা সতর্কতা দেখাতে পারে, কারণ APK-টি Google Play Store-এর বাইরে থেকে ইনস্টল হচ্ছে।
+
+## 🔄 ডেটা ও একাধিক ফোন
+অ্যাপটি আগের Supabase backend ব্যবহার করে। Supabase বন্ধ বা বাদ দেওয়া হয়নি। একই অ্যাকাউন্ট দিয়ে একাধিক ফোনে লগইন করলে একই পরিবারের ডেটা ব্যবহার করা যাবে।
+
+## সোর্স কোড
 - [GitHub Repository](https://github.com/krrish71/poribarer-aaybey)
-
-### মোবাইলে ZIP ডাউনলোড করার নিয়ম
-1. উপরের **Download ZIP** লিংকে চাপ দিন।
-2. ZIP ফাইলটি ফোনের Downloads ফোল্ডারে সেভ হবে।
-3. ZIP খুললে অ্যাপের সোর্স ফাইলগুলো পাবেন।
-
-> **গুরুত্বপূর্ণ:** ZIP হলো অ্যাপের সোর্স কোড; এটি Android APK নয়। ZIP ডাউনলোড করলেই সরাসরি ইনস্টল হবে না। অ্যাপটি চালাতে ওয়েব হোস্টিং এবং সংযুক্ত Supabase backend প্রয়োজন।
-
-## Backend ও ডেটা
-এই প্রকল্পে Supabase ব্যবহার করা হয়েছে—লগইন, ডেটাবেস এবং একাধিক ডিভাইসে একই পরিবারের ডেটা সিঙ্ক করার জন্য। GitHub-এ সোর্স কোড প্রকাশ করা মানে Supabase বন্ধ করা নয়। Supabase প্রকল্পটি চালু থাকতে হবে।
+- [সর্বশেষ সোর্স ZIP](https://github.com/krrish71/poribarer-aaybey/archive/refs/heads/main.zip)
 
 ## নিরাপত্তা
 - কোনো ব্যক্তিগত আয়-ব্যয়ের ডেটা, পাসওয়ার্ড, service-role key বা API secret এই repository-তে রাখা উচিত নয়।
-- Frontend-এ ব্যবহৃত Supabase publishable key গোপন key নয়; ডেটার নিরাপত্তা অবশ্যই Supabase Row Level Security (RLS) নীতির ওপর নির্ভর করবে।
-- নিজের Supabase project-এ ব্যবহার করতে হলে নিজের backend configuration ও security policies সেট করতে হবে।
-
-## বর্তমান অবস্থা
-এই repository-তে ওয়েব অ্যাপের সোর্স ফাইল এবং Supabase function code রাখা আছে। এটি Android APK বা স্বয়ংক্রিয়ভাবে deploy করা hosted app নয়।
+- Frontend-এ ব্যবহৃত Supabase publishable key গোপন key নয়; ডেটার নিরাপত্তা Supabase Row Level Security (RLS) নীতির ওপর নির্ভর করে।
