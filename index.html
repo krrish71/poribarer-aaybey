@@ -1467,6 +1467,8 @@ function getExpiredBackgroundExit(){
 }
 function getBackgroundExitOnStartup(){
  try{
+  const navigation=performance.getEntriesByType("navigation")[0];
+  if(navigation?.type==="reload"){localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY);return false}
   const raw=localStorage.getItem(APP_BACKGROUND_LOGOUT_KEY);
   if(!raw)return false;
   localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY);
