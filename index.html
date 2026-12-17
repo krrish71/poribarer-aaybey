@@ -1494,6 +1494,10 @@ html.app-page-no-refresh,body.app-page-no-refresh{
          <div><small><i class="overview-dot income-dot"></i>মোট আয়</small><b id="incomeTotal">৳ ০</b></div>
          <div><small><i class="overview-dot expense-dot"></i>মোট ব্যয়</small><b id="expenseTotal">৳ ০</b></div>
         </div>
+        <div id="previousMonthBalance" style="width:100%;margin-top:15px;padding-top:12px;border-top:1px solid #ffffff35;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;text-align:left">
+         <span style="font-size:12px;line-height:1.55;color:#d9f8ed;max-width:70%">গত মাসের আয় থেকে খরচের পর অবশিষ্ট টাকা</span>
+         <b id="previousMonthBalanceAmount" style="font-size:14px;color:#fff;white-space:nowrap">৳ ০</b>
+        </div>
        </div>
        
       </div>
@@ -1939,6 +1943,12 @@ function renderOverview(period){
  $("incomeTotal").textContent=money(income);
   $("expenseTotal").textContent=money(expense);
   $("balanceTotal").textContent=money(net);
+  const currentDate=new Date(),previousMonthStart=localDateString(new Date(currentDate.getFullYear(),currentDate.getMonth()-1,1)),currentMonthStart=localDateString(new Date(currentDate.getFullYear(),currentDate.getMonth(),1));
+  const previousMonthRows=transactions.filter(x=>x.transaction_date&&x.transaction_date>=previousMonthStart&&x.transaction_date<currentMonthStart);
+  const previousMonthIncome=previousMonthRows.filter(x=>x.type==="income").reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const previousMonthExpense=previousMonthRows.filter(x=>x.type==="expense").reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const previousMonthBalanceAmount=$("previousMonthBalanceAmount");
+  if(previousMonthBalanceAmount){previousMonthBalanceAmount.textContent=money(previousMonthIncome-previousMonthExpense);previousMonthBalanceAmount.style.color=previousMonthIncome-previousMonthExpense<0?"#ffd0d0":"#fff";}
   $("txCount").textContent=inRange.length.toLocaleString("en-BD");
   // Build the comparison chart as fresh HTML on every overview render.
   const safeIncome=Number.isFinite(income)?Math.max(0,income):0;
