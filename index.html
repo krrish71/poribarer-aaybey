@@ -1413,6 +1413,14 @@ html.app-page-no-refresh,body.app-page-no-refresh{
 
 
 /* Previous-month balance: centered as one group, with readable type. */
+#dashboardContent .previous-month-balance{animation:balanceFadeUp .65s cubic-bezier(.2,.75,.25,1) both}
+#dashboardContent #allPreviousBalance{animation-delay:.12s}
+#dashboardContent .previous-month-balance-amount{display:inline-block;transform-origin:center}
+#dashboardContent .previous-month-balance-amount.balance-counting{animation:balancePop .28s ease-out}
+@keyframes balanceFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes balancePop{0%{transform:scale(.96);opacity:.65}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#dashboardContent .previous-month-balance,#dashboardContent .previous-month-balance-amount.balance-counting{animation:none!important}}
+
 #dashboardContent .previous-month-balance{width:100%;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 7px;text-align:center;white-space:normal;color:var(--text)}
 #dashboardContent .previous-month-balance>span{font-size:clamp(12px,3.4vw,15px);line-height:1.4;color:var(--text);font-weight:700;white-space:normal;flex:0 1 auto;min-width:0;text-align:center}
 #dashboardContent .previous-month-balance-amount{font-size:clamp(14px,3.8vw,17px);line-height:1.35;color:var(--green);font-weight:850;white-space:nowrap;flex:0 0 auto;font-variant-numeric:tabular-nums}
@@ -1956,16 +1964,32 @@ function renderOverview(period){
   const previousMonthRows=transactions.filter(x=>x.transaction_date&&x.transaction_date>=previousMonthStart&&x.transaction_date<currentMonthStart);
   const previousMonthIncome=previousMonthRows.filter(x=>x.type==="income").reduce((sum,x)=>sum+Number(x.amount||0),0);
   const previousMonthExpense=previousMonthRows.filter(x=>x.type==="expense").reduce((sum,x)=>sum+Number(x.amount||0),0);
-  const previousMonthNet=previousMonthIncome-previousMonthExpense;
+  function animateBalanceAmount(element,value){
+ if(!element)return;
+ const target=Number(value)||0;
+ const duration=850;
+ const start=performance.now();
+ element.classList.remove("balance-counting");
+ void element.offsetWidth;
+ element.classList.add("balance-counting");
+ function tick(now){
+  const progress=Math.min(1,(now-start)/duration);
+  const eased=1-Math.pow(1-progress,3);
+  element.textContent=money(Math.round(target*eased));
+  if(progress<1)requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+}
+const previousMonthNet=previousMonthIncome-previousMonthExpense;
   const previousMonthBalanceAmount=$("previousMonthBalanceAmount");
-  if(previousMonthBalanceAmount){previousMonthBalanceAmount.textContent=money(previousMonthNet);previousMonthBalanceAmount.style.color=previousMonthNet<0?"var(--red)":"var(--green)";}
+  if(previousMonthBalanceAmount){animateBalanceAmount(previousMonthBalanceAmount,previousMonthNet);previousMonthBalanceAmount.style.color=previousMonthNet<0?"var(--red)":"var(--green)";}
   // Cumulative net of every completed month, independent of the selected dashboard month.
   const allPreviousRows=transactions.filter(x=>x.transaction_date&&x.transaction_date<currentMonthStart);
   const allPreviousIncome=allPreviousRows.filter(x=>x.type==="income").reduce((sum,x)=>sum+Number(x.amount||0),0);
   const allPreviousExpense=allPreviousRows.filter(x=>x.type==="expense").reduce((sum,x)=>sum+Number(x.amount||0),0);
   const allPreviousNet=allPreviousIncome-allPreviousExpense;
   const allPreviousBalanceAmount=$("allPreviousBalanceAmount");
-  if(allPreviousBalanceAmount){allPreviousBalanceAmount.textContent=money(allPreviousNet);allPreviousBalanceAmount.style.color=allPreviousNet<0?"var(--red)":"var(--green)";}
+  if(allPreviousBalanceAmount){animateBalanceAmount(allPreviousBalanceAmount,allPreviousNet);allPreviousBalanceAmount.style.color=allPreviousNet<0?"var(--red)":"var(--green)";}
   $("txCount").textContent=inRange.length.toLocaleString("en-BD");
   // Build the comparison chart as fresh HTML on every overview render.
   const safeIncome=Number.isFinite(income)?Math.max(0,income):0;
