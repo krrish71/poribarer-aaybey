@@ -1903,7 +1903,6 @@ async function loadData(){
  const {data:memberRows,error:memberError}=await queryWithTimeout(db.from("family_members").select("id,member_name").eq("family_id",currentFamily.id).order("created_at"),"সদস্যের তালিকা",7000);
  if(!memberError){familyMembers=memberRows||[];await offlineStoreSet("family:"+currentFamily.id+":members",familyMembers)}
  else familyMembers=(await offlineStoreGet("family:"+currentFamily.id+":members"))||[];
- await ensureCurrentMonthSalary();
  const monthStart=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1));
  const {data:budgetRows,error:budgetError}=await queryWithTimeout(db.from("budgets").select("*").eq("family_id",currentFamily.id).eq("month",monthStart).order("category"),"বাজেট",7000);
  if(!budgetError){budgets=budgetRows||[];await offlineStoreSet("family:"+currentFamily.id+":budgets",budgets)}
@@ -2074,26 +2073,6 @@ async function addSalaryTemplate(){
  if(result.error){alert("নতুন বেতন সেট হয়নি: "+result.error.message);return}
  if(result.queued||previous.queued)alert("অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।");
  await loadData();showPage("salary",document.querySelector('[data-page="salary"]'))
-}
-async function ensureCurrentMonthSalary(){
- if(!currentFamily||!navigator.onLine||!salaryTemplates?.length)return;
- const month=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1));
- const monthKey=month.slice(0,7),today=localDateString();
- const templates=[...salaryTemplates].sort((a,b)=>String(b.effective_from||"").localeCompare(String(a.effective_from||"")));
- const latestByMember=new Map();
- for(const item of templates){if(item.active!==false&&!latestByMember.has(String(item.member_id)))latestByMember.set(String(item.member_id),item)}
- for(const [memberId,template] of latestByMember){
-  if(String(template.effective_from||"").slice(0,7)>monthKey)continue;
-  if(salaryEntries.some(x=>String(x.member_id)===memberId&&String(x.salary_month||"").slice(0,7)===monthKey))continue;
-  const amount=Number(template.salary_amount);
-  if(!Number.isFinite(amount)||amount<=0)continue;
-  const entry={id:makeLocalId(),family_id:currentFamily.id,member_id:template.member_id,salary_month:month,amount,payment_date:today};
-  const saved=await writeData("salary_entries","insert",entry);
-  if(saved.error){console.warn("মাসিক বেতন তৈরি হয়নি:",saved.error.message);continue}
-  const tx={id:makeLocalId(),family_id:currentFamily.id,member_id:template.member_id,type:"income",amount,category:"বেতন",description:"মাসিক বেতন",transaction_date:today,salary_month:month};
-  const income=await writeData("transactions","insert",tx);
-  if(income.error)console.warn("বেতনের আয় লেনদেন তৈরি হয়নি:",income.error.message);
- }
 }
 function renderSalaryPage(){
  pageShell("বেতন ও নিয়মিত আয়",'<h3>মাসিক বেতন সেট করুন</h3>'+formField("মাসিক বেতন (৳)","salaryAmount","number")+formField("কার্যকর হওয়ার তারিখ","salaryFrom","date")+'<button class="primary" onclick="addSalaryTemplate()">বেতন সেট করুন</button><hr><h3>বেতন পেয়েছেন</h3>'+formField("মাস","salaryMonth","month")+formField("প্রাপ্ত বেতন (৳)","salaryPaid","number")+'<button class="primary" onclick="recordSalary()">বেতন আয় হিসেবে যোগ</button><hr><h3>বেতন ইতিহাস</h3>'+(salaryEntries.map(x=>'<div class="rowitem"><span>'+esc(x.salary_month)+'</span><b>'+money(x.amount)+'</b></div>').join("")||'<p class="muted">কোনো বেতন এন্ট্রি নেই।</p>'));
@@ -2342,7 +2321,7 @@ async function renderAppPage(page,btn,options={}){
  }
  if(page==="transactions"){pageShell("লেনদেন",renderTransactions());return}
  await refreshModules();
- if(page==="salary"){await ensureCurrentMonthSalary();pageShell("বেতন ও নিয়মিত আয়",renderSalaryPage());return}
+ if(page==="salary"){pageShell("বেতন ও নিয়মিত আয়",renderSalaryPage());return}
  if(page==="budgets"){
   const month=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1)).slice(0,7);
   let list=[];
