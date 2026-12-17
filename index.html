@@ -2321,7 +2321,7 @@ async function renderAppPage(page,btn,options={}){
  }
  if(page==="transactions"){pageShell("লেনদেন",renderTransactions());return}
  await refreshModules();
- if(page==="salary"){pageShell("বেতন ও নিয়মিত আয়",renderSalaryPage());return}
+ if(page==="salary"){renderSalaryPage();return}
  if(page==="budgets"){
   const month=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1)).slice(0,7);
   let list=[];
