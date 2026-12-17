@@ -1614,53 +1614,45 @@ html.app-page-no-refresh,body.app-page-no-refresh{
 const SUPABASE_URL="https://cfwawizlncxdicjvngfw.supabase.co";
 const SUPABASE_KEY="sb_publishable_2AF1VMJg2CrpEzEVQE-S6g_ijXDho3Y";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-// Sign out locally 10 seconds after the app is sent to the background.
-const APP_BACKGROUND_LOGOUT_KEY="poribarer-aaybey-background-at";
-const APP_BACKGROUND_LOGOUT_MS=10000;
-let appBackgroundLogoutTimer=null;
-function getExpiredBackgroundExit(){
+// Sign out locally after 15 seconds without app activity, including while in background.
+const APP_IDLE_LOGOUT_KEY="poribarer-aaybey-last-activity";
+const APP_IDLE_LOGOUT_MS=15000;
+let appIdleLogoutTimer=null;
+function getExpiredIdleExit(){
  try{
-  const raw=localStorage.getItem(APP_BACKGROUND_LOGOUT_KEY);
+  const raw=localStorage.getItem(APP_IDLE_LOGOUT_KEY);
   if(!raw)return false;
   const elapsed=Date.now()-Number(raw);
-  if(!Number.isFinite(elapsed)||elapsed<0){localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY);return false}
-  if(elapsed>=APP_BACKGROUND_LOGOUT_MS){localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY);return true}
-  localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY);
-  return false;
+  return Number.isFinite(elapsed)&&elapsed>=APP_IDLE_LOGOUT_MS;
  }catch(error){return false}
 }
-function getBackgroundExitOnStartup(){
- try{
-  const navigation=performance.getEntriesByType("navigation")[0];
-  if(navigation?.type==="reload"){localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY);return false}
-  const raw=localStorage.getItem(APP_BACKGROUND_LOGOUT_KEY);
-  if(!raw)return false;
-  localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY);
-  return true;
- }catch(error){return false}
-}
-let forceLoginAfterBackgroundExit=getBackgroundExitOnStartup();
+let forceLoginAfterBackgroundExit=getExpiredIdleExit();
 async function signOutForBackgroundExit(){
- if(appBackgroundLogoutTimer){clearTimeout(appBackgroundLogoutTimer);appBackgroundLogoutTimer=null}
- try{localStorage.removeItem(APP_BACKGROUND_LOGOUT_KEY)}catch(error){}
+ if(appIdleLogoutTimer){clearTimeout(appIdleLogoutTimer);appIdleLogoutTimer=null}
+ try{localStorage.removeItem(APP_IDLE_LOGOUT_KEY)}catch(error){}
  forceLoginAfterBackgroundExit=true;
  try{await db.auth.signOut({scope:"local"})}
- catch(error){console.warn("Automatic local sign-out:",error)}
+ catch(error){console.warn("Automatic idle sign-out:",error)}
  appReadyUserId=null;appInitPromise=null;appInitUserId=null;
  currentUser=null;currentFamily=null;currentMember=null;
  showAuth();
  forceLoginAfterBackgroundExit=false;
 }
+function resetAppIdleLogoutTimer(){
+ if(!currentUser)return;
+ try{localStorage.setItem(APP_IDLE_LOGOUT_KEY,String(Date.now()))}catch(error){}
+ if(appIdleLogoutTimer)clearTimeout(appIdleLogoutTimer);
+ appIdleLogoutTimer=setTimeout(()=>{
+  if(currentUser&&Date.now()-Number(localStorage.getItem(APP_IDLE_LOGOUT_KEY)||0)>=APP_IDLE_LOGOUT_MS)signOutForBackgroundExit();
+ },APP_IDLE_LOGOUT_MS);
+}
+["pointerdown","touchstart","keydown","scroll","input","click"].forEach(eventName=>{
+ document.addEventListener(eventName,resetAppIdleLogoutTimer,{passive:true});
+});
 document.addEventListener("visibilitychange",()=>{
- if(document.visibilityState==="hidden"){
-  try{localStorage.setItem(APP_BACKGROUND_LOGOUT_KEY,String(Date.now()))}catch(error){}
-  if(appBackgroundLogoutTimer)clearTimeout(appBackgroundLogoutTimer);
-  appBackgroundLogoutTimer=setTimeout(()=>{
-   if(document.visibilityState==="hidden")signOutForBackgroundExit();
-  },APP_BACKGROUND_LOGOUT_MS);
- }else{
-  if(appBackgroundLogoutTimer){clearTimeout(appBackgroundLogoutTimer);appBackgroundLogoutTimer=null}
-  if(getExpiredBackgroundExit())signOutForBackgroundExit();
+ if(document.visibilityState==="visible"){
+  if(getExpiredIdleExit())signOutForBackgroundExit();
+  else resetAppIdleLogoutTimer();
  }
 });
 const OFFLINE_DB_NAME="poribarer-aaybey-offline",OFFLINE_DB_VERSION=1;
@@ -2445,7 +2437,7 @@ async function renderAppPage(page,btn,options={}){
 }
 
 function getSavedCurrentPage(userId){const allowed=["overview","transactions","budgets","accounts","debts","savings","reports","family","settings"];try{const saved=(userId&&localStorage.getItem("poribarer-page:"+userId))||localStorage.getItem("poribarer-current-page")||sessionStorage.getItem("poribarer-current-page");return allowed.includes(saved)?saved:"overview"}catch(e){return "overview"}}
-async function openAuthenticatedApp(user,initialPage="overview"){try{await showApp(user,initialPage)}catch(error){console.error("Dashboard initialization failed:",error);const message="লগইন হয়েছে, কিন্তু Dashboard লোড হয়নি: "+(error?.message||"অজানা সমস্যা");const target=$("familyMessage")||$("authMessage");if(target)msg(target.id,message,"error");document.body.classList.add("app-active");$("authView").style.display="none";$("app").style.display="block"}}
+async function openAuthenticatedApp(user,initialPage="overview"){try{if(!forceLoginAfterBackgroundExit)resetAppIdleLogoutTimer();await showApp(user,initialPage)}catch(error){console.error("Dashboard initialization failed:",error);const message="লগইন হয়েছে, কিন্তু Dashboard লোড হয়নি: "+(error?.message||"অজানা সমস্যা");const target=$("familyMessage")||$("authMessage");if(target)msg(target.id,message,"error");document.body.classList.add("app-active");$("authView").style.display="none";$("app").style.display="block"}}
 db.auth.onAuthStateChange((event,session)=>{if(session?.user&&!forceLoginAfterBackgroundExit){setTimeout(()=>{if(!forceLoginAfterBackgroundExit){openAuthenticatedApp(session.user,"overview")}},0)}else if(event==="SIGNED_OUT"){appReadyUserId=null;appInitPromise=null;appInitUserId=null;currentUser=null;currentFamily=null;currentMember=null;showAuth()}});
 (async()=>{let timer;try{if(forceLoginAfterBackgroundExit){await db.auth.signOut({scope:"local"});forceLoginAfterBackgroundExit=false}const result=await Promise.race([db.auth.getSession(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error("সেশন যাচাই করতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার খুলুন।")),10000)})]);if(result.error)throw result.error;if(result.data?.session?.user)await openAuthenticatedApp(result.data.session.user,"overview");else showAuth()}catch(error){console.error("Startup auth check failed:",error);showAuth();msg("authMessage",error?.message||"লগইন সেশন যাচাই করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।","error")}finally{if(timer)clearTimeout(timer)}})();
 </script>
