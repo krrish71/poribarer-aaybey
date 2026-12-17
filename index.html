@@ -2034,7 +2034,6 @@ async function deleteTransaction(id){
  }
  transactions=(transactions||[]).filter(x=>String(x.id)!==String(id));await offlineStoreSet("family:"+currentFamily.id+":transactions",transactions);
  if(activeAppPage==="transactions")pageShell("লেনদেন",renderTransactions());
- if(activeAppPage==="salary"){await refreshModules();await showPage("salary",document.querySelector('[data-page="salary"]'))}
  renderOverview($("overviewPeriod")?.value||currentOverviewPeriod());
  if(result.queued)alert("মুছে ফেলার অনুরোধ অফলাইনে রাখা হয়েছে। ইন্টারনেট ফিরলে Sync হবে।")
 }
