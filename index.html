@@ -1169,6 +1169,7 @@ html.mobile-device #dashboardContent.overview-active .overview-period-year selec
  }
 }
 
+.category-shortcuts{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:4px}.category-shortcuts .linkbtn{margin:0;padding:5px 0}.category-shortcuts .category-clear{color:var(--red)}
 </style>
 
 <script>
@@ -1546,7 +1547,7 @@ html.app-page-no-refresh,body.app-page-no-refresh{
  <div class="modalbox">
  <form id="txForm"><input id="txType" type="hidden" value="expense">
  <label>পরিমাণ (৳)</label><input id="txAmount" type="number" min="1" step="0.01" required><div class="quick-amounts" aria-label="দ্রুত পরিমাণ যোগ করুন"><button type="button" onclick="addQuickAmount(100)">১০০</button><button type="button" onclick="addQuickAmount(500)">৫০০</button><button type="button" onclick="addQuickAmount(1000)">১০০০</button><button type="button" onclick="addQuickAmount(5000)">৫০০০</button><button type="button" class="clear-amount" onclick="clearQuickAmount()">মুছুন</button></div>
- <label>খাত</label><input id="txCategory" placeholder="যেমন: বাজার, বেতন, বাসা ভাড়া" required><div class="category-shortcuts"><button type="button" class="linkbtn" onclick="setSalaryCategory()">＋ বেতন</button><button type="button" class="linkbtn" onclick="setOtherCategory()">＋ অন্যান্য</button><button type="button" class="linkbtn" onclick="clearTransactionCategory()">মুছুন</button></div>
+ <label>খাত</label><input id="txCategory" placeholder="যেমন: বাজার, বেতন, বাসা ভাড়া" required><div class="category-shortcuts"><button type="button" class="linkbtn" onclick="setSalaryCategory()">＋ বেতন</button><button type="button" class="linkbtn" onclick="setOtherCategory()">＋ অন্যান্য</button><button type="button" class="linkbtn category-clear" onclick="clearTransactionCategory()">মুছুন</button></div>
  <label>বিবরণ (ঐচ্ছিক)</label><input id="txDescription" placeholder="সংক্ষিপ্ত বিবরণ">
  <label>অ্যাকাউন্ট (ঐচ্ছিক)</label><select id="txAccount"><option value="">সাধারণ হিসাব</option></select>
  <label>তারিখ</label><input id="txDate" type="date" required>
