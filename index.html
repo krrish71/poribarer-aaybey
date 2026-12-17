@@ -2070,16 +2070,20 @@ function renderSalaryPage(){
  $("salaryFrom").value=localDateString();$("salaryMonth").value=localDateString().slice(0,7);if(salaryTemplates[0])$("salaryAmount").value=salaryTemplates[0].salary_amount;
 }
 async function recordSalary(){
- const month=$("salaryMonth").value+"-01",amount=Number($("salaryPaid").value),today=localDateString();
- if(!$("salaryMonth").value||!Number.isFinite(amount)||amount<=0){alert("বেতনের মাস ও সঠিক টাকার পরিমাণ দিন।");return}
- const entry=await writeData("salary_entries","insert",{id:makeLocalId(),family_id:currentFamily.id,member_id:currentMember.id,salary_month:month,amount,payment_date:today});
+ const salaryMonthValue=$("salaryMonth").value,month=salaryMonthValue+"-01",amount=Number($("salaryPaid").value),today=localDateString();
+ if(!salaryMonthValue||!Number.isFinite(amount)||amount<=0){alert("বেতনের মাস ও সঠিক টাকার পরিমাণ দিন।");return}
+ const salaryEntry={id:makeLocalId(),family_id:currentFamily.id,member_id:currentMember.id,salary_month:month,amount,payment_date:today};
+ const entry=await writeData("salary_entries","insert",salaryEntry);
  if(entry.error){alert("বেতন এন্ট্রি হয়নি: "+entry.error.message);return}
- const tx=await writeData("transactions","insert",{id:makeLocalId(),family_id:currentFamily.id,member_id:currentMember.id,type:"income",amount,category:"বেতন",description:"মাসিক বেতন",transaction_date:today,salary_month:month});
- if(tx.error){alert("বেতন ইতিহাসে সংরক্ষিত, তবে আয় হিসেবে যোগ হয়নি: "+tx.error.message);await refreshModules();renderSalaryPage();return}
- // writeData updates the local transaction cache immediately; refresh every visible total/list now.
+ // Ensure the new salary row is visible immediately, independent of a background refresh.
+ salaryEntries=[salaryEntry,...(salaryEntries||[]).filter(x=>x.id!==salaryEntry.id)];
+ await offlineStoreSet("family:"+currentFamily.id+":salaryEntries",salaryEntries);
+ renderSalaryPage();
+ const transaction={id:makeLocalId(),family_id:currentFamily.id,member_id:currentMember.id,type:"income",amount,category:"বেতন",description:"মাসিক বেতন",transaction_date:today,salary_month:month};
+ const tx=await writeData("transactions","insert",transaction);
+ if(tx.error){alert("বেতন ইতিহাসে সংরক্ষিত, তবে আয় হিসেবে যোগ হয়নি: "+tx.error.message);return}
  renderOverview($("overviewPeriod")?.value||currentOverviewPeriod());
  if(activeAppPage==="transactions")pageShell("লেনদেন",renderTransactions());
- await refreshModules();renderSalaryPage();renderOverview($("overviewPeriod")?.value||currentOverviewPeriod());
  if(entry.queued||tx.queued)alert("বেতন অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।");
 }
 function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
