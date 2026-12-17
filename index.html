@@ -2074,11 +2074,13 @@ async function recordSalary(){
  if(!$("salaryMonth").value||!Number.isFinite(amount)||amount<=0){alert("বেতনের মাস ও সঠিক টাকার পরিমাণ দিন।");return}
  const entry=await writeData("salary_entries","insert",{id:makeLocalId(),family_id:currentFamily.id,member_id:currentMember.id,salary_month:month,amount,payment_date:today});
  if(entry.error){alert("বেতন এন্ট্রি হয়নি: "+entry.error.message);return}
- renderSalaryPage();
  const tx=await writeData("transactions","insert",{id:makeLocalId(),family_id:currentFamily.id,member_id:currentMember.id,type:"income",amount,category:"বেতন",description:"মাসিক বেতন",transaction_date:today,salary_month:month});
- if(tx.error){alert("বেতন ইতিহাসে সংরক্ষিত, তবে আয় হিসেবে যোগ হয়নি: "+tx.error.message)}
- else if(entry.queued||tx.queued)alert("বেতন অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।");
- await refreshModules();renderSalaryPage();
+ if(tx.error){alert("বেতন ইতিহাসে সংরক্ষিত, তবে আয় হিসেবে যোগ হয়নি: "+tx.error.message);await refreshModules();renderSalaryPage();return}
+ // writeData updates the local transaction cache immediately; refresh every visible total/list now.
+ renderOverview($("overviewPeriod")?.value||currentOverviewPeriod());
+ if(activeAppPage==="transactions")pageShell("লেনদেন",renderTransactions());
+ await refreshModules();renderSalaryPage();renderOverview($("overviewPeriod")?.value||currentOverviewPeriod());
+ if(entry.queued||tx.queued)alert("বেতন অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।");
 }
 function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 function exportCSV(){const rows=[["Date","Type","Category","Description","Amount"],...transactions.map(x=>[x.transaction_date,x.type,x.category,x.description||"",x.amount])];downloadFile("poribarer-aaybey-transactions.csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
