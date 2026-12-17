@@ -1473,6 +1473,13 @@ html.app-page-no-refresh,body.app-page-no-refresh{
   border:0!important;
   box-shadow:none!important;
 }
+
+/* Income entry: never show the category right-arrow. */
+#txModal #categoryShortcutsWrap.income-mode .category-scroll-arrow,
+#txModal #categoryShortcutsWrap.income-mode .category-scroll-arrow:hover,
+#txModal #categoryShortcutsWrap.income-mode .category-scroll-arrow:focus,
+#txModal #categoryShortcutsWrap.income-mode .category-scroll-arrow:focus-visible,
+#txModal #categoryShortcutsWrap.income-mode .category-scroll-arrow:active{display:none!important}
 </style>
 </head>
 <body class="light auth-checking">
