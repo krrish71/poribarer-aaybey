@@ -1503,6 +1503,10 @@ html.app-page-no-refresh,body.app-page-no-refresh{
          <span>গত মাসের আয় থেকে খরচের পর অবশিষ্ট টাকা</span>
          <b id="previousMonthBalanceAmount" class="previous-month-balance-amount">৳ ০</b>
         </div>
+        <div id="allPreviousBalance" class="previous-month-balance all-previous-balance">
+         <span>পূর্বের সকল আয় থেকে ব্যয় এর পর অবশিষ্ট</span>
+         <b id="allPreviousBalanceAmount" class="previous-month-balance-amount">৳ ০</b>
+        </div>
        </div>
        
       </div>
@@ -1952,8 +1956,16 @@ function renderOverview(period){
   const previousMonthRows=transactions.filter(x=>x.transaction_date&&x.transaction_date>=previousMonthStart&&x.transaction_date<currentMonthStart);
   const previousMonthIncome=previousMonthRows.filter(x=>x.type==="income").reduce((sum,x)=>sum+Number(x.amount||0),0);
   const previousMonthExpense=previousMonthRows.filter(x=>x.type==="expense").reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const previousMonthNet=previousMonthIncome-previousMonthExpense;
   const previousMonthBalanceAmount=$("previousMonthBalanceAmount");
-  if(previousMonthBalanceAmount){previousMonthBalanceAmount.textContent=money(previousMonthIncome-previousMonthExpense);previousMonthBalanceAmount.style.color=previousMonthIncome-previousMonthExpense<0?"var(--red)":"var(--green)";}
+  if(previousMonthBalanceAmount){previousMonthBalanceAmount.textContent=money(previousMonthNet);previousMonthBalanceAmount.style.color=previousMonthNet<0?"var(--red)":"var(--green)";}
+  // Cumulative net of every completed month, independent of the selected dashboard month.
+  const allPreviousRows=transactions.filter(x=>x.transaction_date&&x.transaction_date<currentMonthStart);
+  const allPreviousIncome=allPreviousRows.filter(x=>x.type==="income").reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const allPreviousExpense=allPreviousRows.filter(x=>x.type==="expense").reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const allPreviousNet=allPreviousIncome-allPreviousExpense;
+  const allPreviousBalanceAmount=$("allPreviousBalanceAmount");
+  if(allPreviousBalanceAmount){allPreviousBalanceAmount.textContent=money(allPreviousNet);allPreviousBalanceAmount.style.color=allPreviousNet<0?"var(--red)":"var(--green)";}
   $("txCount").textContent=inRange.length.toLocaleString("en-BD");
   // Build the comparison chart as fresh HTML on every overview render.
   const safeIncome=Number.isFinite(income)?Math.max(0,income):0;
