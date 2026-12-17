@@ -637,7 +637,6 @@ body.app-active #mobileMenuToggle{display:flex!important}
  #mainNavigation.side button[data-page="accounts"]::before{content:"♧"}
  #mainNavigation.side button[data-page="debts"]::before{content:"↔"}
  #mainNavigation.side button[data-page="savings"]::before{content:"◈"}
- #mainNavigation.side button[data-page="salary"]::before{content:"৳"}
  #mainNavigation.side button[data-page="reports"]::before{content:"▥"}
  #mainNavigation.side button[data-page="family"]::before{content:"♧"}
  #mainNavigation.side button[data-page="settings"]::before{content:"⚙"}
@@ -1532,7 +1531,6 @@ html.app-page-no-refresh,body.app-page-no-refresh{
       <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('accounts',document.querySelector('[data-page=accounts]'))" aria-label="সদস্যভিত্তিক হিসাব"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="24" cy="22" r="10" fill="#4775d1"/><circle cx="45" cy="25" r="8" fill="#8b6bd6"/><path d="M7 53c1-11 8-17 17-17s16 6 17 17M37 40c10-4 19 2 20 13" fill="none" stroke="#4775d1" stroke-width="5" stroke-linecap="round"/></svg></span><b>সদস্যভিত্তিক হিসাব</b></button>
       <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('debts',document.querySelector('[data-page=debts]'))" aria-label="ধার-দেনা"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 20h34l-8-8m8 8-8 8M50 44H16l8-8m-8 8 8 8" stroke="#d94f61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><b>ধার-দেনা</b></button>
       <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('savings',document.querySelector('[data-page=savings]'))" aria-label="সঞ্চয়"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 8c-13 0-23 9-23 22 0 12 10 25 23 26 13-1 23-14 23-26C55 17 45 8 32 8Z" fill="#26965c"/><path d="M32 18v26m-9-18c0-5 18-5 18 1s-18 4-18 10 18 6 18 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><b>সঞ্চয়</b></button>
-      <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('salary',document.querySelector('[data-page=salary]'))" aria-label="বেতন"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="13" width="44" height="40" rx="6" fill="#8755c7"/><path d="M10 24h44M22 8v11m20-11v11M22 34h20m-20 9h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><b>বেতন</b></button>
       <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('reports',document.querySelector('[data-page=reports]'))" aria-label="রিপোর্ট"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="9" width="44" height="46" rx="5" fill="#2387a8"/><path d="M19 44V34h7v10m5 0V24h7v20m5 0V16h7v28" fill="#fff"/></svg></span><b>রিপোর্ট</b></button>
       <button class="quick-tile quick-bkash-action page-shortcut" onclick="showPage('family',document.querySelector('[data-page=family]'))" aria-label="পরিবার"><span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="19" r="9" fill="#c9783b"/><circle cx="15" cy="27" r="7" fill="#c9783b"/><circle cx="49" cy="27" r="7" fill="#c9783b"/><path d="M16 54c0-12 6-19 16-19s16 7 16 19M4 52c0-9 4-15 11-15m45 15c0-9-4-15-11-15" fill="#c9783b"/></svg></span><b>পরিবার</b></button>
      </div>
@@ -1548,7 +1546,7 @@ html.app-page-no-refresh,body.app-page-no-refresh{
  <div class="modalbox">
  <form id="txForm"><input id="txType" type="hidden" value="expense">
  <label>পরিমাণ (৳)</label><input id="txAmount" type="number" min="1" step="0.01" required><div class="quick-amounts" aria-label="দ্রুত পরিমাণ যোগ করুন"><button type="button" onclick="addQuickAmount(100)">১০০</button><button type="button" onclick="addQuickAmount(500)">৫০০</button><button type="button" onclick="addQuickAmount(1000)">১০০০</button><button type="button" onclick="addQuickAmount(5000)">৫০০০</button><button type="button" class="clear-amount" onclick="clearQuickAmount()">মুছুন</button></div>
- <label>খাত</label><input id="txCategory" placeholder="যেমন: বাজার, বেতন, বাসা ভাড়া" required>
+ <label>খাত</label><input id="txCategory" placeholder="যেমন: বাজার, বেতন, বাসা ভাড়া" required><button type="button" class="linkbtn" style="margin-top:5px" onclick="setSalaryCategory()">＋ বেতন</button>
  <label>বিবরণ (ঐচ্ছিক)</label><input id="txDescription" placeholder="সংক্ষিপ্ত বিবরণ">
  <label>অ্যাকাউন্ট (ঐচ্ছিক)</label><select id="txAccount"><option value="">সাধারণ হিসাব</option></select>
  <label>তারিখ</label><input id="txDate" type="date" required>
@@ -1845,7 +1843,7 @@ async function logout(){const userId=currentUser?.id;await db.auth.signOut({scop
 function showAuth(){document.body.classList.remove("auth-checking","app-active");closeMobileMenu();$("authView").style.display="grid";$("app").style.display="none"}
 async function brandGoHome(){if(!currentUser){showAuth();return}if(!currentFamily){await loadFamily();return}const homeButton=document.querySelector('.side button[data-page="overview"]');await showPage("overview",homeButton)}
 let appInitPromise=null,appInitUserId=null,appReadyUserId=null;
-async function showApp(user,initialPage="overview"){if(!user)return;document.body.classList.remove("auth-checking");if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(!allowed.includes(initialPage))initialPage="overview";appInitUserId=user.id;const initPromise=(async()=>{currentUser=user;appPageHistory.length=0;activeAppPage=initialPage;persistCurrentPage(initialPage);document.body.classList.add("app-active","app-initializing");$("authView").style.display="none";$("app").style.display="block";try{await loadFamily(initialPage);appReadyUserId=user.id}finally{document.body.classList.remove("app-initializing")}})();appInitPromise=initPromise;try{return await initPromise}finally{if(appInitPromise===initPromise){appInitPromise=null;appInitUserId=null}}}
+async function showApp(user,initialPage="overview"){if(!user)return;document.body.classList.remove("auth-checking");if(appReadyUserId===user.id)return;if(appInitPromise&&appInitUserId===user.id)return appInitPromise;const allowed=["overview","transactions","budgets","accounts","debts","savings","reports","family","settings"];if(!allowed.includes(initialPage))initialPage="overview";appInitUserId=user.id;const initPromise=(async()=>{currentUser=user;appPageHistory.length=0;activeAppPage=initialPage;persistCurrentPage(initialPage);document.body.classList.add("app-active","app-initializing");$("authView").style.display="none";$("app").style.display="block";try{await loadFamily(initialPage);appReadyUserId=user.id}finally{document.body.classList.remove("app-initializing")}})();appInitPromise=initPromise;try{return await initPromise}finally{if(appInitPromise===initPromise){appInitPromise=null;appInitUserId=null}}}
 async function queryWithTimeout(query,label="তথ্য",timeoutMs=7000){
  let timer;
  try{
@@ -1868,7 +1866,7 @@ let family=familyResult.data;
 if(!familyResult.error&&family)await offlineStoreSet("family:"+member.family_id+":info",family);
 if(familyResult.error||!family)family=await offlineStoreGet("family:"+member.family_id+":info");
 if(!family){msg("familyMessage","পরিবারের তথ্য অফলাইনে পাওয়া যায়নি। একবার অনলাইনে Sync করুন।","error");return}
-currentFamily=family;await loadData();appPageHistory.length=0;const allowedPages=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(!allowedPages.includes(initialPage))initialPage="overview";await showPage(initialPage,document.querySelector('.side button[data-page="'+initialPage+'"]'),{skipHistory:true,dataAlreadyLoaded:initialPage==="overview"});
+currentFamily=family;await loadData();appPageHistory.length=0;const allowedPages=["overview","transactions","budgets","accounts","debts","savings","reports","family","settings"];if(!allowedPages.includes(initialPage))initialPage="overview";await showPage(initialPage,document.querySelector('.side button[data-page="'+initialPage+'"]'),{skipHistory:true,dataAlreadyLoaded:initialPage==="overview"});
 }
 async function createFamily(){const name=$("familyName").value.trim();if(!name){msg("familyMessage","পরিবারের নাম লিখুন।","error");return}
 const {data:family,error}=await db.from("families").insert({name,created_by:currentUser.id}).select("id,name").single();
@@ -2021,6 +2019,7 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function addQuickAmount(value){const amountInput=$("txAmount");if(!amountInput)return;const current=Number(amountInput.value)||0;amountInput.value=String(current+Number(value));amountInput.dispatchEvent(new Event("input",{bubbles:true}));amountInput.focus()}
 function clearQuickAmount(){const amountInput=$("txAmount");if(!amountInput)return;amountInput.value="";amountInput.dispatchEvent(new Event("input",{bubbles:true}));amountInput.focus()}
 function setTransactionPageRefreshLock(locked){document.documentElement.classList.toggle("app-page-no-refresh",locked||activeAppPage!=="overview");document.body.classList.toggle("app-page-no-refresh",locked||activeAppPage!=="overview");const modal=$("txModal");if(modal)modal.classList.toggle("transaction-page-no-refresh",locked)}
+function setSalaryCategory(){const category=$("txCategory"),description=$("txDescription");if(!category||$("txType").value!=="income")return;category.value="বেতন";if(description&&!description.value.trim())description.value="মাসিক বেতন";category.focus()}
 async function openTx(type){editingTransactionId=null;$("txForm").reset();$("txDate").value=new Date().toISOString().slice(0,10);if(type)$("txType").value=type;$("txModalTitle").textContent=$("txType").value==="income"?"নতুন আয় যোগ করুন":"নতুন ব্যয় যোগ করুন";await refreshModules();await populateAccountSelect();if($("txModal").style.display!=="flex"){try{history.pushState({poribarerAppBack:true,poribarerModal:"transaction",appPage:activeAppPage},"",location.href)}catch(e){}}$("txModal").style.display="flex";setTransactionPageRefreshLock(true);clearMsg("txMessage")}
 async function editTransaction(id){const x=transactions.find(t=>t.id===id);if(!x)return;editingTransactionId=id;$("txType").value=x.type;$("txModalTitle").textContent=x.type==="income"?"আয়ের তথ্য সম্পাদনা":"ব্যয়ের তথ্য সম্পাদনা";$("txAmount").value=x.amount;$("txCategory").value=x.category;$("txDescription").value=x.description||"";$("txDate").value=x.transaction_date;await populateAccountSelect();$("txAccount").value=x.account_id||"";$("txModal").style.display="flex";setTransactionPageRefreshLock(true);clearMsg("txMessage")}
 async function deleteTransaction(id){
@@ -2111,37 +2110,6 @@ async function addFamilyMember(){const email=$("memberEmail").value.trim(),name=
 async function repayDebt(id){const debt=debts.find(x=>x.id===id);if(!debt)return;const amount=Number(prompt("পরিশোধের পরিমাণ লিখুন (৳):",String(debt.remaining_amount)));if(!amount||amount<=0||amount>Number(debt.remaining_amount)){alert("সঠিক পরিমাণ লিখুন।");return}const payment={id:makeLocalId(),family_id:currentFamily.id,debt_id:id,amount,payment_date:new Date().toISOString().slice(0,10)};const saved=await writeData("debt_payments","insert",payment);if(saved.error){alert("পরিশোধের তথ্য সংরক্ষণ হয়নি: "+saved.error.message);return}const updated=await writeData("debts","update",{remaining_amount:Number(debt.remaining_amount)-amount},[{column:"id",value:id},{column:"family_id",value:currentFamily.id}]);if(updated.error){alert("পেমেন্ট হয়েছে, কিন্তু বাকি হিসাব আপডেট হয়নি: "+updated.error.message);return}if(saved.queued||updated.queued)alert("পরিশোধ অফলাইনে সংরক্ষিত হয়েছে। অনলাইনে এলে Sync হবে।");await loadData();if(activeAppPage==="debts")refreshDebtBookView();else await showPage("debts",document.querySelector('[data-page="debts"]'))}
 async function addSavings(){const name=$("goalName").value.trim(),target=Number($("goalTarget").value),date=$("goalDate").value||null;const result=await writeData("savings_goals","insert",{id:makeLocalId(),family_id:currentFamily.id,goal_name:name,target_amount:target,saved_amount:0,target_date:date});if(result.error){alert("সঞ্চয়ের লক্ষ্য যোগ হয়নি: "+result.error.message);return}if(result.queued)alert("অফলাইনে সংরক্ষিত হয়েছে। অনলাইনে এলে Sync হবে।");await loadData();showPage("savings",document.querySelector('[data-page="savings"]'))}
 async function contributeGoal(id){const amount=Number(prompt("কত টাকা জমা হলো?"));if(!amount||amount<=0)return;const goal=savings.find(x=>x.id===id);if(!goal)return;const result=await writeData("savings_goals","update",{saved_amount:Number(goal.saved_amount)+amount},[{column:"id",value:id},{column:"family_id",value:currentFamily.id}]);if(result.error){alert(result.error.message);return}if(result.queued)alert("অফলাইনে সংরক্ষিত হয়েছে। অনলাইনে এলে Sync হবে।");await loadData();showPage("savings",document.querySelector('[data-page="savings"]'))}
-async function addSalaryTemplate(){
- const amount=Number($("salaryAmount").value),effectiveFrom=$("salaryFrom").value;
- if(!Number.isFinite(amount)||amount<=0||!effectiveFrom){alert("সঠিক বেতন ও কার্যকর হওয়ার তারিখ দিন।");return}
- const previous=await writeData("salary_templates","update",{active:false},[{column:"family_id",value:currentFamily.id},{column:"member_id",value:currentMember.id},{column:"active",value:true}]);
- if(previous.error){alert("আগের বেতনের সেটিং পরিবর্তন হয়নি: "+previous.error.message);return}
- const result=await writeData("salary_templates","insert",{id:makeLocalId(),family_id:currentFamily.id,member_id:currentMember.id,salary_amount:amount,effective_from:effectiveFrom,active:true});
- if(result.error){alert("নতুন বেতন সেট হয়নি: "+result.error.message);return}
- if(result.queued||previous.queued)alert("অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।");
- await loadData();showPage("salary",document.querySelector('[data-page="salary"]'))
-}
-function renderSalaryPage(){
- pageShell("বেতন ও নিয়মিত আয়",'<h3>মাসিক বেতন সেট করুন</h3>'+formField("মাসিক বেতন (৳)","salaryAmount","number")+formField("কার্যকর হওয়ার তারিখ","salaryFrom","date")+'<button class="primary" onclick="addSalaryTemplate()">বেতন সেট করুন</button><hr><h3>বেতন পেয়েছেন</h3>'+formField("মাস","salaryMonth","month")+formField("প্রাপ্ত বেতন (৳)","salaryPaid","number")+'<button class="primary" onclick="recordSalary()">বেতন আয় হিসেবে যোগ</button><hr><h3>বেতন ইতিহাস</h3>'+(salaryEntries.map(x=>'<div class="rowitem"><span>'+esc(x.salary_month)+'</span><b>'+money(x.amount)+'</b></div>').join("")||'<p class="muted">কোনো বেতন এন্ট্রি নেই।</p>'));
- $("salaryFrom").value=localDateString();$("salaryMonth").value=localDateString().slice(0,7);if(salaryTemplates[0])$("salaryAmount").value=salaryTemplates[0].salary_amount;
-}
-async function recordSalary(){
- const salaryMonthValue=$("salaryMonth").value,month=salaryMonthValue+"-01",amount=Number($("salaryPaid").value),today=localDateString();
- if(!salaryMonthValue||!Number.isFinite(amount)||amount<=0){alert("বেতনের মাস ও সঠিক টাকার পরিমাণ দিন।");return}
- const salaryEntry={id:makeLocalId(),family_id:currentFamily.id,member_id:currentMember.id,salary_month:month,amount,payment_date:today};
- const entry=await writeData("salary_entries","insert",salaryEntry);
- if(entry.error){alert("বেতন এন্ট্রি হয়নি: "+entry.error.message);return}
- // Ensure the new salary row is visible immediately, independent of a background refresh.
- salaryEntries=[salaryEntry,...(salaryEntries||[]).filter(x=>x.id!==salaryEntry.id)];
- await offlineStoreSet("family:"+currentFamily.id+":salaryEntries",salaryEntries);
- renderSalaryPage();
- const transaction={id:makeLocalId(),family_id:currentFamily.id,member_id:currentMember.id,type:"income",amount,category:"বেতন",description:"মাসিক বেতন",transaction_date:today,salary_month:month};
- const tx=await writeData("transactions","insert",transaction);
- if(tx.error){alert("বেতন ইতিহাসে সংরক্ষিত, তবে আয় হিসেবে যোগ হয়নি: "+tx.error.message);return}
- renderOverview($("overviewPeriod")?.value||currentOverviewPeriod());
- if(activeAppPage==="transactions")pageShell("লেনদেন",renderTransactions());
- if(entry.queued||tx.queued)alert("বেতন অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।");
-}
 function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 function exportCSV(){const rows=[["Date","Type","Category","Description","Amount"],...transactions.map(x=>[x.transaction_date,x.type,x.category,x.description||"",x.amount])];downloadFile("poribarer-aaybey-transactions.csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
 async function backupData(){
@@ -2278,11 +2246,11 @@ document.addEventListener("click",function(event){
 document.addEventListener("keydown",function(event){
  if(event.key==="Escape")closeMobileMenu();
 });
-function persistCurrentPage(page){const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];if(!allowed.includes(page))return;try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page);if(currentUser?.id)localStorage.setItem("poribarer-page:"+currentUser.id,page);history.replaceState({poribarerAppBack:true,appPage:page},"",location.pathname+location.search+(page==="overview"?"":"#"+page))}catch(e){}}
+function persistCurrentPage(page){const allowed=["overview","transactions","budgets","accounts","debts","savings","reports","family","settings"];if(!allowed.includes(page))return;try{localStorage.setItem("poribarer-current-page",page);sessionStorage.setItem("poribarer-current-page",page);if(currentUser?.id)localStorage.setItem("poribarer-page:"+currentUser.id,page);history.replaceState({poribarerAppBack:true,appPage:page},"",location.pathname+location.search+(page==="overview"?"":"#"+page))}catch(e){}}
 let activeAppPage="overview";
 const appPageHistory=[];
 let appBackTrapReady=false;
-const appPageTitles={overview:"Overview",transactions:"লেনদেন",budgets:"বাজেট",accounts:"সদস্যভিত্তিক হিসাব",debts:"ধার-দেনা",savings:"সঞ্চয়",salary:"বেতন",reports:"রিপোর্ট",family:"পরিবার",settings:"সেটিংস"};
+const appPageTitles={overview:"Overview",transactions:"লেনদেন",budgets:"বাজেট",accounts:"সদস্যভিত্তিক হিসাব",debts:"ধার-দেনা",savings:"সঞ্চয়",reports:"রিপোর্ট",family:"পরিবার",settings:"সেটিংস"};
 let nativeBackListenerReady=false;
 function handleNativeAppBack(){
  const transactionModal=$("txModal");
@@ -2336,7 +2304,7 @@ async function showPage(page,btn,options={}){
  return await renderAppPage(page,btn,options);
 }
 async function renderAppPage(page,btn,options={}){
- const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];
+ const allowed=["overview","transactions","budgets","accounts","debts","savings","reports","family","settings"];
  if(!allowed.includes(page))return;
  installAppBackNavigation();
  if(!options.skipHistory&&page!==activeAppPage){
@@ -2368,7 +2336,6 @@ async function renderAppPage(page,btn,options={}){
  }
  if(page==="transactions"){pageShell("লেনদেন",renderTransactions());return}
  await refreshModules();
- if(page==="salary"){renderSalaryPage();return}
  if(page==="budgets"){
   const month=localDateString(new Date(new Date().getFullYear(),new Date().getMonth(),1)).slice(0,7);
   let list=[];
@@ -2399,13 +2366,12 @@ async function renderAppPage(page,btn,options={}){
  if(page==="accounts"){pageShell("অ্যাকাউন্ট",'<h3>নতুন অ্যাকাউন্ট</h3>'+formField("অ্যাকাউন্টের নাম","accountName","text","যেমন: নগদ, ব্যাংক, বিকাশ")+'<label>ধরন</label><select id="accountType"><option>Cash</option><option>Bank</option><option>Mobile Banking</option><option>Other</option></select>'+formField("প্রারম্ভিক ব্যালেন্স (৳)","accountBalance","number")+'<button class="primary" onclick="addAccount()">অ্যাকাউন্ট যোগ করুন</button><hr><h3>আপনার অ্যাকাউন্ট</h3>'+(accounts.map(x=>'<div class="rowitem"><span><b>'+esc(x.account_name)+'</b><br><small class="muted">'+esc(x.account_type)+'</small></span><b>'+money(x.opening_balance)+' <button class="linkbtn" onclick="removeRow(\'accounts\',\''+x.id+'\')">মুছুন</button></b></div>').join("")||'<p class="muted">কোনো অ্যাকাউন্ট নেই।</p>'));return}
  if(page==="debts"){pageShell("ধার-দেনা",renderDebtBook());return}
  if(page==="savings"){pageShell("সঞ্চয়ের লক্ষ্য",'<h3>নতুন লক্ষ্য</h3>'+formField("লক্ষ্যের নাম","goalName")+'<div class="formrow">'+formField("লক্ষ্যমাত্রা (৳)","goalTarget","number")+formField("শেষ তারিখ","goalDate","date")+'</div><button class="primary" onclick="addSavings()">লক্ষ্য তৈরি</button><hr><h3>আপনার লক্ষ্য</h3>'+(savings.map(x=>'<div class="section"><b>'+esc(x.goal_name)+'</b><p class="muted">'+money(x.saved_amount)+' / '+money(x.target_amount)+'</p><progress max="'+Math.max(1,Number(x.target_amount))+'" value="'+Math.min(Number(x.saved_amount),Number(x.target_amount))+'" style="width:100%"></progress><button class="linkbtn" onclick="contributeGoal(\''+x.id+'\')">＋ জমা যোগ</button> <button class="linkbtn" onclick="removeRow(\'savings_goals\',\''+x.id+'\')">মুছুন</button></div>').join("")||'<p class="muted">এখনো কোনো সঞ্চয় লক্ষ্য নেই।</p>'));return}
- if(page==="salary"){renderSalaryPage();return}
  if(page==="reports"){pageShell("রিপোর্ট",'<h3>আপনার আর্থিক রিপোর্ট</h3><p class="muted">লেনদেন CSV ফাইল হিসেবে ডাউনলোড করুন অথবা প্রিন্ট থেকে PDF সংরক্ষণ করুন।</p><button class="primary" onclick="exportCSV()">লেনদেন Excel/CSV ডাউনলোড</button><button class="google" onclick="window.print()">PDF রিপোর্ট / Print</button>');return}
  if(page==="settings"){renderSettingsPage();return}
  if(page==="family"){const {data:members}=await db.from("family_members").select("id,member_name,role,created_at").eq("family_id",currentFamily.id);pageShell("পরিবার",'<h3>'+esc(currentFamily.name)+'</h3><p class="muted">একই পরিবারের তথ্য একই অ্যাকাউন্টে একাধিক ডিভাইসে ব্যবহার করা যাবে।</p><h3>নতুন সদস্য যুক্ত করুন</h3>'+formField("সদস্যের নিবন্ধিত ইমেইল","memberEmail","email","name@example.com")+formField("সদস্যের নাম (ঐচ্ছিক)","memberDisplayName")+'<button class="primary" onclick="addFamilyMember()">সদস্য যুক্ত করুন</button><p class="note">সদস্যের আগে থেকে এই অ্যাপে নিবন্ধিত অ্যাকাউন্ট থাকতে হবে। শুধু পরিবারের মালিক সদস্য যুক্ত করতে পারবেন।</p><hr><h3>পরিবারের সদস্য</h3>'+(members||[]).map(x=>'<div class="rowitem"><span>'+esc(x.member_name)+'</span><b>'+esc(x.role==="owner"?"মালিক":"সদস্য")+'</b></div>').join(""));return}
 }
 
-function getSavedCurrentPage(userId){const allowed=["overview","transactions","budgets","accounts","debts","savings","salary","reports","family","settings"];try{const saved=(userId&&localStorage.getItem("poribarer-page:"+userId))||localStorage.getItem("poribarer-current-page")||sessionStorage.getItem("poribarer-current-page");return allowed.includes(saved)?saved:"overview"}catch(e){return "overview"}}
+function getSavedCurrentPage(userId){const allowed=["overview","transactions","budgets","accounts","debts","savings","reports","family","settings"];try{const saved=(userId&&localStorage.getItem("poribarer-page:"+userId))||localStorage.getItem("poribarer-current-page")||sessionStorage.getItem("poribarer-current-page");return allowed.includes(saved)?saved:"overview"}catch(e){return "overview"}}
 async function openAuthenticatedApp(user,initialPage="overview"){try{await showApp(user,initialPage)}catch(error){console.error("Dashboard initialization failed:",error);const message="লগইন হয়েছে, কিন্তু Dashboard লোড হয়নি: "+(error?.message||"অজানা সমস্যা");const target=$("familyMessage")||$("authMessage");if(target)msg(target.id,message,"error");document.body.classList.add("app-active");$("authView").style.display="none";$("app").style.display="block"}}
 db.auth.onAuthStateChange((event,session)=>{if(session?.user&&!forceLoginAfterBackgroundExit){setTimeout(()=>{if(!forceLoginAfterBackgroundExit){openAuthenticatedApp(session.user,"overview")}},0)}else if(event==="SIGNED_OUT"){appReadyUserId=null;appInitPromise=null;appInitUserId=null;currentUser=null;currentFamily=null;currentMember=null;showAuth()}});
 (async()=>{let timer;try{if(forceLoginAfterBackgroundExit){await db.auth.signOut({scope:"local"});forceLoginAfterBackgroundExit=false}const result=await Promise.race([db.auth.getSession(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error("সেশন যাচাই করতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার খুলুন।")),10000)})]);if(result.error)throw result.error;if(result.data?.session?.user)await openAuthenticatedApp(result.data.session.user,"overview");else showAuth()}catch(error){console.error("Startup auth check failed:",error);showAuth();msg("authMessage",error?.message||"লগইন সেশন যাচাই করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।","error")}finally{if(timer)clearTimeout(timer)}})();
