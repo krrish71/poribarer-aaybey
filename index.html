@@ -2116,7 +2116,7 @@ async function refreshModules(){
  }
 }
 function formField(label,id,type="text",placeholder=""){return '<label>'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+placeholder+'" required>'}
-let transactionFilterDate="";
+let transactionFilterDate=localDateString();
 let transactionFilterMonth="";
 function setTransactionDate(value){
  transactionFilterDate=/^\d{4}-\d{2}-\d{2}$/.test(value)?value:"";
