@@ -1918,6 +1918,7 @@ const {data:member,error:memberError}=await db.from("family_members").insert({fa
 if(memberError){msg("familyMessage","পরিবার তৈরি হয়েছে, কিন্তু সদস্য যুক্ত হয়নি: "+memberError.message,"error");return}
 currentFamily=family;currentMember=member;$("familySetup").classList.add("hide");$("dashboardContent").classList.remove("hide");await loadData()}
 function localDateString(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return y+"-"+m+"-"+d}
+function formatDateDMY(value){if(!value)return "";const match=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);return match?match[3]+"/"+match[2]+"/"+match[1]:String(value)}
 function overviewRange(period,year){
  if(period==="all")return {start:null,end:null,label:"সব সময়"};
  const now=new Date(),y=Number(year)||now.getFullYear(),month=Number(period)||now.getMonth()+1;
@@ -2038,7 +2039,7 @@ const previousMonthNet=previousMonthIncome-previousMonthExpense;
   if(chart)chart.innerHTML='<div class="comparison-row"><div class="comparison-label"><span>মোট আয়</span><b>'+money(safeIncome)+'</b></div><div class="comparison-track"><div class="comparison-fill income-fill" style="width:'+incomeWidth+'%"></div></div></div><div class="comparison-row"><div class="comparison-label"><span>মোট ব্যয়</span><b>'+money(safeExpense)+'</b></div><div class="comparison-track"><div class="comparison-fill expense-fill" style="width:'+expenseWidth+'%"></div></div></div><p class="comparison-note">নির্বাচিত সময়ের মোট আয়ের বিপরীতে ব্যয়</p>';
  const summaryTitle=$("overviewSummaryTitle");if(summaryTitle)summaryTitle.textContent="";
  const recent=inRange.slice(0,7);
- $("recentList").innerHTML=recent.length?recent.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.transaction_date||"")+(x.description?" · "+esc(x.description):"")+'</small></span><b class="'+(x.type==="income"?"positive":"negative")+'">'+(x.type==="income"?"+":"−")+money(x.amount)+'</b></div>').join(""):'<p class="muted">এই সময়সীমায় কোনো লেনদেন নেই।</p>';
+ $("recentList").innerHTML=recent.length?recent.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(formatDateDMY(x.transaction_date))+(x.description?" · "+esc(x.description):"")+'</small></span><b class="'+(x.type==="income"?"positive":"negative")+'">'+(x.type==="income"?"+":"−")+money(x.amount)+'</b></div>').join(""):'<p class="muted">এই সময়সীমায় কোনো লেনদেন নেই।</p>';
  const categoryTotals={};expenseRows.forEach(x=>{const k=x.category||"অন্যান্য";categoryTotals[k]=(categoryTotals[k]||0)+Number(x.amount||0)});
  const categories=Object.entries(categoryTotals).sort((a,b)=>b[1]-a[1]).slice(0,6),maxCategory=Math.max(1,...categories.map(x=>x[1]));
  const categoryHtml=categories.length?categories.map(([name,value])=>'<div class="overview-bar-row"><div class="overview-bar-label"><span>'+esc(name)+'</span><b>'+money(value)+'</b></div><div class="overview-track"><i style="width:'+Math.max(2,value/maxCategory*100)+'%"></i></div></div>').join(""):'<p class="muted">খরচের খাতভিত্তিক বিশ্লেষণ দেখাতে লেনদেন যোগ করুন।</p>';
@@ -2160,7 +2161,7 @@ function renderTransactions(){
   };
   const income=sumCategoryTotals("income"),expense=sumCategoryTotals("expense");
   const incomeGroups=renderCategoryGroups(dayRows,"income"),expenseGroups=renderCategoryGroups(dayRows,"expense");
-  const formattedDate=new Date(date+"T00:00:00").toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const formattedDate=formatDateDMY(date);
   return '<section class="section transaction-day-group"><h3>'+formattedDate+'</h3>'+incomeGroups+'<div class="rowitem"><b>মোট আয়</b><b class="positive">+'+money(income)+'</b></div>'+expenseGroups+'<div class="rowitem"><b>মোট ব্যয়</b><b class="negative">−'+money(expense)+'</b></div></section>';
  }).join("");
  const emptyMessage=transactionFilterDate?"এই তারিখে কোনো লেনদেন নেই।":transactionFilterMonth?"চলতি মাসে কোনো লেনদেন নেই।":"এখনো কোনো লেনদেন নেই।";
@@ -2172,7 +2173,7 @@ function updateBudgetDateRange(){
  if(!field||!display||!/^\d{4}-\d{2}$/.test(field.value))return;
  const [year,month]=field.value.split("-").map(Number);
  const start=new Date(year,month-1,1),end=new Date(year,month,0);
- const fmt=date=>date.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
+ const fmt=date=>formatDateDMY(localDateString(date));
  display.textContent=fmt(start)+" থেকে "+fmt(end);
 }
 async function addBudget(){const category=$("budgetCategory").value.trim(),limit=Number($("budgetLimit").value),selectedMonth=$("budgetMonth").value;if(!category||!selectedMonth||!Number.isFinite(limit)||limit<=0){alert("খরচের খাত, মাস এবং সঠিক বাজেটের পরিমাণ দিন।");return}const month=/^\d{4}-\d{2}$/.test(selectedMonth)?selectedMonth+"-01":selectedMonth;const payload={id:makeLocalId(),family_id:currentFamily.id,category,monthly_limit:limit,month};const result=await writeData("budgets","insert",payload);if(result.error){alert("বাজেট সংরক্ষণ হয়নি: "+result.error.message);return}budgets=[...(budgets||[]).filter(x=>String(x.id)!==String(payload.id)),payload];const key="family:"+currentFamily.id+":budgets";const cached=(await offlineStoreGet(key))||[];await offlineStoreSet(key,[...cached.filter(x=>String(x.id)!==String(payload.id)),payload]);$("budgetCategory").value="";$("budgetLimit").value="";await showPage("budgets",document.querySelector('[data-page="budgets"]'));if(result.queued)alert("অফলাইনে সংরক্ষিত হয়েছে। ইন্টারনেট ফিরলে Sync হবে।")}
@@ -2202,7 +2203,7 @@ async function repayDebt(id){const debt=debts.find(x=>x.id===id);if(!debt)return
 async function addSavings(){const name=$("goalName").value.trim(),target=Number($("goalTarget").value),date=$("goalDate").value||null;const result=await writeData("savings_goals","insert",{id:makeLocalId(),family_id:currentFamily.id,goal_name:name,target_amount:target,saved_amount:0,target_date:date});if(result.error){alert("সঞ্চয়ের লক্ষ্য যোগ হয়নি: "+result.error.message);return}if(result.queued)alert("অফলাইনে সংরক্ষিত হয়েছে। অনলাইনে এলে Sync হবে।");await loadData();showPage("savings",document.querySelector('[data-page="savings"]'))}
 async function contributeGoal(id){const amount=Number(prompt("কত টাকা জমা হলো?"));if(!amount||amount<=0)return;const goal=savings.find(x=>x.id===id);if(!goal)return;const result=await writeData("savings_goals","update",{saved_amount:Number(goal.saved_amount)+amount},[{column:"id",value:id},{column:"family_id",value:currentFamily.id}]);if(result.error){alert(result.error.message);return}if(result.queued)alert("অফলাইনে সংরক্ষিত হয়েছে। অনলাইনে এলে Sync হবে।");await loadData();showPage("savings",document.querySelector('[data-page="savings"]'))}
 function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function exportCSV(){const rows=[["Date","Type","Category","Description","Amount"],...transactions.map(x=>[x.transaction_date,x.type,x.category,x.description||"",x.amount])];downloadFile("poribarer-aaybey-transactions.csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
+function exportCSV(){const rows=[["Date","Type","Category","Description","Amount"],...transactions.map(x=>[formatDateDMY(x.transaction_date),x.type,x.category,x.description||"",x.amount])];downloadFile("poribarer-aaybey-transactions.csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
 async function backupData(){
  if(!currentFamily)return;
  const tables=["transactions","accounts","budgets","debts","debt_payments","savings_goals","salary_templates","salary_entries","categories","app_settings","family_members"];
