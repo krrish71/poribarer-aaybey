@@ -2121,29 +2121,35 @@ async function refreshModules(){
  }
 }
 function formField(label,id,type="text",placeholder=""){return '<label>'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+placeholder+'" required>'}
-let transactionFilterDate=new Date().toISOString().slice(0,10);
+let transactionFilterDate="";
 function setTransactionDate(value){
- if(/^\\d{4}-\\d{2}-\\d{2}$/.test(value))transactionFilterDate=value;
+ transactionFilterDate=/^\d{4}-\d{2}-\d{2}$/.test(value)?value:"";
  if(activeAppPage==="transactions")pageShell("লেনদেন",renderTransactions());
 }
 function renderTransactions(){
- const filtered=transactions.filter(x=>String(x.transaction_date||"").slice(0,10)===transactionFilterDate);
- const renderGroup=(type,title,emptyText)=>{
-  const rows=filtered.filter(x=>x.type===type).sort((a,b)=>String(b.transaction_date||"").localeCompare(String(a.transaction_date||"")));
+ const allRows=transactions||[];
+ const filtered=transactionFilterDate?allRows.filter(x=>String(x.transaction_date||"").slice(0,10)===transactionFilterDate):allRows;
+ const dates=[...new Set(filtered.map(x=>String(x.transaction_date||"").slice(0,10)).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+ const renderCategoryGroups=(rows,type)=>{
   const categoryMap=new Map();
-  rows.forEach(x=>{
+  rows.filter(x=>x.type===type).forEach(x=>{
    const category=String(x.category||"অন্যান্য").trim()||"অন্যান্য";
    if(!categoryMap.has(category))categoryMap.set(category,[]);
    categoryMap.get(category).push(x);
   });
-  const categoryGroups=[...categoryMap.entries()].sort((a,b)=>a[0].localeCompare(b[0],"bn"));
-  const groupedHtml=categoryGroups.map(([category,items])=>{
+  return [...categoryMap.entries()].sort((a,b)=>a[0].localeCompare(b[0],"bn")).map(([category,items])=>{
    const total=items.reduce((sum,x)=>sum+Number(x.amount||0),0);
    return '<div class="transaction-category-group"><div class="rowitem transaction-category-heading"><span><b>'+esc(category)+'</b> <small class="muted">('+items.length+')</small></span><b class="'+(type==="income"?"positive":"negative")+'">'+(type==="income"?"+":"−")+money(total)+'</b></div>'+items.map(x=>'<div class="rowitem transaction-category-item"><span><small class="muted">'+esc(x.transaction_date)+'</small>'+(x.description?'<br><small class="muted">'+esc(x.description)+'</small>':'')+'</span><span style="text-align:right;min-width:110px"><b class="'+(type==="income"?"positive":"negative")+'">'+(type==="income"?"+":"−")+money(x.amount)+'</b><span class="tx-actions"><button class="tx-edit" onclick="editTransaction(&quot;'+x.id+'&quot;)">সম্পাদনা</button><button class="tx-delete" onclick="deleteTransaction(&quot;'+x.id+'&quot;)">মুছুন</button></span></span></div>').join("")+'</div>';
   }).join("");
-  return '<section class="section transaction-group '+(type==="income"?"income-group":"expense-group")+'"><h3>'+title+' <small class="muted">('+rows.length+')</small></h3>'+(rows.length?groupedHtml:'<p class="muted">'+emptyText+'</p>')+'</section>';
  };
- return '<div class="transactions-toolbar"><h3>লেনদেন</h3></div><div class="section transaction-period-filter"><label for="transactionFilterDate">তারিখ নির্বাচন করুন</label><input id="transactionFilterDate" type="date" value="'+transactionFilterDate+'" onchange="setTransactionDate(this.value)" aria-label="তারিখ নির্বাচন করুন"></div>'+renderGroup("income","আয়","এই তারিখে কোনো আয়ের লেনদেন নেই।")+renderGroup("expense","ব্যয়","এই তারিখে কোনো ব্যয়ের লেনদেন নেই।");
+ const dayHtml=dates.map(date=>{
+  const dayRows=filtered.filter(x=>String(x.transaction_date||"").slice(0,10)===date);
+  const income=dayRows.filter(x=>x.type==="income").reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const expense=dayRows.filter(x=>x.type==="expense").reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const formattedDate=new Date(date+"T00:00:00").toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  return '<section class="section transaction-day-group"><h3>'+formattedDate+'</h3><div class="rowitem"><b>মোট আয়</b><b class="positive">+'+money(income)+'</b></div>'+renderCategoryGroups(dayRows,"income")+'<div class="rowitem"><b>মোট ব্যয়</b><b class="negative">−'+money(expense)+'</b></div>'+renderCategoryGroups(dayRows,"expense")+'</section>';
+ }).join("");
+ return '<div class="transactions-toolbar"><h3>লেনদেন</h3></div><div class="section transaction-period-filter"><label for="transactionFilterDate">তারিখ নির্বাচন করুন (ঐচ্ছিক)</label><input id="transactionFilterDate" type="date" value="'+transactionFilterDate+'" onchange="setTransactionDate(this.value)" aria-label="তারিখ নির্বাচন করুন"><button type="button" class="secondary-btn" onclick="setTransactionDate(\\'\\')">সব তারিখ দেখুন</button></div>'+(dayHtml||'<section class="section"><p class="muted">'+(transactionFilterDate?"এই তারিখে কোনো লেনদেন নেই।":"এখনো কোনো লেনদেন নেই।")+'</p></section>');
 }
 function updateBudgetDateRange(){
  const field=$("budgetMonth"),display=$("budgetDateRange");
