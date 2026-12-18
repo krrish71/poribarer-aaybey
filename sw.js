@@ -1,4 +1,4 @@
-const CACHE_NAME = "poribarer-aaybey-shell-v14";
+const CACHE_NAME = "poribarer-aaybey-shell-v15";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -21,9 +21,9 @@ self.addEventListener("fetch", event => {
     return;
   }
   if (url.hostname === "cdn.jsdelivr.net" && url.pathname.includes("supabase-js")) {
-    event.respondWith(caches.match(request).then(hit => hit || fetch(request).then(response => {
+    event.respondWith(fetch(request).then(response => {
       if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
       return response;
-    })));
+    }).catch(async () => (await caches.match(request)) || Response.error()));
   }
 });
