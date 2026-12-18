@@ -1185,7 +1185,7 @@ html.mobile-device #dashboardContent.overview-active .overview-period-year selec
 
 /* Refined transaction date picker and dropdown controls */
 .tx-new-date{
-  position:relative;min-height:76px;padding:13px 15px;
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;min-height:0;padding:13px 15px;
   border:1px solid color-mix(in srgb,var(--green) 22%,var(--line));
   border-radius:15px;
   background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 94%,var(--green) 6%),var(--panel));
@@ -1196,7 +1196,7 @@ html.mobile-device #dashboardContent.overview-active .overview-period-year selec
   color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.15px;
 }
 .tx-new-date input[type="date"]{
-  width: min(190px,58%);min-height:44px;max-width:none;
+  display:block;width:min(230px,100%);min-height:44px;max-width:none;
   padding:9px 11px;border:1px solid var(--line);border-radius:11px;
   background:var(--card);color:var(--text);font-family:inherit;
   font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;
@@ -1229,8 +1229,8 @@ body[data-theme="light"] .tx-new-date input[type="date"],body.light .tx-new-date
 }
 #txModal select option,#pageExtra select option{background:var(--panel);color:var(--text)}
 @media(max-width:600px){
- .tx-new-date{min-height:72px;padding:11px 12px}
- .tx-new-date input[type="date"]{width:min(180px,60%);min-height:42px;font-size:13px}
+ .tx-new-date{min-height:0;padding:11px 12px;gap:8px}
+ .tx-new-date input[type="date"]{width:min(230px,100%);min-height:42px;font-size:13px}
  #txModal select,#pageExtra select,#txAccount{min-height:43px;font-size:13px}
 }
 
