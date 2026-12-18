@@ -2130,7 +2130,8 @@ function setTransactionPeriod(kind,value){
 }
 function renderTransactions(){
  const monthNames=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
- const years=[...new Set([new Date().getFullYear(),...transactions.map(x=>Number(String(x.transaction_date||"").slice(0,4))).filter(y=>y>=2000&&y<=2100)])].sort((a,b)=>b-a);
+ const currentYear=new Date().getFullYear();
+  const years=[...new Set([...transactions.map(x=>Number(String(x.transaction_date||"").slice(0,4))).filter(y=>y>=2000&&y<currentYear),...Array.from({length:2100-currentYear+1},(_,i)=>currentYear+i)])].sort((a,b)=>a>=currentYear&&b>=currentYear?a-b:a>=currentYear?-1:b>=currentYear?1:b-a);
  if(!years.includes(Number(transactionFilterYear)))years.unshift(Number(transactionFilterYear));
  const monthOptions=monthNames.map((name,i)=>'<option value="'+String(i+1).padStart(2,"0")+'" '+(transactionFilterMonth===String(i+1).padStart(2,"0")?"selected":"")+'>'+name+'</option>').join("");
  const yearOptions=years.map(y=>'<option value="'+y+'" '+(transactionFilterYear===String(y)?"selected":"")+'>'+y+'</option>').join("");
