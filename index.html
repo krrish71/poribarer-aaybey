@@ -2131,16 +2131,27 @@ function setTransactionPeriod(kind,value){
 function renderTransactions(){
  const monthNames=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
  const currentYear=new Date().getFullYear();
-  const years=[...new Set([...transactions.map(x=>Number(String(x.transaction_date||"").slice(0,4))).filter(y=>y>=2000&&y<currentYear),...Array.from({length:2100-currentYear+1},(_,i)=>currentYear+i)])].sort((a,b)=>a>=currentYear&&b>=currentYear?a-b:a>=currentYear?-1:b>=currentYear?1:b-a);
+ const years=[...new Set([...transactions.map(x=>Number(String(x.transaction_date||"").slice(0,4))).filter(y=>y>=2000&&y<currentYear),...Array.from({length:2100-currentYear+1},(_,i)=>currentYear+i)])].sort((a,b)=>a>=currentYear&&b>=currentYear?a-b:a>=currentYear?-1:b>=currentYear?1:b-a);
  if(!years.includes(Number(transactionFilterYear)))years.unshift(Number(transactionFilterYear));
  const monthOptions=monthNames.map((name,i)=>'<option value="'+String(i+1).padStart(2,"0")+'" '+(transactionFilterMonth===String(i+1).padStart(2,"0")?"selected":"")+'>'+name+'</option>').join("");
  const yearOptions=years.map(y=>'<option value="'+y+'" '+(transactionFilterYear===String(y)?"selected":"")+'>'+y+'</option>').join("");
  const filtered=transactions.filter(x=>String(x.transaction_date||"").slice(0,7)===transactionFilterYear+"-"+transactionFilterMonth);
  const renderGroup=(type,title,emptyText)=>{
   const rows=filtered.filter(x=>x.type===type).sort((a,b)=>String(b.transaction_date||"").localeCompare(String(a.transaction_date||"")));
-  return '<section class="section transaction-group '+(type==="income"?"income-group":"expense-group")+'"><h3>'+title+' <small class="muted">('+rows.length+')</small></h3>'+(rows.length?rows.map(x=>'<div class="rowitem"><span><b>'+esc(x.category)+'</b><br><small class="muted">'+esc(x.transaction_date)+'</small></span><span style="text-align:right;min-width:110px"><b class="'+(type==="income"?"positive":"negative")+'">'+(type==="income"?"+":"−")+money(x.amount)+'</b><span class="tx-actions"><button class="tx-edit" onclick="editTransaction(&quot;'+x.id+'&quot;)">সম্পাদনা</button><button class="tx-delete" onclick="deleteTransaction(&quot;'+x.id+'&quot;)">মুছুন</button></span></span></div>').join(''):'<p class="muted">'+emptyText+'</p>')+'</section>';
+  const categoryMap=new Map();
+  rows.forEach(x=>{
+   const category=String(x.category||"অন্যান্য").trim()||"অন্যান্য";
+   if(!categoryMap.has(category))categoryMap.set(category,[]);
+   categoryMap.get(category).push(x);
+  });
+  const categoryGroups=[...categoryMap.entries()].sort((a,b)=>a[0].localeCompare(b[0],"bn"));
+  const groupedHtml=categoryGroups.map(([category,items])=>{
+   const total=items.reduce((sum,x)=>sum+Number(x.amount||0),0);
+   return '<div class="transaction-category-group"><div class="rowitem transaction-category-heading"><span><b>'+esc(category)+'</b> <small class="muted">('+items.length+')</small></span><b class="'+(type==="income"?"positive":"negative")+'">'+(type==="income"?"+":"−")+money(total)+'</b></div>'+items.map(x=>'<div class="rowitem transaction-category-item"><span><small class="muted">'+esc(x.transaction_date)+'</small>'+(x.description?'<br><small class="muted">'+esc(x.description)+'</small>':'')+'</span><span style="text-align:right;min-width:110px"><b class="'+(type==="income"?"positive":"negative")+'">'+(type==="income"?"+":"−")+money(x.amount)+'</b><span class="tx-actions"><button class="tx-edit" onclick="editTransaction(&quot;'+x.id+'&quot;)">সম্পাদনা</button><button class="tx-delete" onclick="deleteTransaction(&quot;'+x.id+'&quot;)">মুছুন</button></span></span></div>').join("")+'</div>';
+  }).join("");
+  return '<section class="section transaction-group '+(type==="income"?"income-group":"expense-group")+'"><h3>'+title+' <small class="muted">('+rows.length+')</small></h3>'+(rows.length?groupedHtml:'<p class="muted">'+emptyText+'</p>')+'</section>';
  };
- return '<div class="transactions-toolbar"><h3>লেনদেন</h3></div><div class="section transaction-period-filter"><div class="formrow"><div><label for="transactionFilterMonth">মাস নির্বাচন</label><select id="transactionFilterMonth" onchange="setTransactionPeriod(\'month\',this.value)">'+monthOptions+'</select></div><div><label for="transactionFilterYear">বছর নির্বাচন</label><select id="transactionFilterYear" onchange="setTransactionPeriod(\'year\',this.value)">'+yearOptions+'</select></div></div></div>'+renderGroup("income","আয়","এই মাসে কোনো আয়ের লেনদেন নেই।")+renderGroup("expense","ব্যয়","এই মাসে কোনো ব্যয়ের লেনদেন নেই।");
+ return '<div class="transactions-toolbar"><h3>লেনদেন</h3></div><div class="section transaction-period-filter"><div class="formrow"><div><label for="transactionFilterMonth">মাস নির্বাচন</label><select id="transactionFilterMonth" onchange="setTransactionPeriod(\\'month\\',this.value)">'+monthOptions+'</select></div><div><label for="transactionFilterYear">বছর নির্বাচন</label><select id="transactionFilterYear" onchange="setTransactionPeriod(\\'year\\',this.value)">'+yearOptions+'</select></div></div></div>'+renderGroup("income","আয়","এই মাসে কোনো আয়ের লেনদেন নেই।")+renderGroup("expense","ব্যয়","এই মাসে কোনো ব্যয়ের লেনদেন নেই।");
 }
 function updateBudgetDateRange(){
  const field=$("budgetMonth"),display=$("budgetDateRange");
