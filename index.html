@@ -113,7 +113,7 @@ input,select{font-size:14px;padding:10px 12px;min-height:40px;border-radius:9px}
 }
 
 
-.transactions-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.transactions-toolbar h3{margin:0}.transaction-group{margin-bottom:14px}.transaction-group h3{display:flex;align-items:center;gap:7px}.income-group h3{color:var(--green)}.expense-group h3{color:var(--red)}
+.transactions-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.transactions-toolbar h3{margin:0}.transaction-group{margin-bottom:14px}.transaction-group h3{display:flex;align-items:center;gap:7px}.income-group h3{color:var(--green)}.expense-group h3{color:var(--red)}.transaction-month-more{display:flex;justify-content:center;padding:12px 0 20px}.transaction-month-more button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--green);font-size:27px;line-height:1;box-shadow:0 4px 14px #0002}
 /* Consistent, polished alignment */
 :root{--content-width:1160px}
 html{scroll-behavior:smooth}
@@ -2116,13 +2116,25 @@ async function refreshModules(){
 }
 function formField(label,id,type="text",placeholder=""){return '<label>'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+placeholder+'" required>'}
 let transactionFilterDate="";
+let transactionFilterMonth="";
 function setTransactionDate(value){
  transactionFilterDate=/^\d{4}-\d{2}-\d{2}$/.test(value)?value:"";
+ transactionFilterMonth="";
+ if(activeAppPage==="transactions")pageShell("লেনদেন",renderTransactions());
+}
+function showCurrentMonthTransactions(){
+ const now=new Date();
+ transactionFilterDate="";
+ transactionFilterMonth=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
  if(activeAppPage==="transactions")pageShell("লেনদেন",renderTransactions());
 }
 function renderTransactions(){
  const allRows=transactions||[];
- const filtered=transactionFilterDate?allRows.filter(x=>String(x.transaction_date||"").slice(0,10)===transactionFilterDate):allRows;
+ const filtered=transactionFilterDate
+  ?allRows.filter(x=>String(x.transaction_date||"").slice(0,10)===transactionFilterDate)
+  :transactionFilterMonth
+   ?allRows.filter(x=>String(x.transaction_date||"").slice(0,7)===transactionFilterMonth)
+   :allRows;
  const dates=[...new Set(filtered.map(x=>String(x.transaction_date||"").slice(0,10)).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
  const renderCategoryGroups=(rows,type)=>{
   const categoryMap=new Map();
@@ -2151,7 +2163,9 @@ function renderTransactions(){
   const formattedDate=new Date(date+"T00:00:00").toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   return '<section class="section transaction-day-group"><h3>'+formattedDate+'</h3>'+incomeGroups+'<div class="rowitem"><b>মোট আয়</b><b class="positive">+'+money(income)+'</b></div>'+expenseGroups+'<div class="rowitem"><b>মোট ব্যয়</b><b class="negative">−'+money(expense)+'</b></div></section>';
  }).join("");
- return '<div class="transactions-toolbar"><h3>লেনদেন</h3></div><div class="section transaction-period-filter"><label for="transactionFilterDate">তারিখ নির্বাচন করুন</label><input id="transactionFilterDate" type="date" value="'+transactionFilterDate+'" onchange="setTransactionDate(this.value)" aria-label="তারিখ নির্বাচন করুন"><button type="button" class="secondary-btn" onclick="setTransactionDate(\'\')">সব তারিখ দেখুন</button></div>'+(dayHtml||'<section class="section"><p class="muted">'+(transactionFilterDate?"এই তারিখে কোনো লেনদেন নেই।":"এখনো কোনো লেনদেন নেই।")+'</p></section>');
+ const emptyMessage=transactionFilterDate?"এই তারিখে কোনো লেনদেন নেই।":transactionFilterMonth?"চলতি মাসে কোনো লেনদেন নেই।":"এখনো কোনো লেনদেন নেই।";
+ const monthArrow='<div class="transaction-month-more"><button type="button" onclick="showCurrentMonthTransactions()" aria-label="চলতি মাসের সকল আয়-ব্যয় দেখুন" title="চলতি মাসের সকল আয়-ব্যয় দেখুন">↓</button></div>';
+ return '<div class="transactions-toolbar"><h3>লেনদেন</h3></div><div class="section transaction-period-filter"><label for="transactionFilterDate">তারিখ নির্বাচন করুন</label><input id="transactionFilterDate" type="date" value="'+transactionFilterDate+'" onchange="setTransactionDate(this.value)" aria-label="তারিখ নির্বাচন করুন"></div>'+(dayHtml||'<section class="section"><p class="muted">'+emptyMessage+'</p></section>')+monthArrow;
 }
 function updateBudgetDateRange(){
  const field=$("budgetMonth"),display=$("budgetDateRange");
