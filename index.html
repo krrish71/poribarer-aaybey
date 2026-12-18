@@ -2144,25 +2144,18 @@ function renderTransactions(){
    if(!categoryMap.has(category))categoryMap.set(category,[]);
    categoryMap.get(category).push(x);
   });
-  return [...categoryMap.entries()].sort((a,b)=>a[0].localeCompare(b[0],"bn")).map(([category,items])=>{
-   const total=items.reduce((sum,x)=>sum+Number(x.amount||0),0);
-   return '<div class="transaction-category-group"><div class="rowitem transaction-category-heading"><span><b>'+esc(category)+'</b> <small class="muted">('+items.length+')</small></span><b class="'+(type==="income"?"positive":"negative")+'">'+(type==="income"?"+":"−")+money(total)+'</b></div>'+items.map(x=>'<div class="rowitem transaction-category-item"><span><small class="muted">'+esc(x.transaction_date)+'</small>'+(x.description?'<br><small class="muted">'+esc(x.description)+'</small>':'')+'</span><span style="text-align:right;min-width:110px"><b class="'+(type==="income"?"positive":"negative")+'">'+(type==="income"?"+":"−")+money(x.amount)+'</b><span class="tx-actions"><button class="tx-edit" onclick="editTransaction(&quot;'+x.id+'&quot;)">সম্পাদনা</button><button class="tx-delete" onclick="deleteTransaction(&quot;'+x.id+'&quot;)">মুছুন</button></span></span></div>').join("")+'</div>';
+  const groups=[...categoryMap.entries()].sort((a,b)=>a[0].localeCompare(b[0],"bn"));
+  const total=groups.reduce((sum,[,items])=>sum+items.reduce((n,x)=>n+Number(x.amount||0),0),0);
+  const rowsHtml=groups.map(([category,items])=>{
+   const categoryTotal=items.reduce((sum,x)=>sum+Number(x.amount||0),0);
+   const details=items.map(x=>'<div class="rowitem transaction-category-item"><span><small class="muted">'+formatDateDMY(String(x.transaction_date||"").slice(0,10))+'</small>'+(x.description?'<br><small class="muted">'+esc(x.description)+'</small>':'')+'</span><span style="text-align:right;min-width:110px"><b class="'+(type==="income"?"positive":"negative")+'">'+money(x.amount)+'</b><span class="tx-actions"><button class="tx-edit" onclick="editTransaction(&quot;'+x.id+'&quot;)">সম্পাদনা</button><button class="tx-delete" onclick="deleteTransaction(&quot;'+x.id+'&quot;)">মুছুন</button></span></span></div>').join("");
+   return '<div class="transaction-category-group"><div class="rowitem transaction-category-heading"><b>'+esc(category)+'</b><b class="'+(type==="income"?"positive":"negative")+'">'+money(categoryTotal)+'</b></div>'+(items.length>1?'<details class="transaction-category-details"><summary>লেনদেনের বিবরণ ('+items.length+')</summary>'+details+'</details>':details)+'</div>';
   }).join("");
+  return '<div class="transaction-group '+(type==="income"?"income-group":"expense-group")+'"><h3>'+(type==="income"?"আয়":"ব্যয়")+'</h3>'+(rowsHtml||'<p class="muted">কোনো '+(type==="income"?"আয়":"ব্যয়")+' নেই।</p>')+'<div class="rowitem transaction-total-row"><b>মোট</b><b class="'+(type==="income"?"positive":"negative")+'">'+money(total)+'</b></div></div>';
  };
  const dayHtml=dates.map(date=>{
   const dayRows=filtered.filter(x=>String(x.transaction_date||"").slice(0,10)===date);
-  const sumCategoryTotals=type=>{
-   const totals=new Map();
-   dayRows.filter(x=>x.type===type).forEach(x=>{
-    const category=String(x.category||"অন্যান্য").trim()||"অন্যান্য";
-    totals.set(category,(totals.get(category)||0)+Number(x.amount||0));
-   });
-   return [...totals.values()].reduce((sum,value)=>sum+value,0);
-  };
-  const income=sumCategoryTotals("income"),expense=sumCategoryTotals("expense");
-  const incomeGroups=renderCategoryGroups(dayRows,"income"),expenseGroups=renderCategoryGroups(dayRows,"expense");
-  const formattedDate=formatDateDMY(date);
-  return '<section class="section transaction-day-group"><h3>'+formattedDate+'</h3>'+incomeGroups+'<div class="rowitem"><b>মোট আয়</b><b class="positive">+'+money(income)+'</b></div>'+expenseGroups+'<div class="rowitem"><b>মোট ব্যয়</b><b class="negative">−'+money(expense)+'</b></div></section>';
+  return '<section class="section transaction-day-group"><h3>'+formatDateDMY(date)+'</h3>'+renderCategoryGroups(dayRows,"income")+renderCategoryGroups(dayRows,"expense")+'</section>';
  }).join("");
  const emptyMessage=transactionFilterDate?"এই তারিখে কোনো লেনদেন নেই।":transactionFilterMonth?"চলতি মাসে কোনো লেনদেন নেই।":"এখনো কোনো লেনদেন নেই।";
  const monthArrow='<div class="transaction-month-more"><button type="button" onclick="showCurrentMonthTransactions()" aria-label="চলতি মাসের সকল আয়-ব্যয় দেখুন" title="চলতি মাসের সকল আয়-ব্যয় দেখুন">↓</button></div>';
