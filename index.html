@@ -1665,42 +1665,11 @@ html.app-page-no-refresh,body.app-page-no-refresh{
 const SUPABASE_URL="https://cfwawizlncxdicjvngfw.supabase.co";
 const SUPABASE_KEY="sb_publishable_2AF1VMJg2CrpEzEVQE-S6g_ijXDho3Y";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-// Keep the session while the app is visible. Sign out only if it stays in background for 15 seconds.
+// Automatic background/idle logout is disabled. Keep the signed-in session active.
 const APP_IDLE_LOGOUT_KEY="poribarer-aaybey-last-activity";
-const APP_IDLE_LOGOUT_MS=15000;
-function getExpiredIdleExit(){
- try{
-  const raw=localStorage.getItem(APP_IDLE_LOGOUT_KEY);
-  if(!raw)return false;
-  const elapsed=Date.now()-Number(raw);
-  return Number.isFinite(elapsed)&&elapsed>=APP_IDLE_LOGOUT_MS;
- }catch(error){return false}
-}
-let forceLoginAfterBackgroundExit=getExpiredIdleExit();
+let forceLoginAfterBackgroundExit=false;
 let authStartupComplete=false;
-async function signOutForBackgroundExit(){
- try{localStorage.removeItem(APP_IDLE_LOGOUT_KEY)}catch(error){}
- forceLoginAfterBackgroundExit=true;
- try{await db.auth.signOut({scope:"local"})}
- catch(error){console.warn("Automatic background sign-out:",error)}
- appReadyUserId=null;appInitPromise=null;appInitUserId=null;
- currentUser=null;currentFamily=null;currentMember=null;
- showAuth();
- forceLoginAfterBackgroundExit=false;
-}
-function markAppBackgroundExit(){
- if(document.visibilityState!=="hidden"&&!window.matchMedia("(display-mode: standalone)").matches)return;
- if(!currentUser)return;
- try{localStorage.setItem(APP_IDLE_LOGOUT_KEY,String(Date.now()))}catch(error){}
-}
-document.addEventListener("visibilitychange",()=>{
- if(document.visibilityState==="hidden")markAppBackgroundExit();
- else if(document.visibilityState==="visible"){
-  if(getExpiredIdleExit())signOutForBackgroundExit();
-  else{try{localStorage.removeItem(APP_IDLE_LOGOUT_KEY)}catch(error){}}
- }
-});
-window.addEventListener("pagehide",markAppBackgroundExit);
+try{localStorage.removeItem(APP_IDLE_LOGOUT_KEY)}catch(error){}
 const OFFLINE_DB_NAME="poribarer-aaybey-offline",OFFLINE_DB_VERSION=1;
 let offlineDbPromise=null;
 function openOfflineDB(){
