@@ -67,18 +67,33 @@ jobs:
           import android.graphics.Color;
           import android.os.Bundle;
           import android.view.View;
+          import android.view.Window;
+          import android.view.WindowInsets;
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
-                  getWindow().setStatusBarColor(Color.rgb(11, 20, 34));
-                  getWindow().setNavigationBarColor(Color.rgb(11, 20, 34));
-                  getWindow().getDecorView().setSystemUiVisibility(0);
+                  Window window = getWindow();
+                  window.setStatusBarColor(Color.rgb(11, 20, 34));
+                  window.setNavigationBarColor(Color.rgb(11, 20, 34));
+                  window.getDecorView().setSystemUiVisibility(0);
+
+                  // Keep the WebView content below the Android status bar.
+                  View content = findViewById(android.R.id.content);
+                  content.setOnApplyWindowInsetsListener((view, insets) -> {
+                      android.graphics.Insets bars = insets.getInsets(
+                          WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars()
+                      );
+                      view.setPadding(0, bars.top, 0, bars.bottom);
+                      return insets;
+                  });
+                  content.requestApplyInsets();
+
                   if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-                      getWindow().setNavigationBarContrastEnforced(false);
-                      getWindow().setStatusBarContrastEnforced(false);
+                      window.setNavigationBarContrastEnforced(false);
+                      window.setStatusBarContrastEnforced(false);
                   }
               }
           }
