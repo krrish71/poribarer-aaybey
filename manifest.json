@@ -1,17 +1,23 @@
 {
   "id": "./",
-  "name": "aaybey",
-  "short_name": "aaybey",
-  "description": "Smart Family Finance",
+  "name": "আয়ব্যয়",
+  "short_name": "আয়ব্যয়",
+  "description": "পরিবারের আয়-ব্যয়ের হিসাব রাখার সহজ অ্যাপ",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#071b4b",
-  "theme_color": "#071b4b",
+  "background_color": "#f7fff9",
+  "theme_color": "#087b49",
   "icons": [
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
