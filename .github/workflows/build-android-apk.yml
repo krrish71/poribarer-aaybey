@@ -45,7 +45,7 @@ jobs:
           node <<'NODE'
           const sharp = require('sharp');
           (async () => {
-            await sharp('icon.svg').resize(1024, 1024).png().toFile('assets/icon-only.png');
+            await sharp('icon.svg').resize(1024, 1024).png().toFile('assets/icon.png');
             await sharp({ create: { width: 2732, height: 2732, channels: 4, background: '#f7fff9' } })
               .composite([{ input: await sharp('icon.svg').resize(1200, 1200, { fit: 'contain' }).png().toBuffer(), gravity: 'centre' }])
               .png().toFile('assets/splash.png');
@@ -103,7 +103,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html manifest.json icon.svg sw.js www/
-          cp assets/icon-only.png www/icon-512.png
+          cp assets/icon.png www/icon-512.png
           npx cap sync android
 
       - name: Build installable APK
