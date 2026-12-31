@@ -1,5 +1,5 @@
-const CACHE_NAME = "poribarer-aaybey-shell-v19";
-const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
+const CACHE_NAME = "poribarer-aaybey-shell-v20";
+const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
@@ -12,7 +12,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin === self.location.origin) {
     event.respondWith(fetch(request).then(response => {
-      if (response.ok && (request.mode === "navigate" || /\.(html|css|js|svg|json|png|webp)$/.test(url.pathname))) {
+      if (response.ok && (request.mode === "navigate" || /\\.(html|css|js|svg|json|png|webp)$/.test(url.pathname))) {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       }
