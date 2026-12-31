@@ -2562,3 +2562,21 @@ db.auth.onAuthStateChange((event,session)=>{if(session?.user&&!forceLoginAfterBa
 
 </body>
 </html>
+
+/* High-contrast login tagline: readable in every app theme */
+body:not(.app-active) #authView .login-brand-lockup small{
+  display:inline-block!important;
+  max-width:100%;
+  padding:9px 14px!important;
+  border:1px solid #8ce8bd!important;
+  border-radius:12px!important;
+  background:#dffbea!important;
+  color:#075e46!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.65!important;
+  text-align:center!important;
+  text-shadow:none!important;
+  box-shadow:0 4px 14px #075e461c!important;
+}
+
