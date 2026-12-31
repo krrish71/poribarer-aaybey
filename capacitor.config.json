@@ -1,8 +1,8 @@
 {
   "appId": "com.poribarer.aaybey",
-  "appName": "aaybey",
+  "appName": "আয়ব্যয়",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#071b4b"
+    "backgroundColor": "#f7fff9"
   }
 }
