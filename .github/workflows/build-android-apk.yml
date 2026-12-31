@@ -37,10 +37,18 @@ jobs:
       - name: Install Capacitor
         run: npm install
 
+      - name: Prepare app icons
+        run: |
+          npm install --no-save sharp @capacitor/assets
+          mkdir -p assets
+          node -e "require('sharp')('icon.svg').resize(1024,1024).png().toFile('assets/icon-only.png')"
+          npx capacitor-assets generate --android
+
       - name: Prepare web app
         run: |
           mkdir -p www
           cp index.html manifest.json icon.svg sw.js www/
+          cp assets/icon-only.png www/icon-512.png
 
       - name: Generate Android project
         run: |
@@ -62,7 +70,7 @@ jobs:
           tag_name: apk-v1.0.${{ github.run_number }}
           name: aaybey Android v1.0.${{ github.run_number }}
           body: |
-            Installable Android APK for aaybey.
+            Installable Android APK for aaybey with the updated Aybey logo.
             This build connects to the existing Supabase backend.
             Install the APK on Android. If prompted, allow installation from this source.
           files: android/app/build/outputs/apk/debug/aaybey.apk
